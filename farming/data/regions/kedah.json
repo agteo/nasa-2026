@@ -1,0 +1,194 @@
+{
+  "id": "kedah",
+  "name": "MADA rice area, Kedah & Perlis, Malaysia",
+  "country": "Malaysia",
+  "flag": "🇲🇾",
+  "language": "ms",
+  "system": "Irrigated double-crop rice",
+  "burn_practice": "Burning rice straw between the two seasons",
+  "note": "Approximate bounding box of the MADA granary area. Replace example points with real field locations.",
+  "bbox": {
+    "west": 100.1,
+    "south": 5.85,
+    "east": 100.6,
+    "north": 6.6
+  },
+  "timezone": "Asia/Kuala_Lumpur",
+  "baseline_rotation": "rice_rice_burn",
+  "rotations_file": "data/rotations/kedah.yaml",
+  "points": [
+    {
+      "id": "mada_center",
+      "label": "MADA area centre near Alor Setar (approx., placeholder)",
+      "lat": 6.2,
+      "lon": 100.35
+    }
+  ],
+  "crop_calendar": {
+    "main_crop": "rice",
+    "note": "ASSUMPTION — main season Sep–Jan, off-season Mar–Jul, straw burned in Feb and Aug. Verify with MADA's published planting schedule.",
+    "plant_month": 9,
+    "harvest_month": 1,
+    "harvest_day": 31
+  },
+  "map_center": {
+    "lat": 6.22,
+    "lon": 100.35,
+    "zoom": 10
+  },
+  "places_note": "Approximate town/district centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "places": [
+    {
+      "id": "alor_setar",
+      "name": {
+        "en": "Alor Setar",
+        "ms": "Alor Setar"
+      },
+      "lat": 6.12,
+      "lon": 100.37
+    },
+    {
+      "id": "kepala_batas",
+      "name": {
+        "en": "Kepala Batas",
+        "ms": "Kepala Batas"
+      },
+      "lat": 6.19,
+      "lon": 100.35
+    },
+    {
+      "id": "jitra",
+      "name": {
+        "en": "Jitra",
+        "ms": "Jitra"
+      },
+      "lat": 6.27,
+      "lon": 100.42
+    },
+    {
+      "id": "kodiang",
+      "name": {
+        "en": "Kodiang",
+        "ms": "Kodiang"
+      },
+      "lat": 6.37,
+      "lon": 100.3
+    },
+    {
+      "id": "kangar",
+      "name": {
+        "en": "Kangar (Perlis)",
+        "ms": "Kangar (Perlis)"
+      },
+      "lat": 6.44,
+      "lon": 100.2
+    },
+    {
+      "id": "simpang_empat",
+      "name": {
+        "en": "Simpang Empat",
+        "ms": "Simpang Empat"
+      },
+      "lat": 6.05,
+      "lon": 100.3
+    },
+    {
+      "id": "pendang",
+      "name": {
+        "en": "Pendang",
+        "ms": "Pendang"
+      },
+      "lat": 5.99,
+      "lon": 100.48
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "low_risk",
+    "quick_income",
+    "forage"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "burn",
+      "options": [
+        {
+          "v": "burn",
+          "effects": []
+        },
+        {
+          "v": "plough",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "bale",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "leave",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drains",
+      "default": "no",
+      "options": [
+        {
+          "v": "yes",
+          "effects": []
+        },
+        {
+          "v": "no",
+          "effects": [
+            {
+              "type": "block",
+              "rotation": "rice_groundnut_offseason",
+              "reason": "no_drainage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "default": "no",
+      "options": [
+        {
+          "v": "yes",
+          "effects": [
+            {
+              "type": "weight_min",
+              "criterion": "forage",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "v": "no",
+          "effects": [
+            {
+              "type": "weight_max",
+              "criterion": "forage",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

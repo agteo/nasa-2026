@@ -1,0 +1,166 @@
+# SI-GENERATED draft (Claude). Indonesian text is a DRAFT TRANSLATION. Needs review by people who know peat
+# horticulture around Pontianak (penyuluh Kubu Raya, peat-care village programmes).
+# calendar Jan..Dec (main = vegetables / maize).
+
+- id: peat_veg_burn
+  baseline: true
+  calendar: [main, main, main, main, main, main, bare, bare, main, main, main, main]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: "Clear and fertilise peat with fire, then grow vegetables or maize"
+    id: "Membersihkan dan menyuburkan gambut dengan api, lalu menanam sayur atau jagung"
+  idea:
+    en: "The usual way. Fire clears weeds and old stalks, and the ash makes sour peat soil better for one or two crops."
+    id: "Cara yang biasa. Api membersihkan gulma dan sisa tanaman, dan abunya membuat tanah gambut yang asam lebih subur untuk satu atau dua kali tanam."
+  why_people:
+    en:
+      - "Cheap and fast"
+      - "Ash works like fertiliser and lime for a short time"
+    id:
+      - "Murah dan cepat"
+      - "Abu berfungsi seperti pupuk dan kapur untuk sementara"
+  risks:
+    en:
+      - "Using fire to clear land is against the law in Indonesia — fines and prison"
+      - "Fire can go into the peat and spread underground"
+      - "Smoke covers Pontianak and the airport"
+      - "Each burn lowers the peat, so fields flood more"
+    id:
+      - "Membuka lahan dengan api dilarang hukum — bisa didenda dan dipenjara"
+      - "Api bisa masuk ke gambut dan menjalar di bawah tanah"
+      - "Asap menutupi Pontianak dan bandara"
+      - "Setiap pembakaran menurunkan gambut sehingga lahan lebih sering banjir"
+  hypothesis: Ash-based fertility on peat drives habitual dry-season burning close to Pontianak.
+  benefits: [Cheap fertility]
+  gaps: [Peat depth per field, Share of fires from horticulture vs other clearing]
+
+- id: peat_veg_compost_legume
+  calendar: [main, main, main, main, main, main, legume, legume, main, main, main, main]
+  added: [peanut]
+  residue: mulch
+  effort: 2
+  title:
+    en: "No fire: use compost and lime, and grow groundnut in the dry months"
+    id: "Tanpa bakar: pakai kompos dan kapur, dan tanam kacang tanah di bulan kering"
+  idea:
+    en: "Make compost from weeds and crop waste instead of burning it. Lime (dolomite) or compost does the job of ash. Groundnut in the dry months feeds the soil."
+    id: "Buat kompos dari gulma dan sisa tanaman, jangan dibakar. Kapur (dolomit) atau kompos menggantikan fungsi abu. Kacang tanah di bulan kering menyuburkan tanah."
+  start:
+    en: "Before the dry season (June)"
+    id: "Sebelum musim kemarau (Juni)"
+  need:
+    en:
+      - "Lime (dolomite) or compost"
+      - "Groundnut seed"
+    id:
+      - "Kapur dolomit atau kompos"
+      - "Benih kacang tanah"
+  labour:
+    en: "Making compost takes extra work"
+    id: "Membuat kompos butuh tenaga tambahan"
+  risks:
+    en:
+      - "Do not plant groundnut if water stands on the field"
+      - "Lime and compost cost money"
+    id:
+      - "Jangan tanam kacang tanah jika lahan sering tergenang"
+      - "Kapur dan kompos perlu biaya"
+  ask:
+    en:
+      - "Is there a programme that gives lime, compost or a shredder?"
+      - "Can our group make compost together?"
+    id:
+      - "Apakah ada program yang memberi kapur, kompos, atau mesin pencacah?"
+      - "Bisakah kelompok kami membuat kompos bersama?"
+  hypothesis: Compost/lime substitute for ash; a dry-season legume adds N and income.
+  benefits: [No fire, Nitrogen, Second crop]
+  gaps: [Ameliorant subsidy access, Drainage per field]
+
+- id: peat_pineapple_liberica
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [pineapple, liberica]
+  residue: mulch
+  effort: 2
+  title:
+    en: "Pineapple with Liberica coffee on shallow peat, no fire"
+    id: "Nanas dengan kopi Liberika di gambut dangkal, tanpa bakar"
+  idea:
+    en: "Pineapple and Liberica coffee both grow on peat and are already farmed around Kubu Raya. They cover the ground all year, so there is nothing to burn."
+    id: "Nanas dan kopi Liberika sama-sama tumbuh di gambut dan sudah ditanam di sekitar Kubu Raya. Keduanya menutupi tanah sepanjang tahun, jadi tidak ada yang perlu dibakar."
+  caveat:
+    en: "Only on shallow peat, and only without digging new canals. Draining peat makes fires worse and is controlled by law."
+    id: "Hanya untuk gambut dangkal, dan tanpa menggali kanal baru. Mengeringkan gambut membuat kebakaran lebih parah dan diatur oleh hukum."
+  start:
+    en: "At the start of the rains"
+    id: "Awal musim hujan"
+  need:
+    en:
+      - "Pineapple suckers and coffee seedlings"
+      - "A buyer or a coffee group"
+    id:
+      - "Bibit nanas dan bibit kopi"
+      - "Pembeli atau kelompok kopi"
+  labour:
+    en: "Planting and weeding in the first year"
+    id: "Menanam dan menyiangi pada tahun pertama"
+  risks:
+    en:
+      - "About 18 months to the first pineapple and 3 years to coffee"
+      - "Do not dig drains on deep peat"
+    id:
+      - "Sekitar 18 bulan sampai panen nanas pertama dan 3 tahun untuk kopi"
+      - "Jangan membuat saluran di gambut dalam"
+  ask:
+    en:
+      - "How deep is the peat on my land?"
+      - "Is there a Liberica coffee group nearby?"
+    id:
+      - "Seberapa dalam gambut di lahan saya?"
+      - "Apakah ada kelompok kopi Liberika di dekat sini?"
+  hypothesis: Peat-tolerant perennials give year-round cover and income without fire; drainage risk on deep peat.
+  benefits: [Year-round cover, Known local crops]
+  gaps: [Peat depth, Coffee processing access]
+
+- id: kr_restoration
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [jelutung]
+  residue: mulch
+  effort: 3
+  long_term: true
+  title:
+    en: "Join a village peat-restoration programme (wet peat and native trees)"
+    id: "Ikut program restorasi gambut desa (gambut dibasahi dan pohon asli)"
+  idea:
+    en: "Wet peat does not burn. Programmes block canals to keep peat wet and plant native trees like jelutung."
+    id: "Gambut basah tidak terbakar. Program menyekat kanal agar gambut tetap basah dan menanam pohon asli seperti jelutung."
+  caveat:
+    en: "Keeping peat wet (canal blocking) is decided by the village or the agency, not by one farmer."
+    id: "Pembasahan gambut (sekat kanal) diputuskan oleh desa atau lembaga, bukan oleh satu petani."
+  start:
+    en: "Ask your village head or the restoration facilitator"
+    id: "Tanyakan kepada kepala desa atau fasilitator restorasi"
+  need:
+    en:
+      - "A village or programme decision"
+      - "Seedlings from the programme"
+    id:
+      - "Keputusan desa atau program"
+      - "Bibit dari program"
+  labour:
+    en: "Shared work with the village"
+    id: "Gotong royong bersama desa"
+  risks:
+    en:
+      - "Native trees take 8 or more years to give income"
+    id:
+      - "Pohon asli butuh 8 tahun atau lebih untuk menghasilkan"
+  ask:
+    en:
+      - "Does a restoration programme cover our village?"
+    id:
+      - "Apakah ada program restorasi untuk desa kami?"
+  hypothesis: Rewetting removes fire risk long term; community-level decision.
+  benefits: [Wet peat cannot burn]
+  gaps: [Programme coverage]

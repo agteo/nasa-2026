@@ -1,0 +1,168 @@
+# SI-GENERATED draft (Claude). Indonesian text is a DRAFT TRANSLATION. Needs review by people who know lebak/sonor
+# farming in OKI (Dinas Pertanian OKI, penyuluh, BRGM / peat-care village facilitators).
+# Sonor = broadcasting rice on burned, dried swamp/peat in long dry seasons. calendar Jan..Dec (main = rice; fish = fish/ducks).
+
+- id: sonor_burn
+  baseline: true
+  calendar: [main, main, bare, bare, bare, bare, bare, bare, bare, main, main, main]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: "Sonor: burn the dry swamp, then scatter rice seed"
+    id: "Sonor: membakar rawa yang kering, lalu menebar benih padi"
+  idea:
+    en: "In a long dry season, the swamp dries out. It is burned and rice seed is scattered on the ash."
+    id: "Saat kemarau panjang, rawa mengering. Lahan dibakar dan benih padi ditebar di atas abu."
+  why_people:
+    en:
+      - "Very little work or cost"
+      - "Uses land that is under water in most years"
+    id:
+      - "Hampir tanpa tenaga dan biaya"
+      - "Memakai lahan yang biasanya tergenang"
+  risks:
+    en:
+      - "Using fire to clear land is against the law in Indonesia — fines and prison"
+      - "Fire goes into the peat and can burn underground for weeks"
+      - "The smoke (kabut asap) reaches Palembang and beyond"
+      - "If rain comes late, the harvest can fail"
+    id:
+      - "Membuka lahan dengan api dilarang hukum — bisa didenda dan dipenjara"
+      - "Api masuk ke gambut dan bisa menyala di bawah tanah berminggu-minggu"
+      - "Kabut asap sampai ke Palembang dan lebih jauh"
+      - "Jika hujan terlambat, panen bisa gagal"
+  hypothesis: Sonor burning in El Niño years drives OKI's very large peat-fire counts; it is cheap and opportunistic.
+  benefits: [Near-zero cost]
+  gaps: [Share of OKI fire from sonor vs plantations, Peat depth, Water-table timing]
+
+- id: lebak_rice_noburn
+  calendar: [main, main, bare, bare, bare, bare, mulch, mulch, mulch, main, main, main]
+  added: []
+  residue: mulch
+  effort: 2
+  title:
+    en: "Swamp rice without fire: slash, pile and plant when the water goes down"
+    id: "Padi rawa tanpa bakar: tebas, tumpuk, tanam saat air surut"
+  idea:
+    en: "Cut the grass and pile it to rot instead of burning. Plant rice as the water goes down. Rotted grass feeds the soil."
+    id: "Tebas rumput dan tumpuk sampai membusuk, jangan dibakar. Tanam padi saat air surut. Rumput yang membusuk menyuburkan tanah."
+  start:
+    en: "Before the next planting, as the water goes down"
+    id: "Sebelum tanam berikutnya, saat air mulai surut"
+  need:
+    en:
+      - "Tools for slashing (or a hand tractor shared by the group)"
+      - "Rice seed suited to swamp land"
+    id:
+      - "Alat tebas (atau traktor tangan milik kelompok)"
+      - "Benih padi untuk lahan rawa"
+  labour:
+    en: "More work than burning"
+    id: "Lebih banyak tenaga daripada membakar"
+  risks:
+    en:
+      - "Takes more days of work"
+      - "Piled grass can still catch fire from a neighbour's burn — keep a firebreak"
+    id:
+      - "Butuh lebih banyak hari kerja"
+      - "Tumpukan rumput tetap bisa terbakar dari api tetangga — buat sekat bakar"
+  ask:
+    en:
+      - "Is there a no-burn land preparation (PLTB) programme with tools or seed?"
+      - "Can our farmer group (kelompok tani) share a hand tractor?"
+    id:
+      - "Apakah ada program Pembukaan Lahan Tanpa Bakar (PLTB) dengan alat atau benih?"
+      - "Bisakah kelompok tani memakai traktor tangan bersama?"
+  hypothesis: Mechanical/manual clearing replaces fire; mulch adds organic matter.
+  benefits: [No fire, Organic matter]
+  gaps: [Availability of hand tractors, Labour cost]
+
+- id: lebak_rice_fish
+  calendar: [main, main, fish, fish, fish, fish, fish, mulch, mulch, main, main, main]
+  added: []
+  residue: mulch
+  extra_income: true
+  effort: 2
+  title:
+    en: "Rice in the dry months, fish or ducks in the wet months"
+    id: "Padi di musim kering, ikan atau itik di musim basah"
+  idea:
+    en: "Keep fish in pits or ponds (beje) and ducks while the land is under water. Grow rice when it dries. Wet land with fish is worth protecting from fire."
+    id: "Pelihara ikan di beje atau kolam dan itik saat lahan tergenang. Tanam padi saat lahan kering. Lahan basah yang ada ikannya layak dijaga dari api."
+  start:
+    en: "Dig or repair a fish pit before the rains"
+    id: "Gali atau perbaiki beje sebelum musim hujan"
+  need:
+    en:
+      - "A fish pit or pond (beje)"
+      - "Fish seed or ducklings"
+    id:
+      - "Beje atau kolam ikan"
+      - "Benih ikan atau anak itik"
+  labour:
+    en: "Digging the pit once; feeding and harvesting fish"
+    id: "Menggali beje sekali; memberi pakan dan memanen ikan"
+  risks:
+    en:
+      - "Fish can be lost in very high floods"
+      - "You need a market for fish or eggs"
+    id:
+      - "Ikan bisa hilang saat banjir besar"
+      - "Perlu pasar untuk ikan atau telur"
+  ask:
+    en:
+      - "Is there support for beje or duck farming in my village?"
+      - "Who buys fish or duck eggs here?"
+    id:
+      - "Apakah ada bantuan untuk beje atau ternak itik di desa saya?"
+      - "Siapa yang membeli ikan atau telur itik di sini?"
+  hypothesis: Integrated rice–fish/duck systems give income from wet land and an incentive to keep it wet and unburned.
+  benefits: [Second income, Incentive to keep land wet]
+  gaps: [Fish prices, Flood risk]
+
+- id: oki_restoration_purun
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [purun]
+  residue: mulch
+  effort: 3
+  long_term: true
+  title:
+    en: "Join a peat-restoration programme and harvest purun for weaving"
+    id: "Ikut program restorasi gambut dan panen purun untuk anyaman"
+  idea:
+    en: "Wet peat does not burn. Restoration programmes block canals to keep land wet. Purun, a native swamp sedge, grows on wet land and is woven into mats and bags."
+    id: "Gambut basah tidak terbakar. Program restorasi menyekat kanal agar lahan tetap basah. Purun tumbuh di lahan basah dan dianyam menjadi tikar dan tas."
+  caveat:
+    en: "Keeping peat wet (canal blocking) is decided by the village or the agency, not by one farmer."
+    id: "Pembasahan gambut (sekat kanal) diputuskan oleh desa atau lembaga, bukan oleh satu petani."
+  start:
+    en: "Ask your village head or the restoration facilitator"
+    id: "Tanyakan kepada kepala desa atau fasilitator restorasi"
+  need:
+    en:
+      - "A village or programme decision"
+      - "A weaving group or buyer for purun"
+    id:
+      - "Keputusan desa atau program"
+      - "Kelompok penganyam atau pembeli purun"
+  labour:
+    en: "Shared work; weaving is often done by women's groups"
+    id: "Gotong royong; anyaman sering dikerjakan kelompok ibu-ibu"
+  risks:
+    en:
+      - "Less rice from that land"
+      - "Purun prices are low unless woven"
+    id:
+      - "Hasil padi dari lahan itu berkurang"
+      - "Harga purun mentah rendah jika tidak dianyam"
+  ask:
+    en:
+      - "Does a restoration programme cover our village?"
+      - "Is there a weaving group or buyer nearby?"
+    id:
+      - "Apakah ada program restorasi untuk desa kami?"
+      - "Apakah ada kelompok penganyam atau pembeli di dekat sini?"
+  hypothesis: Rewetting plus purun/paludiculture livelihoods remove the fuel and the incentive for sonor burning.
+  benefits: [Wet peat cannot burn, Weaving income]
+  gaps: [Programme coverage, Purun market]

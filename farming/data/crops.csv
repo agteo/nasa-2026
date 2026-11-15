@@ -1,0 +1,21 @@
+crop_id,name,type,n_fixing,water_need,root_depth,season_days,ground_cover,residue_use,market_note,source_status
+maize,Field maize (feed),annual cereal,no,medium,medium,100-120,low,often burned,contract feed-maize market; main cash crop,PLACEHOLDER
+upland_rice,Upland rice,annual cereal,no,medium,shallow,100-150,medium,straw,household food,PLACEHOLDER
+mung_bean,Mung bean,annual legume,yes,low,shallow,60-75,medium,mulch,local and export market,PLACEHOLDER
+soybean,Soybean,annual legume,yes,medium,medium,90-110,medium,mulch,processing market,PLACEHOLDER
+peanut,Peanut,annual legume,yes,low,medium,100-130,medium,forage,local market,PLACEHOLDER
+pigeon_pea,Pigeon pea,semi-perennial legume,yes,low,deep,150-270,high,mulch/forage,limited market; soil and forage value,PLACEHOLDER
+mucuna,Velvet bean (cover crop),cover legume,yes,low,medium,120-180,high,mulch,no market; soil cover,PLACEHOLDER
+cassava,Cassava,root crop,no,low,deep,240-365,medium,stems replanted,starch market; can deplete soil K,PLACEHOLDER
+coffee,Arabica coffee (agroforestry),perennial,no,medium,deep,perennial,high,prunings,specialty market; 3+ years to first yield,PLACEHOLDER
+rice,Rice,annual cereal,no,high,shallow,110-130,medium,straw (often burned),staple; government-supported price in MY,PLACEHOLDER
+sweet_corn,Sweet corn,annual cereal,no,medium,medium,65-80,medium,forage,fresh market; fast cash,PLACEHOLDER
+sago,Sago palm (paludiculture),perennial,no,high,medium,perennial,high,fronds,starch market; 8+ years to harvest; tolerates wet peat,PLACEHOLDER
+pineapple,Pineapple,semi-perennial,no,low,shallow,450-540,medium,leaves,fresh and cannery market; grown on peat in Kalimantan/Sumatra,PLACEHOLDER
+rice_bean,Rice bean,annual legume,yes,low,medium,90-120,medium,mulch/forage,local market; grown in northern Thai highlands,PLACEHOLDER
+jelutung,Jelutung (native peat-swamp latex tree),perennial,no,high,deep,perennial,high,leaf litter,latex market; 8+ years; tolerates wet peat,PLACEHOLDER
+vegetables,Vegetables (chilli / greens),annual vegetable,no,medium,shallow,60-90,medium,leaves,local market (Pontianak),PLACEHOLDER
+liberica,Liberica coffee (grows on peat),perennial,no,medium,deep,perennial,high,prunings,coffee market; 3+ years to first yield,PLACEHOLDER
+purun,Purun sedge (native swamp grass for weaving),perennial,no,high,shallow,perennial,high,stems,mat and bag weaving market; harvested within months once established,PLACEHOLDER
+gliricidia,Gliricidia (legume hedge tree),perennial legume,yes,low,deep,perennial,high,forage,cattle feed and live fences,PLACEHOLDER
+cashew,Cashew (jambu mete),perennial,no,low,deep,perennial,high,leaf litter,cashew nut market; 3+ years to first yield,PLACEHOLDER

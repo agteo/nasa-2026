@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field of View</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1; --surface: #fcfcfb; --border: #e3e1da;
+  --text: #0b0b0b; --text-2: #52514e; --muted: #7a7973;
+  --fire: #eb6834; --rain: #2a78d6; --score: #2a78d6; --wet: #1baf7a;
+  --band-crop: #b7d3f6; --band-bare: #e9e6dd; --grid: #ebe9e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --border: #33332f;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #8e8d86;
+    --fire: #d95926; --rain: #3987e5; --score: #3987e5; --wet: #199e70;
+    --band-crop: #184f95; --band-bare: #2a2a27; --grid: #2a2a27;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --border: #33332f;
+  --text: #f0efec; --text-2: #c3c2b7; --muted: #8e8d86;
+  --fire: #d95926; --rain: #3987e5; --score: #3987e5; --wet: #199e70;
+  --band-crop: #184f95; --band-bare: #2a2a27; --grid: #2a2a27;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+.sub { color: var(--text-2); margin: 4px 0 0; max-width: 70ch; }
+.note { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi .v { font-size: 26px; font-weight: 650; }
+.kpi .l { color: var(--text-2); font-size: 13px; }
+svg text { fill: var(--text-2); font-size: 11px; }
+svg .axis { stroke: var(--border); }
+svg .gridline { stroke: var(--grid); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin: 6px 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+#map { height: 440px; border-radius: 8px; border: 1px solid var(--border); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+.row label { color: var(--text-2); }
+input[type=date], select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.prio { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; margin: 12px 0 4px; }
+.prio label { display: flex; justify-content: space-between; font-size: 14px; }
+.prio input { width: 100%; accent-color: var(--score); }
+.rots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.rot { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--bg); }
+.rot.top { border-color: var(--score); box-shadow: 0 0 0 1px var(--score); }
+.rot h3 { font-size: 15px; margin: 0 0 4px; }
+.rot .total { font-size: 22px; font-weight: 650; }
+.rot .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.crit { display: grid; grid-template-columns: 1fr 70px; gap: 6px; align-items: center; font-size: 12px; color: var(--text-2); margin-top: 3px; cursor: default; }
+.bar { height: 6px; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--score); border-radius: 3px; }
+details { margin-top: 10px; font-size: 13px; }
+summary { cursor: pointer; color: var(--text-2); }
+details ul { padding-left: 18px; margin: 4px 0 8px; }
+details h4 { margin: 8px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+#tip { position: fixed; pointer-events: none; background: var(--text); color: var(--bg); font-size: 12px; padding: 6px 8px; border-radius: 6px; opacity: 0; transition: opacity .1s; max-width: 280px; z-index: 1000; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } h1 { font-size: 24px; } }
+footer { color: var(--muted); font-size: 12px; margin-top: 28px; }
+footer a { color: var(--text-2); }
+table.data { border-collapse: collapse; font-size: 12px; width: 100%; margin-top: 8px; }
+table.data td, table.data th { border-bottom: 1px solid var(--border); padding: 3px 6px; text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<main>
+  <h1>Field of View</h1>
+  <p class="sub" id="lede"></p>
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2>The gap: when fields burn and sit bare</h2>
+    <p class="note">Monthly averages. Fire = NASA FIRMS VIIRS detections (vegetation, nominal/high confidence). Rain = NASA POWER. The two charts share months but not scales.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--fire)"></i>Fire detections / month</span></div>
+    <svg id="fireChart" viewBox="0 0 640 160" width="100%" role="img" aria-label="Average fire detections per month"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--rain)"></i>Rainfall, mm / month</span></div>
+    <svg id="rainChart" viewBox="0 0 640 140" width="100%" role="img" aria-label="Average rainfall per month"></svg>
+    <svg id="calChart" viewBox="0 0 640 46" width="100%" role="img" aria-label="Assumed crop calendar"></svg>
+    <p class="note" id="calNote"></p>
+    <details><summary>Show as table</summary><div id="gapTable"></div></details>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Fire detections per year</h2>
+      <p class="note" id="yearNote"></p>
+      <svg id="yearChart" viewBox="0 0 640 220" width="100%" role="img" aria-label="Fire detections per year"></svg>
+    </section>
+    <section class="card">
+      <h2>What a field "sees" through the year</h2>
+      <p class="note">Root-zone soil wetness (NASA POWER, 0–1) and days hotter than <span id="heatC"></span> °C per month.</p>
+      <div class="legend"><span><i class="sw" style="background:var(--wet)"></i>Root-zone wetness</span></div>
+      <svg id="wetChart" viewBox="0 0 640 110" width="100%" role="img" aria-label="Root-zone soil wetness by month"></svg>
+      <div class="legend"><span><i class="sw" style="background:var(--fire)"></i>Heat-stress days</span></div>
+      <svg id="heatChart" viewBox="0 0 640 110" width="100%" role="img" aria-label="Heat stress days by month"></svg>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Where it burns</h2>
+    <div class="row">
+      <label>Base map</label>
+      <select id="base"><option value="osm">Streets (OpenStreetMap)</option><option value="gibs">NASA satellite view (MODIS Terra true colour)</option></select>
+      <label for="gdate">Satellite date</label><input type="date" id="gdate" min="2001-01-01">
+    </div>
+    <div id="map"></div>
+    <p class="note">Squares: total VIIRS fire detections per ~2 km cell, <span id="mapYears"></span>. Darker means more. Switch to the satellite view on a date in the burning season to see the haze.</p>
+  </section>
+
+  <section class="card">
+    <h2>Compare rotations by what matters to you</h2>
+    <p class="note">Set how much each goal matters (0 = ignore). Scores are transparent rules over the data and crop traits. Open "Why" on any card to see the reasoning. Crop traits are first-pass estimates. Local review is needed before acting.</p>
+    <div class="prio" id="prio"></div>
+    <div class="rots" id="rots"></div>
+  </section>
+
+  <footer>
+    <p><b>Data:</b> NASA POWER (daily agro-climate), NASA FIRMS (MODIS &amp; VIIRS active fire, standard processing), NASA GIBS (MODIS Terra true colour). Map tiles © OpenStreetMap contributors.</p>
+    <p><b>Assumptions:</b> <span id="assume"></span></p>
+    <p><b>AI use:</b> code, crop-trait placeholders and rotation text drafted with AI assistance (Claude) and reviewed by Team Field of View.</p>
+    <p>Supports, not replaces, farmer judgment and local agricultural expertise.</p>
+  </footer>
+</main>
+
+<script src="data_explore.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const ALL = window.FOV_DATA, M = ALL.months;
+const _rid = new URLSearchParams(location.search).get("region");
+const D = { ...ALL.regions[ALL.regions[_rid] ? _rid : ALL.default_region], criteria: ALL.criteria, crops: ALL.crops, months: M, thresholds: ALL.thresholds };
+{ // adapt to the current data format: month indexes -> names
+  const c = D.context, h = D.region.crop_calendar.harvest_month - 1;
+  const fd = [...D.climate.dry_months].sort((a, b) => ((a - h + 12) % 12) - ((b - h + 12) % 12))[0];
+  D.context = { ...c, fire_peak_month: c.fire_peak_month == null ? "–" : M[c.fire_peak_month], first_dry_month: fd == null ? "none" : M[fd] };
+  if (!D.fire.VIIRS_SNPP_SP && !D.fire.MODIS_SP) D.fire.MODIS_SP = { years: ["–"], monthly_avg: Array(12).fill(0), yearly_total: [0], grid: [], grid_deg: 0.02 };
+}
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const fmt = n => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+const fireSrc = D.fire.VIIRS_SNPP_SP || D.fire.MODIS_SP;
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 12, innerWidth - 290); tip.style.left = x + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; }
+
+// Shared month geometry so every month chart lines up
+const PAD = { l: 44, r: 8 }, W = 640, colW = (W - PAD.l - PAD.r) / 12;
+
+function bars(svgId, values, labels, { color, unit, h, top = 8, bottom = 18, decimals = 0, showLabels = true, maxV }) {
+  const svg = document.getElementById(svgId); svg.innerHTML = "";
+  const max = (maxV ?? Math.max(...values.filter(v => v != null)) * 1.1) || 1;
+  const plotH = h - top - bottom, n = values.length, cw = (W - PAD.l - PAD.r) / n, bw = Math.max(2, cw - 4);
+  [0, 0.5, 1].forEach(f => { const y = top + plotH * (1 - f);
+    el("line", { x1: PAD.l, x2: W - PAD.r, y1: y, y2: y, class: f ? "gridline" : "axis" }, svg);
+    const t = el("text", { x: PAD.l - 6, y: y + 4, "text-anchor": "end" }, svg); t.textContent = fmt(+(max * f).toFixed(decimals)); });
+  values.forEach((v, i) => {
+    const x = PAD.l + i * cw + (cw - bw) / 2, bh = v == null ? 0 : plotH * v / max, y = top + plotH - bh;
+    const r = Math.min(4, bw / 2, bh);
+    if (bh > 0) el("path", { d: `M${x},${top + plotH} V${y + r} q0,-${r} ${r},-${r} H${x + bw - r} q${r},0 ${r},${r} V${top + plotH} Z`, fill: color }, svg);
+    if (showLabels && (n <= 12 || i % 2 === 0)) { const t = el("text", { x: x + bw / 2, y: h - 4, "text-anchor": "middle" }, svg); t.textContent = labels[i]; }
+    const hit = el("rect", { x: PAD.l + i * cw, y: top, width: cw, height: plotH, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => showTip(e, `<b>${labels[i]}</b><br>${v == null ? "no data" : fmt(v) + " " + unit}`));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function calendar() {
+  const svg = document.getElementById("calChart"); svg.innerHTML = "";
+  const c = D.region.crop_calendar, plant = c.plant_month - 1, harv = c.harvest_month - 1;
+  const peak = M.indexOf(D.context.fire_peak_month);
+  for (let m = 0; m < 12; m++) {
+    const inCrop = plant <= harv ? (m >= plant && m <= harv) : (m >= plant || m <= harv);
+    const x = PAD.l + m * colW;
+    el("rect", { x: x + 1, y: 6, width: colW - 2, height: 18, rx: 4, fill: inCrop ? css("--band-crop") : css("--band-bare") }, svg);
+    const t = el("text", { x: x + colW / 2, y: 40, "text-anchor": "middle" }, svg); t.textContent = M[m];
+    const hit = el("rect", { x, y: 6, width: colW, height: 18, fill: "transparent" }, svg);
+    const label = inCrop ? cap(c.main_crop) + " growing (assumed calendar)" : (D.climate.dry_months.includes(m) ? "Bare, dry season" : "Bare / harvest");
+    hit.addEventListener("mousemove", e => showTip(e, `<b>${M[m]}</b><br>${label}${m === peak ? "<br>Peak burning month" : ""}`));
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  const t = el("text", { x: PAD.l - 6, y: 19, "text-anchor": "end" }, svg); t.textContent = cap(c.main_crop);
+  document.getElementById("calNote").innerHTML =
+    `<span class="sw" style="background:var(--band-crop)"></span>${cap(D.region.crop_calendar.main_crop)} in the field &nbsp; <span class="sw" style="background:var(--band-bare)"></span>Bare. ` +
+    `After harvest, rain-fed growing time lasts about <b>${D.context.rainfed_window_days} days</b> before the first dry month (${D.context.first_dry_month}). ` +
+    `Burning peaks in <b>${D.context.fire_peak_month}</b>, just before planting.`;
+}
+
+function gapTable() {
+  const rows = M.map((m, i) => `<tr><td>${m}</td><td>${fmt(fireSrc.monthly_avg[i])}</td><td>${fmt(D.climate.rain_mm[i])}</td><td>${D.climate.root_wetness[i] ?? "–"}</td><td>${fmt(D.climate.heat_days[i])}</td></tr>`).join("");
+  document.getElementById("gapTable").innerHTML = `<table class="data"><tr><th>Month</th><th>Fire detections</th><th>Rain (mm)</th><th>Root wetness</th><th>Heat days</th></tr>${rows}</table>`;
+}
+
+function kpis() {
+  const tot = fireSrc.yearly_total, yrs = fireSrc.years;
+  const peakShare = Math.round(100 * [...fireSrc.monthly_avg].sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0) / fireSrc.monthly_avg.reduce((a, b) => a + b, 0));
+  const dryRain = D.climate.dry_months.reduce((a, m) => a + D.climate.rain_mm[m], 0);
+  const k = [
+    [fmt(Math.round(tot.reduce((a, b) => a + b, 0) / tot.length)), `fire detections per year (avg ${yrs[0]}–${yrs[yrs.length - 1]})`],
+    [peakShare + "%", "of all detections fall in the three peak months"],
+    [D.climate.dry_months.length + " months", `with under ${D.thresholds.dry_mm} mm rain (${fmt(Math.round(dryRain))} mm in total)`],
+    [D.context.rainfed_window_days + " days", `of rain-fed growing time after the ${D.region.crop_calendar.main_crop} harvest`],
+  ];
+  document.getElementById("kpis").innerHTML = k.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+
+// ---------- map ----------
+let map, baseLayers = {};
+function initMap() {
+  const c = D.region.map_center;
+  map = L.map("map", { scrollWheelZoom: false }).setView([c.lat, c.lon], c.zoom);
+  baseLayers.osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 14, attribution: "© OpenStreetMap contributors" });
+  baseLayers.osm.addTo(map);
+  const b = D.region.bbox;
+  L.rectangle([[b.south, b.west], [b.north, b.east]], { color: css("--text-2"), weight: 1, fill: false, dashArray: "4 4" }).addTo(map);
+  const g = fireSrc.grid, half = fireSrc.grid_deg / 2, max = Math.max(...g.map(r => r[2]));
+  const fire = css("--fire");
+  const layer = L.layerGroup();
+  g.forEach(([la, lo, n]) => {
+    const t = Math.sqrt(n / max);
+    L.rectangle([[la - half, lo - half], [la + half, lo + half]], { stroke: false, fillColor: fire, fillOpacity: 0.15 + 0.75 * t })
+      .bindTooltip(`${n.toLocaleString()} detections`).addTo(layer);
+  });
+  layer.addTo(map);
+  const pt = D.climate.point;
+  L.circleMarker([pt.lat, pt.lon], { radius: 6, color: css("--rain"), weight: 2, fillOpacity: 0.2 }).bindTooltip("Climate point: " + pt.label).addTo(map);
+  document.getElementById("mapYears").textContent = `${fireSrc.years[0]}–${fireSrc.years[fireSrc.years.length - 1]}`;
+  const gd = document.getElementById("gdate");
+  const lastYear = fireSrc.years[fireSrc.years.length - 1];
+  gd.value = `${lastYear}-${String(M.indexOf(D.context.fire_peak_month) + 1).padStart(2, "0")}-15`;
+  gd.max = new Date().toISOString().slice(0, 10);
+  const sel = document.getElementById("base");
+  const swap = () => {
+    Object.values(baseLayers).forEach(l => map.removeLayer(l));
+    if (sel.value === "gibs") {
+      baseLayers.gibs = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${gd.value}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+        { maxZoom: 9, maxNativeZoom: 9, attribution: "NASA GIBS / MODIS Terra" });
+      baseLayers.gibs.addTo(map);
+    } else baseLayers.osm.addTo(map);
+    Object.values(baseLayers).forEach(l => map.hasLayer(l) && l.bringToBack());
+  };
+  sel.onchange = swap; gd.onchange = () => sel.value === "gibs" && swap();
+}
+
+// ---------- rotations ----------
+const weights = {};
+function prio() {
+  const box = document.getElementById("prio");
+  const defaults = { no_burn: 3, soil_n: 2, cover: 2, low_risk: 2, quick_income: 2, forage: 1 };
+  D.criteria.forEach(c => {
+    weights[c.id] = defaults[c.id] ?? 1;
+    const d = document.createElement("div");
+    d.innerHTML = `<label for="w_${c.id}"><span>${c.label}</span><b id="wv_${c.id}">${weights[c.id]}</b></label><input id="w_${c.id}" type="range" min="0" max="3" step="1" value="${weights[c.id]}">`;
+    box.appendChild(d);
+    d.querySelector("input").oninput = e => { weights[c.id] = +e.target.value; document.getElementById("wv_" + c.id).textContent = e.target.value; rots(); };
+  });
+}
+function rots() {
+  const wsum = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
+  const scored = D.rotations.map(r => ({ ...r, total: D.criteria.reduce((a, c) => a + weights[c.id] * r.scores[c.id], 0) / wsum }))
+    .sort((a, b) => b.total - a.total);
+  const list = arr => `<ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  document.getElementById("rots").innerHTML = scored.map((r, i) => `
+    <article class="rot ${i === 0 ? "top" : ""}">
+      <div class="tag">${r.baseline ? "Current practice" : (i === 0 ? "Best match for your priorities" : "Alternative")}</div>
+      <h3>${r.name}</h3>
+      <div class="total">${r.total.toFixed(1)} <span class="note">/ 5</span></div>
+      ${D.criteria.map(c => `<div class="crit" data-tip="${r.why[c.id].replace(/"/g, "&quot;")}"><span>${c.label}${weights[c.id] ? "" : " (ignored)"}</span><div class="bar"><i style="width:${r.scores[c.id] * 20}%"></i></div></div>`).join("")}
+      <details><summary>Why, evidence &amp; risks</summary>
+        <h4>Idea</h4><p>${r.hypothesis}</p>
+        <h4>Evidence (from the data)</h4>${list(D.criteria.map(c => `<b>${c.label}:</b> ${r.why[c.id]}`))}
+        <h4>Benefits</h4>${list(r.benefits)}
+        <h4>Risks needing local review</h4>${list(r.risks)}
+        <h4>Information gaps</h4>${list(r.gaps)}
+      </details>
+    </article>`).join("");
+  document.querySelectorAll(".crit").forEach(n => { n.onmousemove = e => showTip(e, n.dataset.tip); n.onmouseleave = hideTip; });
+}
+
+function render() {
+  document.getElementById("lede").textContent =
+    `${D.region.flag} ${D.region.name}. ${D.region.system}. ${D.region.burn_practice} — NASA data shows when, where and how much. For agriculture officers and judges.`;
+  document.getElementById("heatC").textContent = D.thresholds.heat_c;
+  document.getElementById("assume").textContent = D.region.crop_calendar.note + ` Climate is from one point (${D.climate.point.label}), averaged ${D.climate.years[0]}–${D.climate.years[1]}.`;
+  document.getElementById("yearNote").textContent = `VIIRS (375 m) detections in the region box, ${fireSrc.years[0]}–${fireSrc.years[fireSrc.years.length - 1]}.`;
+  kpis();
+  bars("fireChart", fireSrc.monthly_avg, M, { color: css("--fire"), unit: "detections", h: 160 });
+  bars("rainChart", D.climate.rain_mm, M, { color: css("--rain"), unit: "mm", h: 140 });
+  calendar(); gapTable();
+  bars("yearChart", fireSrc.yearly_total, fireSrc.years, { color: css("--fire"), unit: "detections", h: 220 });
+  bars("wetChart", D.climate.root_wetness, M, { color: css("--wet"), unit: "(0–1)", h: 110, decimals: 1, maxV: 1 });
+  bars("heatChart", D.climate.heat_days, M, { color: css("--fire"), unit: "days", h: 110, decimals: 0 });
+}
+render(); initMap(); prio(); rots();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+</script>
+</body>
+</html>

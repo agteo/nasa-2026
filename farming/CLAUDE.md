@@ -1,0 +1,49 @@
+# Field of View — Space Apps 2026 "Field Shift"
+
+Team **Field of View** is building a crop-rotation decision-support tool for the NASA Space Apps 2026
+challenge "Field Shift: Adapting Farms with NASA Data". The challenge ask and its dataset list are in `BRIEF.md`.
+
+## Focus
+- **Users: farmers.** The main product (`app/index.html`) is a mobile-first tool a smallholder farmer can use:
+  pick field → answer 4 plain questions → pick up to 3 goals → compare options, each with a 12-month field plan,
+  why it could work, what to watch out for, and what to check. Analyst charts live in `app/explore.html` (for judges and extension officers).
+  Write farmer-facing text in plain words, with no dataset jargon.
+- **Regions** (`data/regions/*.json` + `data/rotations/<id>.yaml`). Indonesian picks are backed by a district-level
+  fire check (`pipeline/screen_indonesia.py` → `data/processed/screen_idn_districts.csv`: VIIRS 2019/2022/2023 × ESA WorldCover):
+  - 🇹🇭 Nan: upland maize, residues burned Feb–Apr
+  - 🇲🇾 MADA, Kedah: double-crop rice, straw burned (fire peaks Feb–Mar)
+  - 🇮🇩 Pulang Pisau, C. Kalimantan: #1 farm-linked fire in Indonesia; rice/food crops on peat; El Niño years
+  - 🇮🇩 OKI, S. Sumatra: #2; most cropland fire; sonor swamp-rice burning in drought years
+  - 🇮🇩 Kubu Raya, W. Kalimantan: burns every year; peat horticulture next to Pontianak
+  - 🇮🇩 Sumbawa/Dompu/Bima, NTB: biggest every-year cropland burning; dryland maize + cattle
+- **Must have (from the brief):** >= 3 rotation strategies including the existing one. Each has why it was suggested,
+  evidence, benefits, information gaps, and risks needing local review. Farmer priorities are inputs.
+  Supports, never replaces, farmer judgment.
+
+## Farmer page (app/index.html) — design rules (from the Fable design review)
+- Likely user: an extension officer / village head sitting with a farmer on one low-end phone. Plain words, 18px text, no charts beyond the year strip.
+- Flow: place (district list, optional GPS) → 3–4 neutral questions (never "do you burn?") → up to 3 goals →
+  "Your year now" → "One change to try" (compared Better/Same/Worse with current practice) → other ideas.
+- Text: interface strings in `app/i18n.js` (en/th/id/ms, AI drafts flagged); region text (questions, places, options) is
+  English + the region's language only. The pipeline emits reason *codes* that the page turns into sentences.
+- No map or external JS on the farmer page; fonts degrade to system fonts. `translate="no"` stops browser auto-translation.
+
+## Architecture (keep it simple)
+1. `pipeline/` — Python scripts fetch and pre-compute data for a region into `data/processed/`.
+   The demo runs from cached files, never from live APIs.
+2. Scoring is deterministic code: rotation × crop traits × field indicators × farmer weights → scores + reasons.
+3. The "SI" (AI) layer writes the explanation for each rotation, *using only the computed numbers* passed to it.
+   It never invents evidence.
+4. `app/` — the web UI: map, priority sliders, rotation comparison cards.
+
+## Data substitutions for Southeast Asia
+The US-only sources in the brief are replaced as follows; see `docs/DATA_SOURCES.md`.
+SSURGO → SoilGrids. Cropland Data Layer → ESA WorldCover + NDVI phenology + FIRMS. PRISM → NASA POWER / ERA5.
+OpenET → ECOSTRESS / MODIS ET. NASS → FAOSTAT / Thai OAE stats.
+
+## Conventions
+- Python 3, `pip install -r requirements.txt`. Secrets go in `.env` (see `.env.example`). Never commit `.env`.
+- `data/raw/` holds downloads. `data/processed/` holds derived files. Both are git-ignored except small configs.
+- Crop trait values in `data/crops.csv` are first-pass placeholders until a source is filled in.
+  Never present them as authoritative.
+- Cite every dataset used, by name, in the app and on the project page.

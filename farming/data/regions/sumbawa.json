@@ -1,0 +1,211 @@
+{
+  "id": "sumbawa",
+  "name": "Sumbawa, Dompu and Bima, West Nusa Tenggara, Indonesia",
+  "country": "Indonesia",
+  "language": "id",
+  "system": "Rain-fed maize on dry hillsides, with cattle",
+  "burn_practice": "Burning maize stalks and slopes before the rains",
+  "note": "Approximate bounding box covering eastern Sumbawa island (Sumbawa, Dompu, Bima).",
+  "places_note": "Approximate town/sub-district centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "bbox": {
+    "west": 116.8,
+    "south": -9.1,
+    "east": 119.2,
+    "north": -8.1
+  },
+  "timezone": "Asia/Makassar",
+  "baseline_rotation": "maize_burn_ntb",
+  "rotations_file": "data/rotations/sumbawa.yaml",
+  "points": [
+    {
+      "id": "dompu_center",
+      "label": "Dompu (approx., placeholder)",
+      "lat": -8.54,
+      "lon": 118.46
+    }
+  ],
+  "crop_calendar": {
+    "main_crop": "maize",
+    "note": "ASSUMPTION — maize planted with the rains in Dec, harvested Mar–Apr; fields and slopes burned Aug–Oct. Verify with Dinas Pertanian NTB.",
+    "plant_month": 12,
+    "harvest_month": 4,
+    "harvest_day": 15
+  },
+  "map_center": {
+    "lat": -8.55,
+    "lon": 118.2,
+    "zoom": 8
+  },
+  "places": [
+    {
+      "id": "sumbawa_besar",
+      "name": {
+        "en": "Sumbawa Besar",
+        "id": "Sumbawa Besar"
+      },
+      "lat": -8.49,
+      "lon": 117.42
+    },
+    {
+      "id": "plampang",
+      "name": {
+        "en": "Plampang",
+        "id": "Plampang"
+      },
+      "lat": -8.8,
+      "lon": 117.78
+    },
+    {
+      "id": "empang",
+      "name": {
+        "en": "Empang",
+        "id": "Empang"
+      },
+      "lat": -8.76,
+      "lon": 117.99
+    },
+    {
+      "id": "dompu",
+      "name": {
+        "en": "Dompu",
+        "id": "Dompu"
+      },
+      "lat": -8.54,
+      "lon": 118.46
+    },
+    {
+      "id": "kempo",
+      "name": {
+        "en": "Kempo",
+        "id": "Kempo"
+      },
+      "lat": -8.68,
+      "lon": 118.2
+    },
+    {
+      "id": "huu",
+      "name": {
+        "en": "Hu'u",
+        "id": "Hu'u"
+      },
+      "lat": -8.73,
+      "lon": 118.43
+    },
+    {
+      "id": "woha",
+      "name": {
+        "en": "Woha (Bima)",
+        "id": "Woha (Bima)"
+      },
+      "lat": -8.6,
+      "lon": 118.7
+    },
+    {
+      "id": "sape",
+      "name": {
+        "en": "Sape (Bima)",
+        "id": "Sape (Bima)"
+      },
+      "lat": -8.57,
+      "lon": 119.0
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "cover",
+    "low_risk",
+    "quick_income",
+    "forage"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "burn",
+      "options": [
+        {
+          "v": "burn",
+          "effects": []
+        },
+        {
+          "v": "feed",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "leave",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "plough",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope",
+      "default": "gentle",
+      "options": [
+        {
+          "v": "flat",
+          "effects": []
+        },
+        {
+          "v": "gentle",
+          "effects": []
+        },
+        {
+          "v": "steep",
+          "effects": [
+            {
+              "type": "weight_min",
+              "criterion": "cover",
+              "value": 2
+            },
+            {
+              "type": "show",
+              "what": "heavy_rain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "default": "yes",
+      "options": [
+        {
+          "v": "yes",
+          "effects": [
+            {
+              "type": "weight_min",
+              "criterion": "forage",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "v": "no",
+          "effects": [
+            {
+              "type": "weight_max",
+              "criterion": "forage",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

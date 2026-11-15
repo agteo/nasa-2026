@@ -1,0 +1,179 @@
+{
+  "id": "oki",
+  "name": "Ogan Komering Ilir, South Sumatra, Indonesia",
+  "country": "Indonesia",
+  "language": "id",
+  "system": "Swamp rice (sonor / padi lebak) on peat and swamp land",
+  "burn_practice": "Burning dried swamp land to plant rice in dry years (sonor)",
+  "note": "Approximate bounding box of OKI regency.",
+  "places_note": "Approximate town/sub-district centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "bbox": {
+    "west": 104.6,
+    "south": -4.0,
+    "east": 106.2,
+    "north": -2.6
+  },
+  "timezone": "Asia/Jakarta",
+  "baseline_rotation": "sonor_burn",
+  "rotations_file": "data/rotations/oki.yaml",
+  "points": [
+    {
+      "id": "oki_center",
+      "label": "OKI swamp zone (approx., placeholder)",
+      "lat": -3.3,
+      "lon": 105.3
+    }
+  ],
+  "crop_calendar": {
+    "main_crop": "rice",
+    "note": "ASSUMPTION — sonor: dry swamp burned Aug–Sep, rice broadcast Oct, harvested Feb. Verify with Dinas Pertanian OKI / farmers.",
+    "plant_month": 10,
+    "harvest_month": 2,
+    "harvest_day": 28
+  },
+  "map_center": {
+    "lat": -3.3,
+    "lon": 105.4,
+    "zoom": 8
+  },
+  "places": [
+    {
+      "id": "kayu_agung",
+      "name": {
+        "en": "Kayu Agung",
+        "id": "Kayu Agung"
+      },
+      "lat": -3.39,
+      "lon": 104.83
+    },
+    {
+      "id": "pampangan",
+      "name": {
+        "en": "Pampangan",
+        "id": "Pampangan"
+      },
+      "lat": -3.18,
+      "lon": 104.97
+    },
+    {
+      "id": "pedamaran",
+      "name": {
+        "en": "Pedamaran",
+        "id": "Pedamaran"
+      },
+      "lat": -3.48,
+      "lon": 104.97
+    },
+    {
+      "id": "tulung_selapan",
+      "name": {
+        "en": "Tulung Selapan",
+        "id": "Tulung Selapan"
+      },
+      "lat": -3.25,
+      "lon": 105.33
+    },
+    {
+      "id": "air_sugihan",
+      "name": {
+        "en": "Air Sugihan",
+        "id": "Air Sugihan"
+      },
+      "lat": -2.95,
+      "lon": 105.55
+    },
+    {
+      "id": "cengal",
+      "name": {
+        "en": "Cengal",
+        "id": "Cengal"
+      },
+      "lat": -3.55,
+      "lon": 105.75
+    },
+    {
+      "id": "sungai_menang",
+      "name": {
+        "en": "Sungai Menang",
+        "id": "Sungai Menang"
+      },
+      "lat": -3.75,
+      "lon": 105.85
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "cover",
+    "low_risk",
+    "quick_income"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "fire",
+      "options": [
+        {
+          "v": "fire",
+          "effects": []
+        },
+        {
+          "v": "slash",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "spray",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "other",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing_water",
+      "default": "sometimes",
+      "options": [
+        {
+          "v": "often",
+          "effects": []
+        },
+        {
+          "v": "sometimes",
+          "effects": []
+        },
+        {
+          "v": "never",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "default": "no",
+      "options": [
+        {
+          "v": "yes",
+          "effects": []
+        },
+        {
+          "v": "no",
+          "effects": []
+        }
+      ]
+    }
+  ]
+}

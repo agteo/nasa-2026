@@ -1,0 +1,191 @@
+# SI-GENERATED draft (Claude), revised after design review. Malay text is a DRAFT TRANSLATION — needs native-speaker
+# review and checking against MADA's planting schedule and Malaysian open-burning rules.
+# Fields: see nan.yaml. extra_income / forage = rotation-level overrides.
+
+- id: rice_rice_burn
+  baseline: true
+  calendar: [main, bare, main, main, main, main, main, bare, main, main, main, main]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: Two rice seasons, burn the straw in between
+    ms: Dua musim padi, jerami dibakar di antara musim
+  idea:
+    en: The usual way. The gap between seasons is short, so the straw is burned to clear the field quickly.
+    ms: Cara biasa. Masa antara musim pendek, jadi jerami dibakar untuk membersihkan bendang dengan cepat.
+  why_people:
+    en:
+      - "Fastest way to get ready for the next season"
+      - "No extra cost"
+    ms:
+      - "Cara paling cepat untuk bersedia bagi musim seterusnya"
+      - "Tiada kos tambahan"
+  risks:
+    en:
+      - "Smoke (jerebu) near homes, schools and roads"
+      - "Burning wastes the potash and goodness in the straw"
+      - "Open burning can be fined"
+    ms:
+      - "Asap dan jerebu dekat rumah sekolah dan jalan raya"
+      - "Pembakaran membazir kalium dan zat dalam jerami"
+      - "Pembakaran terbuka boleh dikenakan kompaun"
+  hypothesis: Short turnaround drives burning; wastes K and organic matter; local smoke.
+  benefits:
+    - "Fast turnaround"
+    - "Rice price support"
+  gaps:
+    - "Field-level burning vs other sources"
+    - "Straw yield per field"
+
+- id: rice_rice_straw_bale
+  calendar: [main, bare, main, main, main, main, main, bare, main, main, main, main]
+  added: []
+  residue: removed
+  forage: true
+  extra_income: true
+  effort: 1
+  title:
+    en: Two rice seasons, bale the straw and sell it
+    ms: Dua musim padi, jerami dibal dan dijual
+  idea:
+    en: A baler collects the straw after harvest. Cattle farmers and mushroom growers buy it, so the straw earns money instead of becoming smoke.
+    ms: Mesin pembal mengumpul jerami selepas menuai. Penternak lembu dan pengusaha cendawan membelinya, jadi jerami jadi duit, bukan asap.
+  start:
+    en: Right after the next harvest
+    ms: Sejurus selepas tuaian seterusnya
+  need:
+    en:
+      - "A baler service (often shared or hired)"
+      - "A buyer for the straw"
+    ms:
+      - "Perkhidmatan mesin pembal (selalunya disewa atau dikongsi)"
+      - "Pembeli jerami"
+  labour:
+    en: Little — the baler does the work
+    ms: Sedikit — mesin pembal yang buat kerja
+  risks:
+    en:
+      - "Baler may not reach every field in time"
+      - "Taking all the straw away removes some goodness from the soil"
+    ms:
+      - "Mesin pembal mungkin tidak sempat sampai ke semua bendang"
+      - "Mengangkut semua jerami mengurangkan sedikit zat dalam tanah"
+  ask:
+    en:
+      - "Is there a baler service in my area?"
+      - "Who buys straw here — cattle farms or mushroom growers?"
+    ms:
+      - "Ada perkhidmatan mesin pembal di kawasan saya?"
+      - "Siapa beli jerami di sini — ladang lembu atau pengusaha cendawan?"
+  hypothesis: Straw has value as cattle feed and mushroom substrate; removal avoids burning and earns income.
+  benefits:
+    - "No burning"
+    - "Extra income"
+    - "Cattle feed"
+  gaps:
+    - "Baler availability"
+    - "Straw prices"
+
+- id: rice_rice_straw_decompose
+  calendar: [main, mulch, main, main, main, main, main, mulch, main, main, main, main]
+  added: []
+  residue: mulch
+  effort: 2
+  title:
+    en: Two rice seasons, spray a decomposer and plough the straw in
+    ms: Dua musim padi, sembur bahan pereput dan bajak masuk jerami
+  idea:
+    en: A decomposer (microbe spray) makes the straw rot quickly, so it can be ploughed in. The straw gives potash and goodness back to the soil, so you may need less fertiliser (baja).
+    ms: Bahan pereput (semburan mikrob) membuat jerami cepat reput supaya boleh dibajak masuk. Jerami memulangkan kalium dan zat ke tanah, jadi mungkin kurang baja diperlukan.
+  start:
+    en: Right after the next harvest
+    ms: Sejurus selepas tuaian seterusnya
+  need:
+    en:
+      - "Decomposer spray"
+      - "Ploughing"
+    ms:
+      - "Bahan pereput"
+      - "Kerja membajak"
+  labour:
+    en: One spray plus ploughing
+    ms: Satu kali sembur dan membajak
+  risks:
+    en:
+      - "Straw that has not rotted can sour the water and hurt young rice"
+      - "Costs money for the spray"
+    ms:
+      - "Jerami yang belum reput boleh merosakkan air dan anak padi"
+      - "Ada kos untuk bahan pereput"
+  ask:
+    en:
+      - "Can I get decomposer through MADA or the farmers' organisation (PPK)?"
+      - "Is the gap before the next season long enough?"
+    ms:
+      - "Boleh dapat bahan pereput melalui MADA atau Pertubuhan Peladang Kawasan (PPK)?"
+      - "Cukupkah masa sebelum musim seterusnya?"
+  hypothesis: Microbial decomposer allows in-field straw incorporation within the short gap, returning K and OM.
+  benefits:
+    - "No burning"
+    - "Returns K and organic matter"
+  gaps:
+    - "Decomposer subsidy"
+    - "Measured yield effect in MADA"
+
+- id: rice_groundnut_offseason
+  calendar: [main, mulch, legume, legume, legume, legume, mulch, mulch, main, main, main, main]
+  added: [peanut]
+  residue: mulch
+  effort: 3
+  title:
+    en: Main-season rice, then groundnut instead of off-season rice
+    ms: Padi musim utama, kemudian kacang tanah sebagai ganti padi luar musim
+  idea:
+    en: In blocks where off-season water is cut, groundnut uses much less water than rice, breaks the rice pest cycle and adds nitrogen.
+    ms: Di blok yang tiada bekalan air luar musim, kacang tanah guna jauh kurang air daripada padi, memutuskan kitaran perosak padi dan menambah nitrogen.
+  caveat:
+    en: Only for blocks where off-season water is cut, or fields that drain well. You may lose off-season rice support. Talk to MADA first.
+    ms: Hanya untuk blok yang tiada air luar musim, atau bendang yang cepat kering. Mungkin hilang bantuan padi luar musim. Bincang dengan MADA dahulu.
+  start:
+    en: After the main-season harvest (February–March)
+    ms: Selepas tuaian musim utama (Februari–Mac)
+  need:
+    en:
+      - "Groundnut seed"
+      - "Raised beds or good drainage"
+      - "A buyer"
+    ms:
+      - "Benih kacang tanah"
+      - "Batas atau saliran yang baik"
+      - "Pembeli"
+  labour:
+    en: More work than rice — making beds and harvesting by hand
+    ms: Lebih banyak kerja daripada padi — buat batas dan tuai dengan tangan
+  risks:
+    en:
+      - "Heavy clay paddy soil holds water and can rot groundnut"
+      - "Neighbours' water can flood your field"
+      - "You need a buyer"
+    ms:
+      - "Tanah liat bendang menakung air dan boleh mereputkan kacang tanah"
+      - "Air dari bendang jiran boleh membanjiri bendang anda"
+      - "Perlu ada pembeli"
+  ask:
+    en:
+      - "Will my block get off-season water this year?"
+      - "Does my field dry out enough?"
+      - "Who buys groundnut here?"
+    ms:
+      - "Adakah blok saya dapat air luar musim tahun ini?"
+      - "Adakah bendang saya cukup kering?"
+      - "Siapa beli kacang tanah di sini?"
+  hypothesis: Legume replaces off-season rice in water-short years; breaks pest cycles; drainage and subsidy are hard constraints.
+  benefits:
+    - "Breaks pest cycle"
+    - "Less water"
+    - "Nitrogen"
+  gaps:
+    - "Which fields drain"
+    - "Groundnut prices"
+    - "How often off-season water is cut"

@@ -1,0 +1,276 @@
+{
+  "id": "nan",
+  "name": "Nan province, northern Thailand",
+  "note": "Approximate bounding box. Replace example points with real field locations.",
+  "bbox": {
+    "west": 100.3,
+    "south": 17.6,
+    "east": 101.4,
+    "north": 19.7
+  },
+  "timezone": "Asia/Bangkok",
+  "baseline_rotation": "maize_mono_burn",
+  "points": [
+    {
+      "id": "nan_center",
+      "label": "Nan province centre (approx., placeholder)",
+      "lat": 18.78,
+      "lon": 100.78
+    }
+  ],
+  "map_center": {
+    "lat": 18.75,
+    "lon": 100.85,
+    "zoom": 8
+  },
+  "country": "Thailand",
+  "flag": "🇹🇭",
+  "language": "th",
+  "system": "Upland maize on hillsides",
+  "burn_practice": "Burning maize stalks and leaves before the next planting",
+  "rotations_file": "data/rotations/nan.yaml",
+  "crop_calendar": {
+    "main_crop": "maize",
+    "note": "ASSUMPTION — typical rain-fed upland maize in northern Thailand. Verify against Thai Dept. of Agriculture / local farmers.",
+    "plant_month": 5,
+    "harvest_month": 9,
+    "harvest_day": 30
+  },
+  "places_note": "Approximate town/district centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "places": [
+    {
+      "id": "mueang_nan",
+      "name": {
+        "en": "Mueang Nan",
+        "th": "เมืองน่าน"
+      },
+      "lat": 18.78,
+      "lon": 100.78
+    },
+    {
+      "id": "pua",
+      "name": {
+        "en": "Pua",
+        "th": "ปัว"
+      },
+      "lat": 19.18,
+      "lon": 100.92
+    },
+    {
+      "id": "tha_wang_pha",
+      "name": {
+        "en": "Tha Wang Pha",
+        "th": "ท่าวังผา"
+      },
+      "lat": 19.12,
+      "lon": 100.8
+    },
+    {
+      "id": "wiang_sa",
+      "name": {
+        "en": "Wiang Sa",
+        "th": "เวียงสา"
+      },
+      "lat": 18.57,
+      "lon": 100.75
+    },
+    {
+      "id": "na_noi",
+      "name": {
+        "en": "Na Noi",
+        "th": "นาน้อย"
+      },
+      "lat": 18.32,
+      "lon": 100.72
+    },
+    {
+      "id": "santi_suk",
+      "name": {
+        "en": "Santi Suk",
+        "th": "สันติสุข"
+      },
+      "lat": 18.92,
+      "lon": 100.95
+    },
+    {
+      "id": "mae_charim",
+      "name": {
+        "en": "Mae Charim",
+        "th": "แม่จริม"
+      },
+      "lat": 18.71,
+      "lon": 101.0
+    },
+    {
+      "id": "bo_kluea",
+      "name": {
+        "en": "Bo Kluea",
+        "th": "บ่อเกลือ"
+      },
+      "lat": 19.15,
+      "lon": 101.16
+    },
+    {
+      "id": "chiang_klang",
+      "name": {
+        "en": "Chiang Klang",
+        "th": "เชียงกลาง"
+      },
+      "lat": 19.29,
+      "lon": 100.86
+    },
+    {
+      "id": "thung_chang",
+      "name": {
+        "en": "Thung Chang",
+        "th": "ทุ่งช้าง"
+      },
+      "lat": 19.4,
+      "lon": 100.88
+    },
+    {
+      "id": "song_khwae",
+      "name": {
+        "en": "Song Khwae",
+        "th": "สองแคว"
+      },
+      "lat": 19.36,
+      "lon": 100.71
+    },
+    {
+      "id": "ban_luang",
+      "name": {
+        "en": "Ban Luang",
+        "th": "บ้านหลวง"
+      },
+      "lat": 18.86,
+      "lon": 100.45
+    },
+    {
+      "id": "na_muen",
+      "name": {
+        "en": "Na Muen",
+        "th": "นาหมื่น"
+      },
+      "lat": 18.18,
+      "lon": 100.66
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "cover",
+    "low_risk",
+    "quick_income",
+    "forage"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "burn",
+      "options": [
+        {
+          "v": "burn",
+          "effects": []
+        },
+        {
+          "v": "plough",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "mulch",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "feed",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope",
+      "default": "gentle",
+      "options": [
+        {
+          "v": "flat",
+          "effects": []
+        },
+        {
+          "v": "gentle",
+          "effects": []
+        },
+        {
+          "v": "steep",
+          "effects": [
+            {
+              "type": "weight_min",
+              "criterion": "cover",
+              "value": 2
+            },
+            {
+              "type": "show",
+              "what": "heavy_rain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "default": "rain",
+      "options": [
+        {
+          "v": "rain",
+          "effects": []
+        },
+        {
+          "v": "some",
+          "effects": [
+            {
+              "type": "window_bonus",
+              "days": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "default": "no",
+      "options": [
+        {
+          "v": "yes",
+          "effects": [
+            {
+              "type": "weight_min",
+              "criterion": "forage",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "v": "no",
+          "effects": [
+            {
+              "type": "weight_max",
+              "criterion": "forage",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

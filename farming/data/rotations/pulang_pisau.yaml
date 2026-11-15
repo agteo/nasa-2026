@@ -1,0 +1,198 @@
+# SI-GENERATED draft (Claude), revised after design review. Indonesian text is a DRAFT TRANSLATION — needs
+# native-speaker review and review by someone who knows peatland farming in Central Kalimantan (penyuluh, BRGM facilitators).
+# Fields: see nan.yaml.
+
+- id: peat_rice_burn
+  baseline: true
+  calendar: [main, main, bare, bare, bare, bare, bare, bare, bare, main, main, main]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: Clear the land with fire, then plant rice
+    id: Membuka lahan dengan api, lalu menanam padi
+  idea:
+    en: The old way. Fire clears weeds and leaves ash that helps rice grow on sour peat soil for one season.
+    id: Cara lama. Api membersihkan gulma dan abunya membantu padi tumbuh di tanah gambut yang asam selama satu musim.
+  why_people:
+    en:
+      - "Cheap and fast"
+      - "Ash makes peat soil less sour for a while"
+    id:
+      - "Murah dan cepat"
+      - "Abu membuat tanah gambut tidak terlalu asam untuk sementara"
+  risks:
+    en:
+      - "Using fire to clear land is against the law in Indonesia — fines and prison"
+      - "Fire can go under the ground into the peat and burn for weeks"
+      - "Every burn makes the peat sink lower so fields flood more"
+      - "The smoke (kabut asap) harms health far away"
+    id:
+      - "Membuka lahan dengan api dilarang hukum di Indonesia — bisa didenda dan dipenjara"
+      - "Api bisa masuk ke dalam gambut dan menyala berminggu-minggu"
+      - "Setiap pembakaran membuat gambut turun sehingga lahan lebih sering banjir"
+      - "Kabut asap merusak kesehatan sampai jauh"
+  hypothesis: Fire is cheap and ash raises peat pH, but peat burns and subsides, fires escape into deep peat, and it drives regional haze.
+  benefits:
+    - "Cheapest land preparation"
+  gaps:
+    - "Peat depth at each field"
+    - "Farm clearing vs escaped peat fire"
+    - "Dry-season water-table level"
+
+- id: peat_rice_noburn_legume
+  calendar: [main, main, legume, legume, legume, mulch, mulch, mulch, mulch, main, main, main]
+  added: [peanut]
+  residue: mulch
+  effort: 2
+  title:
+    en: Prepare land without fire, add lime or compost, then grow peanuts after rice
+    id: Siapkan lahan tanpa bakar, beri kapur atau kompos, lalu tanam kacang tanah setelah padi
+  idea:
+    en: Cut and pile the weeds instead of burning them. Lime (dolomite) or compost does the job of the ash. After the rice, peanuts use the rest of the wet months and feed the soil.
+    id: Tebas dan tumpuk gulma, jangan dibakar. Kapur (dolomit) atau kompos menggantikan fungsi abu. Setelah panen padi, kacang tanah memanfaatkan sisa musim hujan dan menyuburkan tanah.
+  start:
+    en: Before the next rice planting (about September)
+    id: Sebelum tanam padi berikutnya (sekitar September)
+  need:
+    en:
+      - "Lime (dolomite) or compost"
+      - "Peanut seed"
+      - "Tools for slashing"
+    id:
+      - "Kapur dolomit atau kompos"
+      - "Benih kacang tanah"
+      - "Alat untuk menebas"
+  labour:
+    en: More work than burning at land preparation
+    id: Lebih banyak tenaga daripada membakar saat menyiapkan lahan
+  risks:
+    en:
+      - "Do not plant peanuts if water stands on the field"
+      - "Lime and compost cost money"
+      - "You need a buyer for the peanuts"
+    id:
+      - "Jangan tanam kacang tanah jika lahan sering tergenang"
+      - "Kapur dan kompos perlu biaya"
+      - "Perlu pembeli untuk kacang tanah"
+  ask:
+    en:
+      - "Is there a no-burn land preparation (PLTB) programme that gives lime, compost or tools?"
+      - "Can our farmer group (kelompok tani) buy lime together?"
+      - "Who buys peanuts here?"
+    id:
+      - "Apakah ada program Pembukaan Lahan Tanpa Bakar (PLTB) yang memberi kapur, kompos, atau alat?"
+      - "Bisakah kelompok tani membeli kapur bersama?"
+      - "Siapa yang membeli kacang tanah di sini?"
+  hypothesis: Lime/compost substitute for ash; a legume after rice uses remaining wet months and adds N.
+  benefits:
+    - "No fire risk"
+    - "Second income"
+    - "Nitrogen"
+  gaps:
+    - "Access to subsidised lime or compost"
+    - "Drainage of each field"
+    - "Local peanut prices"
+
+- id: peat_pineapple_agroforestry
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [pineapple]
+  residue: mulch
+  effort: 2
+  title:
+    en: Pineapple with fruit trees on shallow peat, no fire
+    id: Nanas dengan pohon buah di gambut dangkal, tanpa bakar
+  idea:
+    en: Pineapple grows on sour peat with little lime and covers the ground all year. It is already grown on peat in Kalimantan and Sumatra.
+    id: Nanas bisa tumbuh di gambut asam dengan sedikit kapur dan menutupi tanah sepanjang tahun. Nanas sudah ditanam di gambut di Kalimantan dan Sumatra.
+  caveat:
+    en: Only on shallow peat, and only without digging new canals. Draining peat makes fires worse and is controlled by law.
+    id: Hanya untuk gambut dangkal, dan tanpa menggali kanal baru. Mengeringkan gambut membuat kebakaran lebih parah dan diatur oleh hukum.
+  start:
+    en: At the start of the rainy season
+    id: Awal musim hujan
+  need:
+    en:
+      - "Pineapple suckers (planting material)"
+      - "Fruit-tree seedlings"
+      - "A buyer or market"
+    id:
+      - "Bibit nanas (anakan)"
+      - "Bibit pohon buah"
+      - "Pembeli atau pasar"
+  labour:
+    en: Planting and weeding in the first year
+    id: Menanam dan menyiangi pada tahun pertama
+  risks:
+    en:
+      - "About 18 months before the first harvest"
+      - "Prices go up and down"
+      - "Do not dig drains on deep peat"
+    id:
+      - "Sekitar 18 bulan sebelum panen pertama"
+      - "Harga naik turun"
+      - "Jangan membuat saluran di gambut dalam"
+  ask:
+    en:
+      - "How deep is the peat on my land?"
+      - "Is there a buyer or a cannery nearby?"
+    id:
+      - "Seberapa dalam gambut di lahan saya?"
+      - "Apakah ada pembeli atau pabrik pengalengan di dekat sini?"
+  hypothesis: Pineapple tolerates acidic peat, gives year-round cover and pays within ~18 months; drainage risk on deep peat.
+  benefits:
+    - "Year-round cover"
+    - "Known market"
+  gaps:
+    - "Peat depth"
+    - "Distance to buyers"
+
+- id: peat_paludiculture
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [jelutung]
+  residue: mulch
+  effort: 3
+  long_term: true
+  title:
+    en: Join a village peat-restoration programme (wet peat and native trees)
+    id: Ikut program restorasi gambut desa (gambut dibasahi dan pohon asli)
+  idea:
+    en: Wet peat does not burn. Restoration programmes block canals to keep peat wet and plant native trees like jelutung, with crops that like wet ground.
+    id: Gambut yang basah tidak terbakar. Program restorasi menyekat kanal agar gambut tetap basah dan menanam pohon asli seperti jelutung, dengan tanaman yang cocok di lahan basah.
+  caveat:
+    en: Keeping peat wet (canal blocking) is decided by the village or the agency, not by one farmer.
+    id: Pembasahan gambut (sekat kanal) diputuskan oleh desa atau lembaga, bukan oleh satu petani.
+  start:
+    en: Ask your village head or the restoration facilitator
+    id: Tanyakan kepada kepala desa atau fasilitator restorasi
+  need:
+    en:
+      - "A village or programme decision"
+      - "Seedlings from the programme"
+    id:
+      - "Keputusan desa atau program"
+      - "Bibit dari program"
+  labour:
+    en: Shared work with the village
+    id: Gotong royong bersama desa
+  risks:
+    en:
+      - "Native trees take 8 or more years to give income"
+      - "Some wetland crops have a small market"
+    id:
+      - "Pohon asli butuh 8 tahun atau lebih untuk menghasilkan"
+      - "Beberapa tanaman lahan basah pasarnya kecil"
+  ask:
+    en:
+      - "Does a restoration programme cover our village?"
+      - "Are there payments or support for joining?"
+    id:
+      - "Apakah ada program restorasi untuk desa kami?"
+      - "Apakah ada bantuan atau insentif jika ikut?"
+  hypothesis: Rewetted peat does not burn; native paludiculture species protect peat long term; community-level decision.
+  benefits:
+    - "Wet peat cannot burn"
+    - "Stops subsidence"
+  gaps:
+    - "Whether programmes reach this village"
+    - "Water-table data (GRACE too coarse)"

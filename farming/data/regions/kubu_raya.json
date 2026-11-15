@@ -1,0 +1,201 @@
+{
+  "id": "kubu_raya",
+  "name": "Kubu Raya, West Kalimantan, Indonesia",
+  "country": "Indonesia",
+  "language": "id",
+  "system": "Vegetables, maize and pineapple on peat land",
+  "burn_practice": "Clearing land with fire in the dry season, partly for ash fertiliser",
+  "note": "Approximate bounding box of Kubu Raya regency (around Pontianak).",
+  "places_note": "Approximate town/sub-district centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "bbox": {
+    "west": 109.0,
+    "south": -1.2,
+    "east": 110.0,
+    "north": 0.3
+  },
+  "timezone": "Asia/Pontianak",
+  "baseline_rotation": "peat_veg_burn",
+  "rotations_file": "data/rotations/kubu_raya.yaml",
+  "points": [
+    {
+      "id": "kr_center",
+      "label": "Rasau Jaya area (approx., placeholder)",
+      "lat": -0.23,
+      "lon": 109.38
+    }
+  ],
+  "crop_calendar": {
+    "main_crop": "vegetables",
+    "note": "ASSUMPTION — vegetables and maize grown most of the year; land cleared with fire in the drier months Jul–Aug. Verify with local penyuluh.",
+    "plant_month": 9,
+    "harvest_month": 6,
+    "harvest_day": 30
+  },
+  "map_center": {
+    "lat": -0.3,
+    "lon": 109.4,
+    "zoom": 9
+  },
+  "places": [
+    {
+      "id": "sungai_raya",
+      "name": {
+        "en": "Sungai Raya",
+        "id": "Sungai Raya"
+      },
+      "lat": -0.05,
+      "lon": 109.37
+    },
+    {
+      "id": "rasau_jaya",
+      "name": {
+        "en": "Rasau Jaya",
+        "id": "Rasau Jaya"
+      },
+      "lat": -0.23,
+      "lon": 109.38
+    },
+    {
+      "id": "sungai_kakap",
+      "name": {
+        "en": "Sungai Kakap",
+        "id": "Sungai Kakap"
+      },
+      "lat": -0.07,
+      "lon": 109.18
+    },
+    {
+      "id": "teluk_pakedai",
+      "name": {
+        "en": "Teluk Pakedai",
+        "id": "Teluk Pakedai"
+      },
+      "lat": -0.3,
+      "lon": 109.2
+    },
+    {
+      "id": "kubu",
+      "name": {
+        "en": "Kubu",
+        "id": "Kubu"
+      },
+      "lat": -0.47,
+      "lon": 109.35
+    },
+    {
+      "id": "terentang",
+      "name": {
+        "en": "Terentang",
+        "id": "Terentang"
+      },
+      "lat": -0.38,
+      "lon": 109.65
+    },
+    {
+      "id": "batu_ampar",
+      "name": {
+        "en": "Batu Ampar",
+        "id": "Batu Ampar"
+      },
+      "lat": -0.85,
+      "lon": 109.45
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "cover",
+    "low_risk",
+    "quick_income"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "fire",
+      "options": [
+        {
+          "v": "fire",
+          "effects": []
+        },
+        {
+          "v": "slash",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "spray",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "other",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peat_depth",
+      "default": "unknown",
+      "options": [
+        {
+          "v": "shallow",
+          "effects": []
+        },
+        {
+          "v": "deep",
+          "effects": [
+            {
+              "type": "block",
+              "rotation": "peat_pineapple_liberica",
+              "reason": "deep_peat"
+            }
+          ]
+        },
+        {
+          "v": "unknown",
+          "effects": [
+            {
+              "type": "warn",
+              "rotation": "peat_pineapple_liberica",
+              "reason": "check_peat_depth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing_water",
+      "default": "sometimes",
+      "options": [
+        {
+          "v": "often",
+          "effects": [
+            {
+              "type": "block",
+              "rotation": "peat_veg_compost_legume",
+              "reason": "waterlogged"
+            }
+          ]
+        },
+        {
+          "v": "sometimes",
+          "effects": []
+        },
+        {
+          "v": "never",
+          "effects": []
+        }
+      ]
+    }
+  ]
+}

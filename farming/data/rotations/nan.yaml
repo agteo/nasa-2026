@@ -1,0 +1,207 @@
+# SI-GENERATED draft (Claude), revised after design review. Thai text is a DRAFT TRANSLATION — needs native-speaker
+# and agronomist review (e.g. Highland Research and Development Institute, local เกษตรตำบล).
+#
+# Farmer-facing fields (per language): title, idea, start, need, labour, risks, ask, why_people (baseline), caveat
+# Scoring fields: calendar (Jan..Dec: bare/main/relay/legume/mulch/perennial), added, residue, relay_days, effort (1 easy – 3 hard), long_term
+# Analyst fields (English, explore page only): hypothesis, benefits, gaps
+
+- id: maize_mono_burn
+  baseline: true
+  calendar: [bare, bare, bare, bare, main, main, main, main, main, bare, bare, bare]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: Maize, then burn the stalks
+    th: ปลูกข้าวโพดเลี้ยงสัตว์ แล้วเผาตอซัง
+  idea:
+    en: The usual way. Grow feed maize in the rainy season and burn what is left before planting again.
+    th: วิธีที่ทำกันอยู่ ปลูกข้าวโพดเลี้ยงสัตว์ช่วงฝน แล้วเผาเศษที่เหลือก่อนปลูกรอบใหม่
+  why_people:
+    en:
+      - "Quick and cheap way to clear the field"
+      - "Little work before planting"
+      - "The buyer is already there"
+    th:
+      - "เคลียร์แปลงได้เร็วและถูก"
+      - "ใช้แรงงานน้อยก่อนปลูก"
+      - "มีผู้รับซื้ออยู่แล้ว"
+  risks:
+    en:
+      - "Smoke and PM2.5 haze harm everyone's health in Feb–Apr"
+      - "Burning takes goodness out of the soil every year"
+      - "Bare slopes wash away in the first heavy rains"
+      - "Burning may be banned in the dry season"
+    th:
+      - "ควันและฝุ่น PM2.5 ทำร้ายสุขภาพทุกคนช่วง ก.พ.–เม.ย."
+      - "การเผาทำให้ดินเสื่อมลงทุกปี"
+      - "ดินบนที่ลาดชันถูกชะล้างเมื่อฝนหนักแรก"
+      - "ช่วงหน้าแล้งอาจมีประกาศห้ามเผา"
+  hypothesis: Simple and contract-backed, but leaves the field bare and burned in the dry season, adds to haze, and exposes steep slopes to the first monsoon storms.
+  benefits:
+    - "Familiar practice with a guaranteed buyer"
+    - "Lowest labour"
+  gaps:
+    - "Actual fertiliser use and yields per field"
+    - "How much detected fire is maize residue vs forest or cross-border fire"
+
+- id: maize_relay_bean
+  calendar: [mulch, mulch, mulch, mulch, main, main, main, relay, relay, legume, legume, mulch]
+  added: [rice_bean]
+  relay_days: 60
+  residue: mulch
+  effort: 1
+  title:
+    en: Sow beans into the maize before harvest, keep the stalks
+    th: หยอดถั่วแซมในแปลงข้าวโพดก่อนเก็บเกี่ยว และเก็บตอซังไว้คลุมดิน
+  idea:
+    en: Sow a bean between the maize rows about 2 months before harvest. It uses the last rain, feeds the soil, and the maize stalks stay on the ground instead of being burned.
+    th: หยอดถั่วระหว่างแถวข้าวโพดประมาณ 2 เดือนก่อนเก็บเกี่ยว ถั่วใช้น้ำฝนช่วงท้าย ช่วยบำรุงดิน และเก็บต้นข้าวโพดไว้คลุมดินแทนการเผา
+  start:
+    en: Early August, while the maize is still standing
+    th: ต้นเดือนสิงหาคม ขณะที่ข้าวโพดยังยืนต้นอยู่
+  need:
+    en:
+      - "Bean seed (rice bean or another local bean)"
+      - "A hand tool for sowing"
+    th:
+      - "เมล็ดถั่ว (ถั่วนิ้วนางแดงหรือถั่วพื้นบ้าน)"
+      - "เครื่องมือหยอดเมล็ด"
+  labour:
+    en: Some extra work at sowing and at bean harvest
+    th: ต้องใช้แรงงานเพิ่มช่วงหยอดเมล็ดและเก็บถั่ว
+  risks:
+    en:
+      - "Beans may fail if the rain stops early"
+      - "Dry stalks on the ground can catch fire from a neighbour's burn — make a firebreak"
+      - "You need a buyer for the beans or use them at home"
+    th:
+      - "ถั่วอาจไม่ได้ผลถ้าฝนหมดเร็ว"
+      - "ตอซังแห้งอาจติดไฟจากการเผาของแปลงข้างเคียง ควรทำแนวกันไฟ"
+      - "ต้องมีผู้รับซื้อถั่ว หรือใช้บริโภคเอง"
+  ask:
+    en:
+      - "Which bean grows well between maize here?"
+      - "Where can I get seed?"
+      - "Is there a buyer for the beans?"
+    th:
+      - "ถั่วชนิดไหนปลูกแซมข้าวโพดในพื้นที่นี้ได้ดี"
+      - "หาเมล็ดพันธุ์ได้ที่ไหน"
+      - "มีคนรับซื้อถั่วไหม"
+  hypothesis: Relay-sown legume uses the end-of-monsoon moisture (the rain-fed window after maize harvest is short), adds nitrogen and gives a reason not to burn.
+  benefits:
+    - "Adds nitrogen"
+    - "Second small crop"
+    - "Mulch instead of burning"
+  gaps:
+    - "Relay-cropping trials on Nan slopes"
+    - "Bean prices and buyers"
+    - "Field-level soil moisture after harvest"
+
+- id: maize_pigeonpea_intercrop
+  calendar: [legume, legume, mulch, mulch, main, main, main, main, main, legume, legume, legume]
+  added: [pigeon_pea]
+  residue: mulch
+  effort: 2
+  title:
+    en: Grow pigeon pea with the maize, keep the stalks
+    th: ปลูกถั่วมะแฮะร่วมกับข้าวโพด และเก็บตอซังไว้คลุมดิน
+  idea:
+    en: Pigeon pea grows slowly with the maize, then keeps growing into the dry season. Its deep roots hold the soil on slopes, and the leaves feed animals.
+    th: ถั่วมะแฮะโตช้าๆ ไปพร้อมข้าวโพด และยังเขียวต่อในหน้าแล้ง รากลึกช่วยยึดดินบนที่ลาดชัน ใบใช้เลี้ยงสัตว์ได้
+  start:
+    en: When you plant maize (May–June)
+    th: พร้อมกับการปลูกข้าวโพด (พ.ค.–มิ.ย.)
+  need:
+    en:
+      - "Pigeon pea seed"
+      - "Wider spacing in some maize rows"
+    th:
+      - "เมล็ดถั่วมะแฮะ"
+      - "เว้นระยะแถวข้าวโพดให้กว้างขึ้นบางแถว"
+  labour:
+    en: A little extra at planting; cutting branches in the dry season
+    th: เพิ่มแรงงานเล็กน้อยตอนปลูก และตัดกิ่งในหน้าแล้ง
+  risks:
+    en:
+      - "It can take light from the maize and lower its yield a little"
+      - "The market for pigeon pea grain is small"
+      - "Dry stalks can catch fire from a neighbour's burn — make a firebreak"
+    th:
+      - "อาจบังแสงข้าวโพดและทำให้ผลผลิตลดลงเล็กน้อย"
+      - "ตลาดรับซื้อเมล็ดถั่วมะแฮะยังเล็ก"
+      - "ตอซังแห้งอาจติดไฟจากแปลงข้างเคียง ควรทำแนวกันไฟ"
+  ask:
+    en:
+      - "How much maize yield might I lose?"
+      - "Who would buy the grain or the leaves for animals?"
+      - "Where can I get seed?"
+    th:
+      - "ผลผลิตข้าวโพดจะลดลงเท่าไร"
+      - "ใครจะรับซื้อเมล็ดหรือใบสำหรับเลี้ยงสัตว์"
+      - "หาเมล็ดพันธุ์ได้ที่ไหน"
+  hypothesis: Deep-rooted pigeon pea keeps the ground covered into the dry season, cuts erosion on slopes, and adds forage.
+  benefits:
+    - "Living cover in the dry season"
+    - "Fixes nitrogen"
+    - "Forage"
+  gaps:
+    - "Yield trade-off data for northern Thai slopes"
+    - "Livestock numbers that would use the forage"
+
+- id: agroforestry_transition
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [mucuna, coffee]
+  residue: mulch
+  effort: 3
+  long_term: true
+  title:
+    en: Slowly change a steep plot to coffee and fruit trees
+    th: ค่อยๆ เปลี่ยนแปลงที่ลาดชันเป็นกาแฟและไม้ผล
+  idea:
+    en: Plant coffee under shade trees on your steepest plot, with a cover bean between them. The ground stays covered all year and there is nothing to burn.
+    th: ปลูกกาแฟใต้ร่มไม้ในแปลงที่ชันที่สุด และปลูกถั่วคลุมดินระหว่างแถว ดินจะมีสิ่งปกคลุมตลอดปีและไม่ต้องเผา
+  caveat:
+    en: Only if you have rights to the land or a land-allocation permit, and the plot is high enough for coffee (about 800 m or more). Ask first.
+    th: เหมาะเฉพาะเมื่อมีสิทธิ์ในที่ดินหรือได้รับการจัดสรรที่ดินทำกิน และแปลงสูงพอสำหรับกาแฟ (ประมาณ 800 เมตรขึ้นไป) ควรสอบถามก่อน
+  start:
+    en: Start with a small part of one plot, at the start of the rains
+    th: เริ่มจากพื้นที่เล็กๆ ในแปลงเดียว ช่วงต้นฤดูฝน
+  need:
+    en:
+      - "Coffee and shade-tree seedlings"
+      - "Water for young plants in the first dry season"
+      - "A coffee buyer or processing group"
+    th:
+      - "กล้ากาแฟและกล้าไม้ให้ร่ม"
+      - "น้ำรดต้นกล้าในหน้าแล้งปีแรก"
+      - "ผู้รับซื้อหรือกลุ่มแปรรูปกาแฟ"
+  labour:
+    en: A lot in the first 2 years, then steady
+    th: ใช้แรงงานมากใน 2 ปีแรก จากนั้นจะคงที่
+  risks:
+    en:
+      - "No coffee income for 3 or more years"
+      - "Young plants can die in the first dry season"
+      - "You may lose your maize contract income on that plot"
+    th:
+      - "ไม่มีรายได้จากกาแฟอย่างน้อย 3 ปี"
+      - "ต้นกล้าอาจตายในหน้าแล้งปีแรก"
+      - "รายได้จากข้าวโพดในแปลงนั้นจะหายไป"
+  ask:
+    en:
+      - "Can I plant trees on this land?"
+      - "Is there a programme that gives seedlings or loans?"
+      - "Is my plot high enough for coffee?"
+    th:
+      - "ที่ดินแปลงนี้ปลูกไม้ยืนต้นได้หรือไม่"
+      - "มีโครงการแจกกล้าไม้หรือสินเชื่อไหม"
+      - "แปลงของฉันสูงพอสำหรับกาแฟหรือไม่"
+  hypothesis: Permanent cover on the steepest plots; high soil and erosion benefit, slow income; tenure and elevation are hard constraints.
+  benefits:
+    - "Permanent cover and roots on steep land"
+    - "No annual burning"
+  gaps:
+    - "Which plots are steep and high enough (needs SRTM slope/elevation)"
+    - "Land tenure"
+    - "Access to processing and buyers"

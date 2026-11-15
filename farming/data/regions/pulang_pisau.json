@@ -1,0 +1,202 @@
+{
+  "id": "pulang_pisau",
+  "name": "Pulang Pisau, Central Kalimantan, Indonesia",
+  "country": "Indonesia",
+  "flag": "🇮🇩",
+  "language": "id",
+  "system": "Smallholder rice and food crops on peatland",
+  "burn_practice": "Clearing and fertilising land with fire before planting",
+  "note": "Approximate bounding box of Pulang Pisau regency. Replace example points with real field locations.",
+  "bbox": {
+    "west": 113.5,
+    "south": -3.4,
+    "east": 114.6,
+    "north": -2.0
+  },
+  "timezone": "Asia/Jakarta",
+  "baseline_rotation": "peat_rice_burn",
+  "rotations_file": "data/rotations/pulang_pisau.yaml",
+  "points": [
+    {
+      "id": "pp_center",
+      "label": "Pulang Pisau regency centre (approx., placeholder)",
+      "lat": -2.8,
+      "lon": 114.0
+    }
+  ],
+  "crop_calendar": {
+    "main_crop": "rice",
+    "note": "ASSUMPTION — one rain-fed rice crop a year, planted Oct, harvested Feb; land cleared with fire Aug–Sep. Verify with local farmers / Dinas Pertanian.",
+    "plant_month": 10,
+    "harvest_month": 2,
+    "harvest_day": 28
+  },
+  "map_center": {
+    "lat": -2.7,
+    "lon": 114.05,
+    "zoom": 8
+  },
+  "places_note": "Approximate town/district centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "places": [
+    {
+      "id": "kahayan_hilir",
+      "name": {
+        "en": "Kahayan Hilir (Pulang Pisau town)",
+        "id": "Kahayan Hilir (Kota Pulang Pisau)"
+      },
+      "lat": -2.74,
+      "lon": 114.25
+    },
+    {
+      "id": "maliku",
+      "name": {
+        "en": "Maliku",
+        "id": "Maliku"
+      },
+      "lat": -2.86,
+      "lon": 114.08
+    },
+    {
+      "id": "pandih_batu",
+      "name": {
+        "en": "Pandih Batu",
+        "id": "Pandih Batu"
+      },
+      "lat": -2.95,
+      "lon": 114.15
+    },
+    {
+      "id": "jabiren_raya",
+      "name": {
+        "en": "Jabiren Raya",
+        "id": "Jabiren Raya"
+      },
+      "lat": -2.5,
+      "lon": 114.18
+    },
+    {
+      "id": "sebangau_kuala",
+      "name": {
+        "en": "Sebangau Kuala",
+        "id": "Sebangau Kuala"
+      },
+      "lat": -3.1,
+      "lon": 113.95
+    },
+    {
+      "id": "kahayan_kuala",
+      "name": {
+        "en": "Kahayan Kuala",
+        "id": "Kahayan Kuala"
+      },
+      "lat": -3.22,
+      "lon": 114.3
+    },
+    {
+      "id": "kahayan_tengah",
+      "name": {
+        "en": "Kahayan Tengah",
+        "id": "Kahayan Tengah"
+      },
+      "lat": -2.25,
+      "lon": 113.95
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "cover",
+    "low_risk",
+    "quick_income"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "fire",
+      "options": [
+        {
+          "v": "fire",
+          "effects": []
+        },
+        {
+          "v": "slash",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "spray",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "other",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing_water",
+      "default": "sometimes",
+      "options": [
+        {
+          "v": "often",
+          "effects": [
+            {
+              "type": "block",
+              "rotation": "peat_rice_noburn_legume",
+              "reason": "waterlogged"
+            }
+          ]
+        },
+        {
+          "v": "sometimes",
+          "effects": []
+        },
+        {
+          "v": "never",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "id": "peat_depth",
+      "default": "unknown",
+      "options": [
+        {
+          "v": "shallow",
+          "effects": []
+        },
+        {
+          "v": "deep",
+          "effects": [
+            {
+              "type": "block",
+              "rotation": "peat_pineapple_agroforestry",
+              "reason": "deep_peat"
+            }
+          ]
+        },
+        {
+          "v": "unknown",
+          "effects": [
+            {
+              "type": "warn",
+              "rotation": "peat_pineapple_agroforestry",
+              "reason": "check_peat_depth"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

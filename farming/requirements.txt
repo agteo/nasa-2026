@@ -1,0 +1,6 @@
+requests>=2.31
+pyyaml>=6.0
+pandas>=2.2
+earthaccess>=0.11   # NASA Earthdata downloads (SRTM, MODIS, IMERG, SMAP) for later steps
+numpy>=2.0
+rasterio>=1.4         # Indonesia district screen (reads ESA WorldCover cloud GeoTIFFs)

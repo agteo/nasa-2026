@@ -1,0 +1,166 @@
+# SI-GENERATED draft (Claude). Indonesian text is a DRAFT TRANSLATION. Needs review by people who know dryland
+# maize and cattle farming in Sumbawa, Dompu and Bima (Dinas Pertanian NTB, penyuluh, BPTP NTB).
+# calendar Jan..Dec (main = maize, planted with the rains in Dec, harvested Mar–Apr).
+
+- id: maize_burn_ntb
+  baseline: true
+  calendar: [main, main, main, main, bare, bare, bare, bare, bare, bare, bare, main]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: "Maize, then burn the stalks and slopes before the rains"
+    id: "Jagung, lalu membakar batang dan lereng sebelum hujan"
+  idea:
+    en: "The usual way. Maize grows in the short rainy season. The stalks and grass are burned before planting again."
+    id: "Cara yang biasa. Jagung ditanam di musim hujan yang pendek. Batang dan rumput dibakar sebelum tanam lagi."
+  why_people:
+    en:
+      - "Quick way to clear the field before the rains"
+      - "Little work"
+    id:
+      - "Cara cepat membersihkan lahan sebelum hujan"
+      - "Sedikit tenaga"
+  risks:
+    en:
+      - "Bare, burned slopes wash away in the first heavy rains"
+      - "Burning wastes stalks that could feed cattle in the long dry season"
+      - "Fire can spread into forest and other fields"
+    id:
+      - "Lereng gundul bekas bakar tergerus pada hujan lebat pertama"
+      - "Membakar membuang batang yang bisa jadi pakan sapi di kemarau panjang"
+      - "Api bisa menjalar ke hutan dan lahan lain"
+  hypothesis: Habitual dry-season burning on maize land; the island's every-year farm fires.
+  benefits: [Fast, cheap]
+  gaps: [Share of fire on maize vs grazing land, Slope per field]
+
+- id: maize_stover_cattle
+  calendar: [main, main, main, main, bare, bare, bare, bare, bare, bare, bare, main]
+  added: []
+  residue: removed
+  forage: true
+  extra_income: true
+  effort: 1
+  title:
+    en: "Keep the maize stalks as cattle feed for the dry season"
+    id: "Simpan batang jagung sebagai pakan sapi di musim kemarau"
+  idea:
+    en: "Cut and store the stalks after harvest. Chopped or fermented stalks (silage) feed cattle through the long dry season, when grass runs out."
+    id: "Potong dan simpan batang setelah panen. Batang yang dicacah atau difermentasi (silase) menjadi pakan sapi selama kemarau panjang saat rumput habis."
+  start:
+    en: "Right after the maize harvest (April)"
+    id: "Segera setelah panen jagung (April)"
+  need:
+    en:
+      - "A place to store stalks"
+      - "A chopper or plastic drums for silage (optional)"
+    id:
+      - "Tempat menyimpan batang"
+      - "Mesin pencacah atau drum plastik untuk silase (tidak wajib)"
+  labour:
+    en: "Cutting and carrying stalks after harvest"
+    id: "Memotong dan mengangkut batang setelah panen"
+  risks:
+    en:
+      - "Stored stalks can rot or catch fire if kept badly"
+      - "Taking all stalks away leaves the soil bare — leave some on slopes"
+    id:
+      - "Batang yang disimpan bisa busuk atau terbakar jika tidak dijaga"
+      - "Mengangkut semua batang membuat tanah terbuka — sisakan sebagian di lereng"
+  ask:
+    en:
+      - "Is there training or a chopper for making silage?"
+      - "Can I sell stalks to cattle owners nearby?"
+    id:
+      - "Apakah ada pelatihan atau mesin pencacah untuk membuat silase?"
+      - "Bisakah saya menjual batang ke peternak di sekitar?"
+  hypothesis: Stover has high value as dry-season feed for the island's large cattle herds; removing it from the field avoids burning.
+  benefits: [No burning, Dry-season feed, Saves money on feed]
+  gaps: [Storage practice, Cattle numbers per household]
+
+- id: maize_mungbean_ntb
+  calendar: [main, main, main, relay, legume, mulch, mulch, mulch, mulch, mulch, mulch, main]
+  added: [mung_bean]
+  relay_days: 30
+  residue: mulch
+  effort: 1
+  title:
+    en: "Sow mung bean into the maize before harvest, keep the stalks as mulch"
+    id: "Tanam kacang hijau di sela jagung sebelum panen, sisakan batang sebagai mulsa"
+  idea:
+    en: "Mung bean needs about 2 months and little water. Sown into the maize about a month before harvest, it uses the last rain and feeds the soil."
+    id: "Kacang hijau butuh sekitar 2 bulan dan sedikit air. Ditanam di sela jagung sebulan sebelum panen, ia memakai sisa hujan dan menyuburkan tanah."
+  start:
+    en: "March, about a month before the maize harvest"
+    id: "Maret, sekitar sebulan sebelum panen jagung"
+  need:
+    en:
+      - "Mung bean seed"
+    id:
+      - "Benih kacang hijau"
+  labour:
+    en: "Sowing and a second harvest"
+    id: "Menanam dan panen kedua"
+  risks:
+    en:
+      - "If the rain stops early, the beans may fail"
+      - "Dry mulch can catch fire from a neighbour's burn — make a firebreak"
+    id:
+      - "Jika hujan berhenti lebih awal, kacang bisa gagal"
+      - "Mulsa kering bisa terbakar dari api tetangga — buat sekat bakar"
+  ask:
+    en:
+      - "Which mung bean variety is best here?"
+      - "Who buys mung bean in Bima or Dompu?"
+    id:
+      - "Varietas kacang hijau mana yang paling cocok di sini?"
+      - "Siapa yang membeli kacang hijau di Bima atau Dompu?"
+  hypothesis: Short legume relay uses end-of-season moisture; mung bean is already a known crop in Bima.
+  benefits: [Nitrogen, Second crop, Mulch instead of burning]
+  gaps: [Rain timing in dry years, Bean prices]
+
+- id: maize_gliricidia_cashew
+  calendar: [perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial, perennial]
+  added: [gliricidia, cashew]
+  residue: mulch
+  effort: 3
+  long_term: true
+  title:
+    en: "On steep slopes: hedges of gliricidia between maize strips, with cashew trees"
+    id: "Di lereng curam: pagar gamal di antara jalur jagung, dengan pohon jambu mete"
+  idea:
+    en: "Plant gliricidia (gamal) hedges along the slope. They hold soil, feed the soil and give cattle feed. Cashew trees give long-term income on dry, steep land."
+    id: "Tanam pagar gamal mengikuti kontur lereng. Gamal menahan tanah, menyuburkan tanah, dan menjadi pakan sapi. Pohon jambu mete memberi penghasilan jangka panjang di lahan kering dan curam."
+  caveat:
+    en: "Only on land you have the right to plant trees on. Ask first."
+    id: "Hanya di lahan yang boleh ditanami pohon. Tanyakan dulu."
+  start:
+    en: "At the start of the rains (December)"
+    id: "Awal musim hujan (Desember)"
+  need:
+    en:
+      - "Gliricidia cuttings and cashew seedlings"
+      - "Marking the contour lines"
+    id:
+      - "Stek gamal dan bibit jambu mete"
+      - "Menandai garis kontur"
+  labour:
+    en: "A lot in the first year, then cutting hedges"
+    id: "Banyak di tahun pertama, lalu memangkas pagar"
+  risks:
+    en:
+      - "Cashew takes 3 or more years to give nuts"
+      - "Hedges take a little land from maize"
+    id:
+      - "Jambu mete butuh 3 tahun atau lebih untuk berbuah"
+      - "Pagar mengambil sedikit lahan jagung"
+  ask:
+    en:
+      - "Is there a programme that gives gliricidia or cashew seedlings?"
+      - "Can I plant trees on this land?"
+    id:
+      - "Apakah ada program yang memberi bibit gamal atau jambu mete?"
+      - "Bolehkah saya menanam pohon di lahan ini?"
+  hypothesis: Contour hedgerows plus tree crops cut erosion and give forage; long-term income.
+  benefits: [Erosion control, Forage, Long-term income]
+  gaps: [Land tenure, Seedling supply]
