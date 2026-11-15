@@ -8,9 +8,11 @@
 window.I18N = {
   en: {
     _name: "English", _draft: false,
+    demo_badge: "Sample plan", demo_note: "This is an example for a rice farmer in Chum Saeng, Nakhon Sawan, who burns straw, has some irrigation, and wants no smoke, less fertiliser to buy and money soon. Make one for your own farm in about three minutes.", demo_cta: "Make a plan for my farm",
+    map_credit: "Background: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data), CC BY 4.0.",
     already_doing: "You already do something like this", baseline_noburn: "{crop} as you grow it now, without burning", baseline_noburn_note: "You told us you don't burn crop waste. That is already the most important step; the ideas below may add more.", what_common: "Common practice here", compare_common: "Compared with common practice here", change_intro_none: "None of these options beats what you do now on the goals you chose. This is the easiest no-burn change to consider.", note_rainfed_one_crop: "Without irrigation, most farms here grow one rice crop a year. The calendar assumes two, so check the comparison with your officer.",
     assume_note: "The crop calendar and district locations are estimates that need local checking. Rain and soil wetness come from one NASA POWER point, averaged {y1}–{y2}.",
-    map_caption: "Fires on farmland and scrub seen from space, {years} (NASA VIIRS; forest fires not shown). Darker = more often. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
+    map_caption: "Fires on farmland and scrub seen from space, {years} (NASA VIIRS; forest fires not shown). Bigger dot = more fires. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
     hero_eyebrow: "NASA satellite data for your farm", hero_title: "Plan next season without burning", hero_body: "See what satellites saw on farms near you, and get one practical change to try.", nav_place: "Place", nav_farm: "Farm", nav_goals: "Goals", nav_plan: "Plan", draft_short: "", plan_for: "Your plan for {place}",
     tagline: "See what your field does through the year, and one change you could try.",
     language: "Language",
@@ -85,9 +87,11 @@ window.I18N = {
 
   th: {
     _name: "ไทย", _draft: true,
+    demo_badge: "แผนตัวอย่าง", demo_note: "นี่คือตัวอย่างสำหรับชาวนาในอำเภอชุมแสง จังหวัดนครสวรรค์ ที่เผาฟาง มีน้ำชลประทานบ้าง และอยากให้ไม่มีควัน ซื้อปุ๋ยน้อยลง และมีรายได้เร็ว ทำแผนสำหรับแปลงของคุณเองได้ในประมาณ 3 นาที", demo_cta: "ทำแผนสำหรับแปลงของฉัน",
+    map_credit: "ภาพพื้นหลัง: Sentinel-2 cloudless 2016 โดย EOX (ดัดแปลงจากข้อมูล Copernicus Sentinel) CC BY 4.0",
     already_doing: "คุณทำคล้ายแบบนี้อยู่แล้ว", baseline_noburn: "ปลูก{crop}แบบที่ทำอยู่ โดยไม่เผา", baseline_noburn_note: "คุณบอกว่าไม่เผาเศษพืช นั่นเป็นก้าวที่สำคัญที่สุดแล้ว ทางเลือกด้านล่างอาจช่วยเพิ่มประโยชน์ได้อีก", what_common: "วิธีที่นิยมในพื้นที่", compare_common: "เทียบกับวิธีที่นิยมในพื้นที่", change_intro_none: "ไม่มีทางเลือกใดดีกว่าวิธีที่คุณทำอยู่ตามเป้าหมายที่เลือก นี่คือการเปลี่ยนแบบไม่เผาที่ลองได้ง่ายที่สุด", note_rainfed_one_crop: "หากไม่มีน้ำชลประทาน แปลงส่วนใหญ่ที่นี่ทำนาปีละครั้ง ปฏิทินนี้สมมติว่าทำ 2 ครั้ง ควรตรวจการเปรียบเทียบกับเจ้าหน้าที่",
     assume_note: "ปฏิทินการปลูกและตำแหน่งอำเภอเป็นค่าประมาณที่ต้องตรวจสอบในพื้นที่ ข้อมูลฝนและความชื้นดินมาจากจุด NASA POWER จุดเดียว เฉลี่ยปี {y1}–{y2}",
-    map_caption: "ไฟบนพื้นที่เกษตรและป่าละเมาะที่ดาวเทียมเห็น {years} (NASA VIIRS ไม่แสดงไฟป่า) สีเข้ม = พบบ่อย วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
+    map_caption: "ไฟบนพื้นที่เกษตรและป่าละเมาะที่ดาวเทียมเห็น {years} (NASA VIIRS ไม่แสดงไฟป่า) จุดใหญ่ = ไฟมาก วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
     hero_eyebrow: "ข้อมูลดาวเทียม NASA สำหรับแปลงของคุณ", hero_title: "วางแผนฤดูหน้าโดยไม่ต้องเผา", hero_body: "ดูว่าดาวเทียมเห็นอะไรในแปลงใกล้บ้านคุณ และรับข้อเสนอหนึ่งข้อที่ลองทำได้จริง", nav_place: "พื้นที่", nav_farm: "แปลง", nav_goals: "เป้าหมาย", nav_plan: "แผน", draft_short: "คำแปลฉบับร่าง", plan_for: "แผนสำหรับ{place}",
     tagline: "ดูว่าแปลงของคุณเป็นอย่างไรตลอดปี และสิ่งหนึ่งที่ลองเปลี่ยนได้",
     language: "ภาษา",
@@ -162,9 +166,11 @@ window.I18N = {
 
   id: {
     _name: "Bahasa Indonesia", _draft: true,
+    demo_badge: "Contoh rencana", demo_note: "Ini contoh untuk petani padi di Chum Saeng, Nakhon Sawan, yang membakar jerami, punya sedikit irigasi, dan ingin tanpa asap, hemat pupuk, dan cepat menghasilkan. Buat rencana untuk lahan Anda sendiri dalam sekitar tiga menit.", demo_cta: "Buat rencana untuk lahan saya",
+    map_credit: "Latar: Sentinel-2 cloudless 2016 oleh EOX (berisi data Copernicus Sentinel yang dimodifikasi), CC BY 4.0.",
     already_doing: "Anda sudah melakukan hal serupa", baseline_noburn: "{crop} seperti yang Anda tanam sekarang, tanpa membakar", baseline_noburn_note: "Anda mengatakan tidak membakar sisa tanaman. Itu sudah langkah terpenting; pilihan di bawah mungkin menambah manfaat.", what_common: "Cara yang umum di sini", compare_common: "Dibandingkan cara yang umum di sini", change_intro_none: "Tidak ada pilihan yang lebih baik daripada cara Anda sekarang untuk tujuan yang Anda pilih. Ini perubahan tanpa bakar yang paling mudah dipertimbangkan.", note_rainfed_one_crop: "Tanpa irigasi, kebanyakan sawah di sini hanya ditanami padi sekali setahun. Kalender ini menganggap dua kali, jadi periksa perbandingannya dengan penyuluh.",
     assume_note: "Kalender tanam dan lokasi kecamatan adalah perkiraan yang perlu dicek di lapangan. Data hujan dan kelembapan tanah dari satu titik NASA POWER, rata-rata {y1}–{y2}.",
-    map_caption: "Api di lahan pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditampilkan). Makin gelap = makin sering. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
+    map_caption: "Api di lahan pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditampilkan). Titik lebih besar = lebih banyak api. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk lahan Anda", hero_title: "Rencanakan musim depan tanpa membakar", hero_body: "Lihat apa yang terlihat satelit di lahan dekat Anda, dan dapatkan satu perubahan yang bisa dicoba.", nav_place: "Lokasi", nav_farm: "Lahan", nav_goals: "Tujuan", nav_plan: "Rencana", draft_short: "Terjemahan draf", plan_for: "Rencana untuk {place}",
     tagline: "Lihat keadaan lahan Anda sepanjang tahun, dan satu perubahan yang bisa dicoba.",
     language: "Bahasa",
@@ -239,9 +245,11 @@ window.I18N = {
 
   ms: {
     _name: "Bahasa Melayu", _draft: true,
+    demo_badge: "Contoh pelan", demo_note: "Ini contoh untuk pesawah di Chum Saeng, Nakhon Sawan, yang membakar jerami, ada sedikit pengairan, dan mahu tiada asap, kurang beli baja dan cepat dapat duit. Buat pelan untuk ladang anda sendiri dalam kira-kira tiga minit.", demo_cta: "Buat pelan untuk ladang saya",
+    map_credit: "Latar: Sentinel-2 cloudless 2016 oleh EOX (mengandungi data Copernicus Sentinel yang diubah suai), CC BY 4.0.",
     already_doing: "Anda sudah buat sesuatu seperti ini", baseline_noburn: "{crop} seperti yang anda tanam sekarang, tanpa membakar", baseline_noburn_note: "Anda kata tidak membakar sisa tanaman. Itu sudah langkah paling penting; cadangan di bawah mungkin menambah manfaat.", what_common: "Amalan biasa di sini", compare_common: "Berbanding amalan biasa di sini", change_intro_none: "Tiada pilihan yang lebih baik daripada cara anda sekarang untuk matlamat yang anda pilih. Ini perubahan tanpa bakar yang paling mudah dipertimbangkan.", note_rainfed_one_crop: "Tanpa pengairan, kebanyakan bendang di sini hanya ditanam padi sekali setahun. Kalendar ini menganggap dua kali, jadi semak perbandingan dengan pegawai.",
     assume_note: "Kalendar tanaman dan lokasi daerah adalah anggaran yang perlu disemak di lapangan. Data hujan dan kelembapan tanah daripada satu titik NASA POWER, purata {y1}–{y2}.",
-    map_caption: "Api di tanah pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditunjukkan). Lebih gelap = lebih kerap. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
+    map_caption: "Api di tanah pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditunjukkan). Titik lebih besar = lebih banyak api. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk ladang anda", hero_title: "Rancang musim depan tanpa membakar", hero_body: "Lihat apa yang dikesan satelit di ladang berhampiran anda, dan dapatkan satu perubahan yang boleh dicuba.", nav_place: "Lokasi", nav_farm: "Ladang", nav_goals: "Matlamat", nav_plan: "Pelan", draft_short: "Terjemahan draf", plan_for: "Pelan untuk {place}",
     tagline: "Lihat keadaan bendang anda sepanjang tahun, dan satu perubahan yang boleh dicuba.",
     language: "Bahasa",

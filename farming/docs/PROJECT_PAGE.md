@@ -30,7 +30,8 @@ https://nasa-2026-app.vercel.app/
 WHAT IT DOES
 Landing page: an interactive map of six farming areas over NASA GIBS satellite imagery from each area's worst burning day, with every NASA FIRMS fire detection from 2015 to 2025.
 Farmer tool, in four short steps:
-1. Place: choose a district. A small map shows where satellites saw fire on farmland and scrub nearby (forest fire is left out).
+A first-time visitor sees a finished sample plan, then makes their own.
+1. Place: choose a district. A small map over a Sentinel-2 satellite image shows where satellites saw fire on farmland and scrub nearby (forest fire is left out).
 2. Farm: three or four plain questions about crop waste, slope, standing water, irrigation and cattle. Burning is illegal or restricted in all three countries, so the tool asks what happens to crop waste, with no answer preselected, and never puts that answer in a shared link.
 3. Goals: pick up to three, such as no smoke, less fertiliser to buy, protect the soil or peat, safe to try, money soon, or animal feed.
 4. Plan: the farm's year now (rain, farm fire seen from space, what is in the field each month), then one change to try, compared with current practice as Better, Same or Worse for each goal, with when to start, what you need, the work involved, what could go wrong, and what to ask the agriculture officer. Multi-year programmes and anything the farmer already does are never the headline suggestion. The plan can be shared as a link or printed as one page with a box for the officer's notes.
@@ -69,6 +70,7 @@ We used Claude (Anthropic) to help write the code and draft the content, and a s
 ## Space Agency Partner and Other Data (link rows)
 - ESA WorldCover 2021 land cover (ESA, Space Apps partner agency; CC BY 4.0) — https://esa-worldcover.org/
 - geoBoundaries administrative boundaries (Runfola et al.; CC BY 4.0) — https://www.geoboundaries.org/
+- Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data 2016; CC BY 4.0), map backgrounds on the farmer page — https://s2maps.eu
 - OpenStreetMap map tiles on the data page (ODbL) — https://www.openstreetmap.org/copyright
 - Leaflet map library (BSD-2-Clause) — https://leafletjs.com/
 - Fonts: IBM Plex Sans, IBM Plex Sans Thai Looped, Sarabun (SIL OFL, Google Fonts) — https://fonts.google.com/

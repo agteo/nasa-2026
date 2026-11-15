@@ -29,7 +29,7 @@ The tool is designed for a farmer and an agriculture officer or village leader t
 
 The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa Melayu**. The pages are:
 - **Landing page for judges:** `app/index.html`, with a satellite map of all six areas over NASA GIBS imagery on each area's worst burning day
-- **Farmer app:** `app/plan.html`
+- **Farmer app:** `app/plan.html`. A first-time visitor sees a finished sample plan (a rice farmer in Chum Saeng, Nakhon Sawan) and then makes their own. Each district's fire map sits on a small Sentinel-2 satellite image.
 - **Data page for officers and judges:** `app/explore.html`, with fire and climate charts and a fire map
 
 ## Regions
@@ -84,6 +84,7 @@ data/crops.csv              crop traits (season length, water need, roots, nitro
         │
 pipeline/fetch_power.py     → data/raw/power/…      (NASA POWER daily climate)
 pipeline/fetch_firms.py     → data/raw/firms/…      (NASA FIRMS, cached per year)
+pipeline/fetch_basemaps.py  → app/basemaps/*.jpg    (Sentinel-2 cloudless image behind each district's fire map)
         │
 pipeline/build_explorer_data.py
         → app/data.js           slim data for the farmer app (~190 KB, ~45 KB gzipped)
@@ -193,5 +194,6 @@ Following the Space Apps rules on super intelligence (SI): the code, crop option
 - NASA FIRMS, NASA POWER and NASA GIBS: NASA open data. We use no NASA logos or insignia.
 - ESA WorldCover 2021 © ESA WorldCover project, CC BY 4.0.
 - geoBoundaries (Runfola et al.), CC BY 4.0.
+- Farmer-page map backgrounds: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0, https://s2maps.eu
 - Map tiles © OpenStreetMap contributors (ODbL). Leaflet (BSD-2-Clause) is used on the landing and data pages, not the farmer page.
 - Fonts: IBM Plex Sans, IBM Plex Sans Thai Looped, Sarabun (SIL Open Font License), via Google Fonts.
