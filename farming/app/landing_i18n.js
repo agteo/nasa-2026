@@ -5,6 +5,8 @@ window.LANDING = {
  "en": {
   "_name": "English",
   "draft": "",
+  "nav_haze": "The haze",
+  "cta_haze": "Why the haze happens",
   "nav_map": "Map",
   "nav_how": "How it works",
   "nav_data": "Space data",
@@ -129,6 +131,8 @@ window.LANDING = {
  "th": {
   "_name": "ไทย",
   "draft": "คำแปลฉบับร่าง",
+  "nav_haze": "หมอกควัน",
+  "cta_haze": "ทำไมจึงเกิดหมอกควัน",
   "nav_map": "แผนที่",
   "nav_how": "ใช้งานอย่างไร",
   "nav_data": "ข้อมูลอวกาศ",
@@ -253,6 +257,8 @@ window.LANDING = {
  "id": {
   "_name": "Bahasa Indonesia",
   "draft": "Terjemahan draf",
+  "nav_haze": "Kabut asap",
+  "cta_haze": "Mengapa kabut asap terjadi",
   "nav_map": "Peta",
   "nav_how": "Cara kerja",
   "nav_data": "Data antariksa",
@@ -377,6 +383,8 @@ window.LANDING = {
  "ms": {
   "_name": "Bahasa Melayu",
   "draft": "Terjemahan draf",
+  "nav_haze": "Jerebu",
+  "cta_haze": "Mengapa jerebu berlaku",
   "nav_map": "Peta",
   "nav_how": "Cara ia berfungsi",
   "nav_data": "Data angkasa",

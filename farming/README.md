@@ -30,6 +30,7 @@ The tool is designed for a farmer and an agriculture officer or village leader t
 The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa Melayu**. The pages are:
 - **Landing page for judges:** `app/index.html`, with a satellite map of all six areas over NASA GIBS imagery on each area's worst burning day
 - **Farmer app:** `app/plan.html`. A first-time visitor sees a finished sample plan (a rice farmer in Chum Saeng, Nakhon Sawan) and then makes their own. Each district's fire map is a heatmap of NASA VIIRS farm-fire detections (smoothed ~300 m, one fixed log colour scale for every district) on a small Sentinel-2 satellite image.
+- **The haze, seen from space:** `app/haze.html`, a short public page in four languages on when, where and why the fires behind the haze burn, using the same NASA data, with examples of what farmers do instead
 - **Data page for officers and judges:** `app/explore.html`, with fire and climate charts and a fire map
 
 ## Regions
