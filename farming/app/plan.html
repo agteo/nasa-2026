@@ -111,6 +111,9 @@ select.big:hover { border-color: var(--muted); }
 .minimap { margin: 16px 0 0; }
 .minimap svg { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
 .minimap figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.heatkey { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.heatkey i { flex: 0 1 180px; height: 10px; border-radius: 5px; background: linear-gradient(to right, rgba(255,237,160,0) 0%, rgb(255,237,160) 18%, rgb(253,174,76) 45%, rgb(240,101,37) 70%, rgb(165,22,22) 100%); box-shadow: inset 0 0 0 1px var(--line); }
+.heatkey small { flex-basis: 100%; font-size: 12px; color: var(--muted); }
 .minimap .pl { cursor: pointer; }
 .minimap .pl text { font-size: 12px; fill: #ffffff; paint-order: stroke; stroke: rgba(16,24,15,.85); stroke-width: 3.5px; }
 .minimap .pl.sel text { font-weight: 700; font-size: 13px; }
@@ -449,22 +452,16 @@ function evaluate() {
 
 // ---------- small fire map (SVG, no map service needed) ----------
 function fireMap(selectable) {
-  // A local view (~50 x 35 km) centred on the chosen place, drawn from the ~5 km fire grid.
+  // A local view (~50 x 35 km) centred on the chosen place.
   const r = R(), src = Object.values(r.fire)[0], rb = r.region.bbox;
   const sel = r.places.find(p => p.id === state.place) || r.places[0];
   const k = Math.cos(sel.lat * Math.PI / 180), halfLat = 0.16, halfLon = 0.23 / k;
   const b = { west: sel.lon - halfLon, east: sel.lon + halfLon, south: sel.lat - halfLat, north: sel.lat + halfLat };
   const W = 640, H = Math.round(W * (b.north - b.south) / ((b.east - b.west) * k));
   const x = lo => (lo - b.west) / (b.east - b.west) * W, y = la => (b.north - la) / (b.north - b.south) * H;
-  let cells = "";
-  if (src && src.coarse.length) {
-    const d = src.coarse_deg, inView = src.coarse.filter(([la, lo]) => la > b.south - d && la < b.north + d && lo > b.west - d && lo < b.east + d);
-    const max = Math.max(1, ...inView.map(c => c[2]));
-    const cw = d / (b.east - b.west) * W, ch = d / (b.north - b.south) * H;
-    // one dot per ~5 km cell, area proportional to the number of fires, so the satellite image shows between them
-    const rmax = Math.min(cw, ch) * 0.48;
-    cells = inView.map(([la, lo, n]) => `<circle cx="${x(lo).toFixed(1)}" cy="${y(la).toFixed(1)}" r="${Math.max(2.5, rmax * Math.sqrt(n / max)).toFixed(1)}" fill="#ff6a2b" fill-opacity=".78" stroke="#fff3e6" stroke-width="1.2" stroke-opacity=".7"/>`).join("");
-  }
+  // fire is baked into the background as a heatmap (pipeline/make_firemaps.py): VIIRS 375 m farm-fire detections,
+  // smoothed ~300 m, on one fixed log colour scale for every district
+  const cells = "";
   // outside the data area: hatch so it isn't mistaken for "no fire"
   const outside = `<path d="M0 0H${W}V${H}H0Z M${x(rb.west)} ${y(rb.north)}V${y(rb.south)}H${x(rb.east)}V${y(rb.north)}Z" fill-rule="evenodd" fill="var(--line)" opacity=".55"/>`;
   const kmR = (D.thresholds.place_km / 111) / (b.north - b.south) * H;
@@ -483,9 +480,12 @@ function fireMap(selectable) {
   return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("map_caption", { years: yrs }))}">${bg}${cells}${outside}${places}${scale}</svg>`,
            caption: (src ? t("map_caption", { years: yrs }) : t("fire_missing")) + (selectable ? " " + t("map_hint") : "") + " " + t("map_credit") };
 }
+function heatKey() {
+  return `<div class="heatkey"><span>${esc(t("heat_less"))}</span><i aria-hidden="true"></i><span>${esc(t("heat_more"))}</span><small>${esc(t("heat_unit"))}</small></div>`;
+}
 function renderMiniMap() {
   const m = fireMap(true);
-  $("minimap").innerHTML = `${m.svg}<figcaption>${esc(m.caption)}</figcaption>`;
+  $("minimap").innerHTML = `${m.svg}${heatKey()}<figcaption>${esc(m.caption)}</figcaption>`;
   $("minimap").querySelectorAll(".pl").forEach(g => g.onclick = () => { state.place = g.dataset.p; save(); renderPlace(); });
 }
 
@@ -620,7 +620,7 @@ function renderYear(ev) {
   ev.fx.filter(e => e.type === "note").forEach(e => facts.push(["warn", t("note_" + e.key)]));
   const fm = fireMap(false);
   $("year").innerHTML = `<h2>${esc(t("year_title"))}</h2>
-    <figure class="minimap">${fm.svg}<figcaption>${esc(fm.caption)}</figcaption></figure>
+    <figure class="minimap">${fm.svg}${heatKey()}<figcaption>${esc(fm.caption)}</figcaption></figure>
     <div class="yr" role="img" aria-label="${esc(t("year_title"))}">
       ${monthHeader()}
       <div class="lab">${icon("drop", "sr")}${esc(t("row_rain"))}</div>${rainRow}

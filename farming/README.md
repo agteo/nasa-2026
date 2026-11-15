@@ -29,7 +29,7 @@ The tool is designed for a farmer and an agriculture officer or village leader t
 
 The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa Melayu**. The pages are:
 - **Landing page for judges:** `app/index.html`, with a satellite map of all six areas over NASA GIBS imagery on each area's worst burning day
-- **Farmer app:** `app/plan.html`. A first-time visitor sees a finished sample plan (a rice farmer in Chum Saeng, Nakhon Sawan) and then makes their own. Each district's fire map sits on a small Sentinel-2 satellite image.
+- **Farmer app:** `app/plan.html`. A first-time visitor sees a finished sample plan (a rice farmer in Chum Saeng, Nakhon Sawan) and then makes their own. Each district's fire map is a heatmap of NASA VIIRS farm-fire detections (smoothed ~300 m, one fixed log colour scale for every district) on a small Sentinel-2 satellite image.
 - **Data page for officers and judges:** `app/explore.html`, with fire and climate charts and a fire map
 
 ## Regions
@@ -110,6 +110,7 @@ data/crops.csv              crop traits (season length, water need, roots, nitro
 pipeline/fetch_power.py     → data/raw/power/…      (NASA POWER daily climate)
 pipeline/fetch_firms.py     → data/raw/firms/…      (NASA FIRMS, cached per year)
 pipeline/fetch_basemaps.py  → app/basemaps/*.jpg    (Sentinel-2 cloudless image behind each district's fire map)
+pipeline/make_firemaps.py   → app/basemaps/*.jpg    (bakes the VIIRS farm-fire heatmap into those images)
 pipeline/fetch_imerg.py     → data/raw/imerg/…      (NASA GPM IMERG monthly rain, cloud OPeNDAP)
 pipeline/fetch_appeears.py  → data/raw/appeears/…   (MODIS monthly NDVI at farm points)
 pipeline/fetch_smap.py      → data/raw/smap/…       (NASA SMAP soil moisture, cloud OPeNDAP)
