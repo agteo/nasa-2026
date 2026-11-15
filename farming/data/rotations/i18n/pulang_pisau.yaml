@@ -10,8 +10,8 @@ peat_rice_burn:
     th: ["ถูกและเร็ว", "ขี้เถ้าทำให้ดินพรุเป็นกรดน้อยลงชั่วคราว"]
     ms: ["Murah dan cepat", "Abu mengurangkan keasidan tanah gambut buat sementara"]
   risks:
-    th: ["การใช้ไฟเปิดพื้นที่ผิดกฎหมายในอินโดนีเซีย — มีโทษปรับและจำคุก", "ไฟลามลงใต้ดินพรุและไหม้ได้นานหลายสัปดาห์", "การเผาแต่ละครั้งทำให้ดินพรุยุบ แปลงจึงน้ำท่วมบ่อยขึ้น", "หมอกควันทำร้ายสุขภาพไปไกล"]
-    ms: ["Membuka tanah dengan api menyalahi undang-undang di Indonesia — boleh didenda dan dipenjara", "Api boleh masuk ke dalam gambut dan menyala berminggu-minggu", "Setiap pembakaran menurunkan gambut, jadi ladang lebih kerap banjir", "Jerebu menjejaskan kesihatan hingga jauh"]
+    th: ["การใช้ไฟเปิดพื้นที่เป็นสิ่งต้องห้ามในอินโดนีเซีย มีข้อยกเว้นแคบๆ สำหรับแปลงเล็กมาก — อาจถูกปรับหรือดำเนินคดี", "ไฟลามลงใต้ดินพรุและไหม้ได้นานหลายสัปดาห์", "การเผาแต่ละครั้งทำให้ดินพรุยุบ แปลงจึงน้ำท่วมบ่อยขึ้น", "หมอกควันทำร้ายสุขภาพไปไกล"]
+    ms: ["Membuka tanah dengan api dilarang di Indonesia, dengan pengecualian kecil untuk plot yang sangat kecil — boleh didenda atau didakwa", "Api boleh masuk ke dalam gambut dan menyala berminggu-minggu", "Setiap pembakaran menurunkan gambut, jadi ladang lebih kerap banjir", "Jerebu menjejaskan kesihatan hingga jauh"]
 
 peat_rice_noburn_legume:
   title:

@@ -167,15 +167,18 @@ def fires(region: dict) -> tuple[dict, list]:
         entry = {**p, "fire": None}
         if src:
             pts, years = points[src]
-            seen = defaultdict(set)
+            seen, count = defaultdict(set), defaultdict(int)
             last = None
             for la, lo, d in pts:
                 if abs(la - p["lat"]) > 0.1 or abs(lo - p["lon"]) > 0.1 or km(la, lo, p["lat"], p["lon"]) > PLACE_KM:
                     continue
                 seen[int(d[5:7]) - 1].add(d[:4])
+                count[int(d[5:7]) - 1] += 1
                 last = d if last is None or d > last else last
             entry["fire"] = {"source": src, "km": PLACE_KM, "years": [years[0], years[-1]], "n_years": len(years),
-                             "month_years": [len(seen[m]) for m in range(12)], "last_seen": last}
+                             "month_years": [len(seen[m]) for m in range(12)],
+                             # average detections per year in each month: shows how much, not just whether (presence saturates in dense cropland)
+                             "month_avg": [round(count[m] / len(years), 1) for m in range(12)], "last_seen": last}
         places.append(entry)
     return out, places
 
@@ -274,6 +277,8 @@ def score_rotations(region: dict, clim: dict, fire: dict, crops: dict, rotations
 
         if rot.get("extra_income"):
             s["quick_income"], reasons["quick_income"] = 5, [{"code": "extra_income"}]
+        elif rot.get("replaces_crop"):                       # swaps out an existing second crop: income is uncertain
+            s["quick_income"], reasons["quick_income"] = 3, [{"code": "replaces_crop"}]
         elif any(season_min_days(c) is None for c in added):
             s["quick_income"], reasons["quick_income"] = 1, [{"code": "years_to_income"}]
         elif any(season_min_days(c) > 365 for c in added):

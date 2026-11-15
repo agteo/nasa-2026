@@ -112,17 +112,17 @@
   "questions": [
     {
       "id": "residue",
-      "default": "burn",
+      "default": "",
       "options": [
-        {
-          "v": "burn",
-          "effects": []
-        },
         {
           "v": "plough",
           "effects": [
             {
               "type": "no_burn_now"
+            },
+            {
+              "type": "already_doing",
+              "rotation": "rice_rice_straw_decompose"
             }
           ]
         },
@@ -131,6 +131,10 @@
           "effects": [
             {
               "type": "no_burn_now"
+            },
+            {
+              "type": "already_doing",
+              "rotation": "rice_rice_straw_bale"
             }
           ]
         },
@@ -141,6 +145,10 @@
               "type": "no_burn_now"
             }
           ]
+        },
+        {
+          "v": "burn",
+          "effects": []
         }
       ]
     },

@@ -312,7 +312,7 @@ function tables() {
 }
 
 // ---- map
-let map, fireLayer, imgLayer, current = "all";
+let map, fireLayer, imgLayer, current = D.regions.pulang_pisau ? "pulang_pisau" : "all";
 function gibs(date) {
   return L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
     { maxZoom: 12, maxNativeZoom: 9, attribution: 'Imagery: NASA GIBS / Worldview (MODIS Terra)' });
@@ -336,7 +336,10 @@ function initMap() {
     s.grid.forEach(([la, lo, n]) => L.rectangle([[la - h, lo - h], [la + h, lo + h]],
       { stroke: false, fillColor: "#ff6a2b", fillOpacity: 0.18 + 0.75 * Math.sqrt(n / max), interactive: false }).addTo(fireLayer));
   });
-  setImage("2019-09-15");
+  // open on the clearest view: Pulang Pisau on its worst burning day
+  const pp = D.regions.pulang_pisau, b0 = pp.region.bbox;
+  map.fitBounds([[b0.south, b0.west], [b0.north, b0.east]], { padding: [16, 16] });
+  setImage(src(pp).peak_day);
   $("tg-fire").onchange = e => e.target.checked ? fireLayer.addTo(map) : map.removeLayer(fireLayer);
   $("tg-img").onchange = e => e.target.checked ? imgLayer.addTo(map) : map.removeLayer(imgLayer);
 }

@@ -7,7 +7,7 @@ Built by team **Field of View** for the [NASA Space Apps Challenge 2026](https:/
 ---
 
 ## The problem
-Every dry season, farmers across Southeast Asia clear fields with fire. They burn maize stalks on Thai hillsides, rice straw in Malaysian paddies, and dried peat swamp in Indonesia. Fire is quick and cheap, but it causes serious harm:
+Every dry season, farmers across Southeast Asia clear fields with fire. They burn rice straw on the Thai central plains and in Malaysian paddies, maize stalks on Indonesian hillsides, and dried peat swamp in Indonesia. Fire is quick and cheap, but it causes serious harm:
 - haze and PM2.5 that cross borders
 - peat fires that smoulder underground for weeks
 - lost soil fertility
@@ -22,7 +22,7 @@ The tool is designed for a farmer and an agriculture officer or village leader t
 2. **About your farm.** Three or four plain questions, such as what happens to stalks after harvest, how steep the field is, whether water stands on it, and whether the farmer keeps cattle. The tool never asks "do you burn?", because burning is illegal or restricted in all three countries.
 3. **What matters most?** Pick up to three goals, e.g. no smoke, less fertiliser to buy, protecting the soil or peat, safe to try, money soon, or animal feed.
 4. **Your plan.**
-   - **Your year now:** one picture with three rows across the 12 months. It shows rain from NASA POWER, fire seen from space near the farmer's district from NASA FIRMS, and what is in the field. Plain sentences go with it, e.g. *"Fire was seen within 10 km of Pua in March in 9 of the last 11 years."* The page also says what the satellite cannot see.
+   - **Your year now:** one picture with three rows across the 12 months. It shows rain from NASA POWER, fire seen from space near the farmer's district from NASA FIRMS, and what is in the field. Plain sentences go with it, e.g. *"Fire on farmland or scrub was seen within 10 km of Chum Saeng in March in 11 of the last 11 years."* Dot sizes show how much fire each month gets, not just whether any was seen. Only fire on non-forest land is counted, and the page says what the satellite cannot see, including that it cannot tell rice-straw fire from sugarcane fire.
    - **One change to try next season:** a "now" vs "with this change" year strip. Each of the farmer's goals is marked Better, Same or Worse, with the reason. Then it covers when to start, what you need, how much work it takes, what could go wrong, and what to ask your agriculture officer.
    - **Other ideas**, plus options marked *"probably not for your field"* with the reason. Examples: groundnut on paddy that stays wet, or pineapple on deep peat.
    - **Share** a link that reopens the same plan, e.g. through LINE or WhatsApp, or **print** a one-page plan with a box for the officer's notes.
@@ -38,7 +38,7 @@ The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa 
 |---|---|---|---|
 | 🇹🇭 **Nakhon Sawan**, central Thailand | Irrigated lowland rice (two crops a year) | Straw and stubble burned after each harvest | **#1** of 77 Thai provinces for fire on cropland in 2023–24 (our screen) |
 | 🇲🇾 **MADA rice area**, Kedah & Perlis | Two irrigated rice crops a year | Straw burned between seasons (fire peaks Feb–Mar) | Malaysia's main rice area; straw burning near towns |
-| 🇮🇩 **Pulang Pisau**, Central Kalimantan | Rice and food crops on peat | Land cleared with fire; huge peat fires in El Niño years | **#1** in Indonesia for farm-linked fire (our screen) |
+| 🇮🇩 **Pulang Pisau**, Central Kalimantan | Rice and food crops on peat | Land cleared with fire; huge peat fires in drought years | **#1** of 519 Indonesian districts for non-forest fire (mostly burnt scrub on peat, little on mapped cropland) |
 | 🇮🇩 **Ogan Komering Ilir (OKI)**, South Sumatra | Swamp rice (*sonor* / *padi lebak*) | Dry swamp burned to plant rice in drought years | **#2**, and the most fire on cropland of any district |
 | 🇮🇩 **Kubu Raya**, West Kalimantan (Borneo) | Vegetables, maize and pineapple on peat next to Pontianak | Fire for clearing and ash fertiliser, every dry season | Burns even in normal years, close to a city |
 | 🇮🇩 **Sumbawa, Dompu & Bima**, West Nusa Tenggara | Rain-fed maize on dry hillsides, with cattle | Stalks and slopes burned Aug–Oct | The most every-year burning on cropland in Indonesia |
@@ -56,10 +56,10 @@ Each region offers its current practice plus three alternatives. Examples:
 **Thailand:** the same screen was run on all 77 provinces for 2023–24 (`--iso THA --adm ADM1`, results in `data/processed/screen_tha_adm1.csv`). Nakhon Sawan had the most fire on cropland (4,102 detections, 70% of its fire). It replaced our first pick, Nan, where 70–90% of burning-season fire falls on tree cover and cropland fire has fallen from 482 detections in 2015 to 76 in 2025 (`pipeline/check_burning.py`).
 
 **Indonesia:**
-`pipeline/screen_indonesia.py` ranks all 519 Indonesian districts by farm-linked fire:
-1. It takes NASA FIRMS VIIRS fire detections for 2019 (El Niño), 2022 (a normal year) and 2023 (El Niño).
+`pipeline/screen_indonesia.py` ranks all 519 Indonesian districts (491 had detections) by non-forest fire:
+1. It takes NASA FIRMS VIIRS fire detections for 2019 and 2023 (drought years) and 2022 (a normal year).
 2. It labels each detection with its ESA WorldCover 2021 land-cover class.
-3. It counts fires on cropland and on shrub or grassland as farm-linked. Forest and plantation fires are left out on purpose: plantations are company decisions, not smallholder rotation choices.
+3. It counts fires on cropland and on shrub or grassland as non-forest fire. On peat this is mostly burnt scrub, so it marks land clearing as much as crop residue. Forest and plantation fires are left out on purpose: plantations are company decisions, not smallholder rotation choices.
 
 The results are in `data/processed/screen_idn_districts.csv`. The screen found two patterns:
 - **drought-year peat burning:** Central Kalimantan, South Sumatra, Jambi
@@ -70,10 +70,10 @@ The results are in `data/processed/screen_idn_districts.csv`. The screen found t
 | Source | What we use it for | Access |
 |---|---|---|
 | **NASA FIRMS**: VIIRS S-NPP 375 m and MODIS 1 km active fire, standard processing, 2015–2025 | Burning calendar, burning months, "fire seen near here" by district, Indonesia screen | Free MAP_KEY |
-| **NASA POWER**: daily agro-climate, 2001–2025 | Rainfall, dry months, dry-year (El Niño) months, heavy-rain days, heat days, root-zone soil wetness | Open |
+| **NASA POWER**: daily agro-climate, 2001–2025 | Rainfall, dry months, dry-year months (the driest fifth of years), heavy-rain days, heat days, root-zone soil wetness | Open |
 | **ESA WorldCover 2021** (10 m, read at ~270 m) | Land cover for each fire: separates farm fire from forest and plantation fire in the screens and in the farmer page's facts | Open (CC BY 4.0) |
 | **geoBoundaries** ADM2 (Indonesia), ADM1 (Thailand) | Boundaries for the screens | Open (CC BY 4.0) |
-| OpenStreetMap tiles, NASA GIBS imagery | Base maps on the data page only | Open |
+| OpenStreetMap tiles, NASA GIBS imagery | Base maps: GIBS on the landing page, OpenStreetMap on the data page | Open |
 
 ## How it works
 
@@ -86,7 +86,7 @@ pipeline/fetch_power.py     → data/raw/power/…      (NASA POWER daily climat
 pipeline/fetch_firms.py     → data/raw/firms/…      (NASA FIRMS, cached per year)
         │
 pipeline/build_explorer_data.py
-        → app/data.js           slim data for the farmer app (~85 KB)
+        → app/data.js           slim data for the farmer app (~190 KB, ~45 KB gzipped)
         → app/data_explore.js   full data for the data page (fire grid, all charts)
         │
 app/index.html                  landing page: satellite map (NASA GIBS + FIRMS), data sources, region screen
@@ -102,7 +102,7 @@ app/explore.html                data page
 - quick income
 - animal feed
 
-The risk score compares how long each new crop needs with the wet window after harvest. It checks both an average year and a dry year (the driest 20% of years), so El Niño risk isn't averaged away.
+The risk score compares how long each new crop needs with the wet window after harvest. It checks both an average year and a dry year (the driest 20% of years), so drought risk isn't averaged away. (These dry years are picked from rainfall alone, not from an El Niño index.)
 
 The pipeline doesn't produce sentences. It outputs a reason code with numbers for each score, and the app turns these into sentences in the reader's language.
 
@@ -173,6 +173,9 @@ The site in `app/` is static: no build step, no server, no API key.
 
 ## Limitations and what needs review
 This is a hackathon prototype. Before real use:
+- **Challenge fit:** the tool uses NASA fire and climate data but no soil or vegetation data yet (e.g. SMAP soil moisture, NDVI), and several options manage crop waste (baling, decomposers, no-burn land preparation) rather than change the crop rotation.
+- **Sugarcane:** in Nakhon Sawan the satellite cannot tell rice-straw fire from sugarcane fire, and much of the December–March burning may be cane. The tool is limited to rice-plain districts and says so.
+- **Peat:** the wet-window check does little on peat, where it rains most months; waterlogging and peat depth are the real limits, handled by questions.
 - **Agronomy:** values in `data/crops.csv` are placeholders. The rotation options, calendars and "what you need" lists are AI-drafted and need checking by local extension services, e.g. Thai Department of Agriculture and Land Development Department, Dinas Pertanian and penyuluh in each Indonesian regency, and MADA.
 - **Translations:** all Thai, Indonesian and Malay text is a draft, and the app shows a "draft translation" banner. The most important strings to review are the questions, the risk lines and the disclaimer.
 - **Coordinates:** district centres were entered by hand and are accurate to about ±5 km.
@@ -190,5 +193,5 @@ Following the Space Apps rules on super intelligence (SI): the code, crop option
 - NASA FIRMS, NASA POWER and NASA GIBS: NASA open data. We use no NASA logos or insignia.
 - ESA WorldCover 2021 © ESA WorldCover project, CC BY 4.0.
 - geoBoundaries (Runfola et al.), CC BY 4.0.
-- Map tiles © OpenStreetMap contributors (ODbL). Leaflet (BSD-2-Clause) is used on the data page only.
+- Map tiles © OpenStreetMap contributors (ODbL). Leaflet (BSD-2-Clause) is used on the landing and data pages, not the farmer page.
 - Fonts: IBM Plex Sans, IBM Plex Sans Thai Looped, Sarabun (SIL Open Font License), via Google Fonts.

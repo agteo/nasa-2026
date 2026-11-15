@@ -8,6 +8,7 @@
 window.I18N = {
   en: {
     _name: "English", _draft: false,
+    already_doing: "You already do something like this", baseline_noburn: "{crop} as you grow it now, without burning", baseline_noburn_note: "You told us you don't burn crop waste. That is already the most important step; the ideas below may add more.", what_common: "Common practice here", compare_common: "Compared with common practice here", change_intro_none: "None of these options beats what you do now on the goals you chose. This is the easiest no-burn change to consider.", note_rainfed_one_crop: "Without irrigation, most farms here grow one rice crop a year. The calendar assumes two, so check the comparison with your officer.",
     assume_note: "The crop calendar and district locations are estimates that need local checking. Rain and soil wetness come from one NASA POWER point, averaged {y1}–{y2}.",
     map_caption: "Fires on farmland and scrub seen from space, {years} (NASA VIIRS; forest fires not shown). Darker = more often. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
     hero_eyebrow: "NASA satellite data for your farm", hero_title: "Plan next season without burning", hero_body: "See what satellites saw on farms near you, and get one practical change to try.", nav_place: "Place", nav_farm: "Farm", nav_goals: "Goals", nav_plan: "Plan", draft_short: "", plan_for: "Your plan for {place}",
@@ -33,7 +34,7 @@ window.I18N = {
     year_title: "Your year now",
     row_rain: "Rain", row_fire: "Farm fire seen from space", row_field: "Your field",
     rain_key: "Bigger drop = more rain",
-    fire_key: "Dot = fire seen in that month in most years",
+    fire_key: "Bigger dot = more fire seen in that month, on average",
     fire_sentence: "Fire on farmland or scrub was seen within {km} km of {place} in {month} in {n} of the last {total} years.",
     fire_last: "Last seen: {date}.",
     fire_none: "No fire on farmland or scrub was seen within {km} km of {place} in {years}.",
@@ -70,12 +71,12 @@ window.I18N = {
       legume: "Nitrogen from {crops} feeds the soil", straw_returned: "Straw goes back into the soil", no_legume: "Nothing extra feeds the soil",
       crop_cover: "{crop} covers the ground", mulch_cover: "Stalks or straw cover the ground", bare: "Ground is bare in the dry months",
       nothing_new: "Nothing new that can fail",
-      fits: "{crop} has enough rain even in a dry year",
-      fits_normal_not_dry: "{crop} has enough rain in a normal year, but not in a dry year",
+      fits: "{crop} has enough water even in a dry year",
+      fits_normal_not_dry: "{crop} has enough water in a normal year, but not in a dry year",
       too_long: "{crop} needs more rain than there is after harvest",
       long_season: "{crop} takes time to grow; young plants are at risk",
       extra_income: "Straw or stalks earn money or feed animals", years_to_income: "Years before the first income",
-      over_a_year: "More than a year to the first harvest", same_income: "Same income as now", second_crop: "A second crop to sell or eat",
+      over_a_year: "More than a year to the first harvest", same_income: "Same income as now", second_crop: "A second crop to sell or eat", replaces_crop: "Replaces your second rice crop, so income depends on its price compared with rice",
       forage: "Gives animal feed", little_forage: "Little animal feed",
       waterlogged: "Not for fields where water often stands", deep_peat: "Not for deep peat",
       check_peat_depth: "Check how deep your peat is first", no_drainage: "Not for fields that stay wet between seasons",
@@ -84,6 +85,7 @@ window.I18N = {
 
   th: {
     _name: "ไทย", _draft: true,
+    already_doing: "คุณทำคล้ายแบบนี้อยู่แล้ว", baseline_noburn: "ปลูก{crop}แบบที่ทำอยู่ โดยไม่เผา", baseline_noburn_note: "คุณบอกว่าไม่เผาเศษพืช นั่นเป็นก้าวที่สำคัญที่สุดแล้ว ทางเลือกด้านล่างอาจช่วยเพิ่มประโยชน์ได้อีก", what_common: "วิธีที่นิยมในพื้นที่", compare_common: "เทียบกับวิธีที่นิยมในพื้นที่", change_intro_none: "ไม่มีทางเลือกใดดีกว่าวิธีที่คุณทำอยู่ตามเป้าหมายที่เลือก นี่คือการเปลี่ยนแบบไม่เผาที่ลองได้ง่ายที่สุด", note_rainfed_one_crop: "หากไม่มีน้ำชลประทาน แปลงส่วนใหญ่ที่นี่ทำนาปีละครั้ง ปฏิทินนี้สมมติว่าทำ 2 ครั้ง ควรตรวจการเปรียบเทียบกับเจ้าหน้าที่",
     assume_note: "ปฏิทินการปลูกและตำแหน่งอำเภอเป็นค่าประมาณที่ต้องตรวจสอบในพื้นที่ ข้อมูลฝนและความชื้นดินมาจากจุด NASA POWER จุดเดียว เฉลี่ยปี {y1}–{y2}",
     map_caption: "ไฟบนพื้นที่เกษตรและป่าละเมาะที่ดาวเทียมเห็น {years} (NASA VIIRS ไม่แสดงไฟป่า) สีเข้ม = พบบ่อย วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
     hero_eyebrow: "ข้อมูลดาวเทียม NASA สำหรับแปลงของคุณ", hero_title: "วางแผนฤดูหน้าโดยไม่ต้องเผา", hero_body: "ดูว่าดาวเทียมเห็นอะไรในแปลงใกล้บ้านคุณ และรับข้อเสนอหนึ่งข้อที่ลองทำได้จริง", nav_place: "พื้นที่", nav_farm: "แปลง", nav_goals: "เป้าหมาย", nav_plan: "แผน", draft_short: "คำแปลฉบับร่าง", plan_for: "แผนสำหรับ{place}",
@@ -109,7 +111,7 @@ window.I18N = {
     year_title: "หนึ่งปีของแปลงคุณตอนนี้",
     row_rain: "ฝน", row_fire: "ไฟในพื้นที่เกษตรจากดาวเทียม", row_field: "แปลงของคุณ",
     rain_key: "หยดใหญ่ = ฝนมาก",
-    fire_key: "จุด = พบไฟในเดือนนั้นเกือบทุกปี",
+    fire_key: "จุดใหญ่ = พบไฟในเดือนนั้นมากกว่า โดยเฉลี่ย",
     fire_sentence: "พบไฟบนพื้นที่เกษตรหรือป่าละเมาะในรัศมี {km} กม. จาก{place} ในเดือน{month} {n} ปี จาก {total} ปีที่ผ่านมา",
     fire_last: "พบล่าสุด: {date}",
     fire_none: "ไม่พบไฟบนพื้นที่เกษตรหรือป่าละเมาะในรัศมี {km} กม. จาก{place} ในช่วง {years}",
@@ -146,12 +148,12 @@ window.I18N = {
       legume: "{crops}ช่วยบำรุงดิน", straw_returned: "ฟางกลับคืนสู่ดิน", no_legume: "ไม่มีพืชช่วยบำรุงดิน",
       crop_cover: "{crop}คลุมดิน", mulch_cover: "ตอซังหรือฟางคลุมดิน", bare: "ดินโล่งในหน้าแล้ง",
       nothing_new: "ไม่มีอะไรใหม่ที่อาจล้มเหลว",
-      fits: "{crop}ได้น้ำฝนพอแม้ในปีแล้ง",
-      fits_normal_not_dry: "{crop}ได้น้ำฝนพอในปีปกติ แต่ไม่พอในปีแล้ง",
+      fits: "{crop}ได้น้ำพอแม้ในปีแล้ง",
+      fits_normal_not_dry: "{crop}ได้น้ำพอในปีปกติ แต่ไม่พอในปีแล้ง",
       too_long: "{crop}ต้องการน้ำฝนมากกว่าที่มีหลังเก็บเกี่ยว",
       long_season: "{crop}ใช้เวลาโต ต้นอ่อนเสี่ยงตาย",
       extra_income: "ฟางหรือต้นพืชขายได้หรือใช้เลี้ยงสัตว์", years_to_income: "หลายปีกว่าจะมีรายได้",
-      over_a_year: "มากกว่าหนึ่งปีกว่าจะเก็บเกี่ยวครั้งแรก", same_income: "รายได้เท่าเดิม", second_crop: "มีพืชรอบสองไว้ขายหรือกิน",
+      over_a_year: "มากกว่าหนึ่งปีกว่าจะเก็บเกี่ยวครั้งแรก", same_income: "รายได้เท่าเดิม", second_crop: "มีพืชรอบสองไว้ขายหรือกิน", replaces_crop: "ใช้แทนข้าวรอบสอง รายได้จึงขึ้นกับราคาเทียบกับข้าว",
       forage: "ได้อาหารสัตว์", little_forage: "ได้อาหารสัตว์น้อย",
       waterlogged: "ไม่เหมาะกับแปลงที่น้ำขังบ่อย", deep_peat: "ไม่เหมาะกับพรุลึก",
       check_peat_depth: "ตรวจความลึกของดินพรุก่อน", no_drainage: "ไม่เหมาะกับแปลงที่เปียกตลอดระหว่างฤดู",
@@ -160,6 +162,7 @@ window.I18N = {
 
   id: {
     _name: "Bahasa Indonesia", _draft: true,
+    already_doing: "Anda sudah melakukan hal serupa", baseline_noburn: "{crop} seperti yang Anda tanam sekarang, tanpa membakar", baseline_noburn_note: "Anda mengatakan tidak membakar sisa tanaman. Itu sudah langkah terpenting; pilihan di bawah mungkin menambah manfaat.", what_common: "Cara yang umum di sini", compare_common: "Dibandingkan cara yang umum di sini", change_intro_none: "Tidak ada pilihan yang lebih baik daripada cara Anda sekarang untuk tujuan yang Anda pilih. Ini perubahan tanpa bakar yang paling mudah dipertimbangkan.", note_rainfed_one_crop: "Tanpa irigasi, kebanyakan sawah di sini hanya ditanami padi sekali setahun. Kalender ini menganggap dua kali, jadi periksa perbandingannya dengan penyuluh.",
     assume_note: "Kalender tanam dan lokasi kecamatan adalah perkiraan yang perlu dicek di lapangan. Data hujan dan kelembapan tanah dari satu titik NASA POWER, rata-rata {y1}–{y2}.",
     map_caption: "Api di lahan pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditampilkan). Makin gelap = makin sering. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk lahan Anda", hero_title: "Rencanakan musim depan tanpa membakar", hero_body: "Lihat apa yang terlihat satelit di lahan dekat Anda, dan dapatkan satu perubahan yang bisa dicoba.", nav_place: "Lokasi", nav_farm: "Lahan", nav_goals: "Tujuan", nav_plan: "Rencana", draft_short: "Terjemahan draf", plan_for: "Rencana untuk {place}",
@@ -185,7 +188,7 @@ window.I18N = {
     year_title: "Setahun lahan Anda sekarang",
     row_rain: "Hujan", row_fire: "Api di lahan pertanian dari satelit", row_field: "Lahan Anda",
     rain_key: "Tetes besar = hujan banyak",
-    fire_key: "Titik = api terlihat di bulan itu hampir setiap tahun",
+    fire_key: "Titik lebih besar = lebih banyak api di bulan itu, rata-rata",
     fire_sentence: "Api di lahan pertanian atau semak terlihat dalam {km} km dari {place} pada bulan {month} di {n} dari {total} tahun terakhir.",
     fire_last: "Terakhir terlihat: {date}.",
     fire_none: "Tidak ada api di lahan pertanian atau semak dalam {km} km dari {place} pada {years}.",
@@ -222,12 +225,12 @@ window.I18N = {
       legume: "{crops} menyuburkan tanah", straw_returned: "Jerami kembali ke tanah", no_legume: "Tidak ada tanaman penyubur tanah",
       crop_cover: "{crop} menutupi tanah", mulch_cover: "Jerami atau sisa tanaman menutupi tanah", bare: "Tanah terbuka di musim kering",
       nothing_new: "Tidak ada hal baru yang bisa gagal",
-      fits: "{crop} cukup air hujan bahkan di tahun kering",
-      fits_normal_not_dry: "{crop} cukup air hujan di tahun biasa, tetapi tidak di tahun kering",
+      fits: "{crop} cukup air bahkan di tahun kering",
+      fits_normal_not_dry: "{crop} cukup air di tahun biasa, tetapi tidak di tahun kering",
       too_long: "{crop} butuh lebih banyak hujan daripada yang ada setelah panen",
       long_season: "{crop} lama tumbuh; tanaman muda berisiko mati",
       extra_income: "Jerami atau batang bisa dijual atau jadi pakan ternak", years_to_income: "Bertahun-tahun sebelum ada hasil",
-      over_a_year: "Lebih dari setahun sampai panen pertama", same_income: "Penghasilan sama seperti sekarang", second_crop: "Tanaman kedua untuk dijual atau dimakan",
+      over_a_year: "Lebih dari setahun sampai panen pertama", same_income: "Penghasilan sama seperti sekarang", second_crop: "Tanaman kedua untuk dijual atau dimakan", replaces_crop: "Menggantikan padi kedua Anda, jadi penghasilan bergantung pada harganya dibanding padi",
       forage: "Menghasilkan pakan ternak", little_forage: "Sedikit pakan ternak",
       waterlogged: "Tidak untuk lahan yang sering tergenang", deep_peat: "Tidak untuk gambut dalam",
       check_peat_depth: "Periksa dulu kedalaman gambut Anda", no_drainage: "Tidak untuk lahan yang tetap basah di antara musim",
@@ -236,6 +239,7 @@ window.I18N = {
 
   ms: {
     _name: "Bahasa Melayu", _draft: true,
+    already_doing: "Anda sudah buat sesuatu seperti ini", baseline_noburn: "{crop} seperti yang anda tanam sekarang, tanpa membakar", baseline_noburn_note: "Anda kata tidak membakar sisa tanaman. Itu sudah langkah paling penting; cadangan di bawah mungkin menambah manfaat.", what_common: "Amalan biasa di sini", compare_common: "Berbanding amalan biasa di sini", change_intro_none: "Tiada pilihan yang lebih baik daripada cara anda sekarang untuk matlamat yang anda pilih. Ini perubahan tanpa bakar yang paling mudah dipertimbangkan.", note_rainfed_one_crop: "Tanpa pengairan, kebanyakan bendang di sini hanya ditanam padi sekali setahun. Kalendar ini menganggap dua kali, jadi semak perbandingan dengan pegawai.",
     assume_note: "Kalendar tanaman dan lokasi daerah adalah anggaran yang perlu disemak di lapangan. Data hujan dan kelembapan tanah daripada satu titik NASA POWER, purata {y1}–{y2}.",
     map_caption: "Api di tanah pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditunjukkan). Lebih gelap = lebih kerap. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk ladang anda", hero_title: "Rancang musim depan tanpa membakar", hero_body: "Lihat apa yang dikesan satelit di ladang berhampiran anda, dan dapatkan satu perubahan yang boleh dicuba.", nav_place: "Lokasi", nav_farm: "Ladang", nav_goals: "Matlamat", nav_plan: "Pelan", draft_short: "Terjemahan draf", plan_for: "Pelan untuk {place}",
@@ -261,7 +265,7 @@ window.I18N = {
     year_title: "Setahun bendang anda sekarang",
     row_rain: "Hujan", row_fire: "Api ladang dari satelit", row_field: "Bendang anda",
     rain_key: "Titisan besar = banyak hujan",
-    fire_key: "Titik = api dilihat pada bulan itu hampir setiap tahun",
+    fire_key: "Titik lebih besar = lebih banyak api pada bulan itu, secara purata",
     fire_sentence: "Api di tanah pertanian atau semak dikesan dalam {km} km dari {place} pada bulan {month} dalam {n} daripada {total} tahun lepas.",
     fire_last: "Kali terakhir dilihat: {date}.",
     fire_none: "Tiada api di tanah pertanian atau semak dalam {km} km dari {place} pada {years}.",
@@ -292,18 +296,18 @@ window.I18N = {
     cat: { main: "Tanam {crop}", relay: "Kacang ditanam di celah {crop}", legume: "Kekacang", crop: "Tanaman kedua",
            perennial: "Pokok atau tanaman sepanjang tahun", mulch: "Jerami ditinggal di atas tanah", bare: "Tanah terdedah", burn: "Masa pembakaran", fish: "Ikan atau itik" },
     crops: { maize: "jagung", rice: "padi", rice_bean: "kacang beras", mung_bean: "kacang hijau", pigeon_pea: "kacang dal",
-             mucuna: "kacang baldu", coffee: "kopi", peanut: "kacang tanah", pineapple: "nanas", jelutong: "jelutong", jelutung: "jelutong", sweet_corn: "jagung manis", vegetables: "sayur-sayuran", liberica: "kopi Liberica", purun: "purun", gliricidia: "gamal", cashew: "gajus" },
+             mucuna: "kacang baldu", coffee: "kopi", peanut: "kacang tanah", pineapple: "nanas", jelutung: "jelutong", sweet_corn: "jagung manis", vegetables: "sayur-sayuran", liberica: "kopi Liberica", purun: "purun", gliricidia: "gamal", cashew: "gajus" },
     r: {
       burns: "Guna api", no_fire: "Tidak perlu api",
       legume: "{crops} menyuburkan tanah", straw_returned: "Jerami kembali ke dalam tanah", no_legume: "Tiada tanaman penyubur tanah",
       crop_cover: "{crop} menutup tanah", mulch_cover: "Jerami menutup tanah", bare: "Tanah terdedah pada musim kering",
       nothing_new: "Tiada perkara baharu yang boleh gagal",
-      fits: "{crop} cukup air hujan walaupun pada tahun kering",
+      fits: "{crop} cukup air walaupun pada tahun kering",
       fits_normal_not_dry: "{crop} cukup air pada tahun biasa, tetapi tidak pada tahun kering",
       too_long: "{crop} perlu lebih banyak hujan daripada yang ada selepas menuai",
       long_season: "{crop} lambat membesar; anak pokok berisiko mati",
       extra_income: "Jerami atau batang boleh dijual atau jadi makanan ternakan", years_to_income: "Bertahun-tahun sebelum ada hasil",
-      over_a_year: "Lebih setahun sebelum tuaian pertama", same_income: "Pendapatan sama seperti sekarang", second_crop: "Tanaman kedua untuk dijual atau dimakan",
+      over_a_year: "Lebih setahun sebelum tuaian pertama", same_income: "Pendapatan sama seperti sekarang", second_crop: "Tanaman kedua untuk dijual atau dimakan", replaces_crop: "Menggantikan padi kedua anda, jadi pendapatan bergantung pada harganya berbanding padi",
       forage: "Memberi makanan ternakan", little_forage: "Sedikit makanan ternakan",
       waterlogged: "Tidak sesuai untuk tanah yang selalu bertakung air", deep_peat: "Tidak sesuai untuk gambut dalam",
       check_peat_depth: "Semak dahulu kedalaman gambut anda", no_drainage: "Tidak sesuai untuk bendang yang kekal basah antara musim",
@@ -1050,6 +1054,12 @@ window.I18N_REGION = {
      }
     }
    }
+  },
+  "fire_note": {
+   "en": "Satellites cannot tell rice-straw fires from sugarcane fires. Some of the burning seen here from December to March is likely sugarcane, which this plan does not cover.",
+   "th": "ดาวเทียมแยกไม่ได้ว่าเป็นไฟเผาฟางข้าวหรือไฟเผาอ้อย ไฟบางส่วนที่เห็นที่นี่ช่วงธันวาคม–มีนาคมน่าจะมาจากอ้อย ซึ่งแผนนี้ไม่ครอบคลุม",
+   "id": "Satelit tidak bisa membedakan api jerami padi dari api tebu. Sebagian pembakaran yang terlihat di sini pada Desember–Maret kemungkinan dari tebu, yang tidak dicakup rencana ini.",
+   "ms": "Satelit tidak dapat membezakan api jerami padi daripada api tebu. Sebahagian pembakaran yang dilihat di sini dari Disember hingga Mac mungkin daripada tebu, yang tidak diliputi pelan ini."
   }
  }
 };

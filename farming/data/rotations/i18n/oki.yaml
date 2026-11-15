@@ -10,8 +10,8 @@ sonor_burn:
     th: ["แทบไม่ต้องใช้แรงงานหรือเงิน", "ใช้พื้นที่ที่ปกติจมน้ำ"]
     ms: ["Hampir tiada tenaga atau kos", "Menggunakan tanah yang biasanya digenangi air"]
   risks:
-    th: ["การใช้ไฟเปิดพื้นที่ผิดกฎหมายในอินโดนีเซีย — มีโทษปรับและจำคุก", "ไฟลามลงใต้ดินพรุและไหม้ได้นานหลายสัปดาห์", "หมอกควันลอยไปถึงปาเล็มบังและไกลกว่านั้น", "ถ้าฝนมาช้า อาจเก็บเกี่ยวไม่ได้"]
-    ms: ["Membuka tanah dengan api menyalahi undang-undang di Indonesia — boleh didenda dan dipenjara", "Api masuk ke dalam gambut dan boleh menyala di bawah tanah berminggu-minggu", "Jerebu sampai ke Palembang dan lebih jauh", "Jika hujan lambat, tuaian boleh gagal"]
+    th: ["การใช้ไฟเปิดพื้นที่เป็นสิ่งต้องห้ามในอินโดนีเซีย มีข้อยกเว้นแคบๆ สำหรับแปลงเล็กมาก — อาจถูกปรับหรือดำเนินคดี", "ไฟลามลงใต้ดินพรุและไหม้ได้นานหลายสัปดาห์", "หมอกควันลอยไปถึงปาเล็มบังและไกลกว่านั้น", "ถ้าฝนมาช้า อาจเก็บเกี่ยวไม่ได้"]
+    ms: ["Membuka tanah dengan api dilarang di Indonesia, dengan pengecualian kecil untuk plot yang sangat kecil — boleh didenda atau didakwa", "Api masuk ke dalam gambut dan boleh menyala di bawah tanah berminggu-minggu", "Jerebu sampai ke Palembang dan lebih jauh", "Jika hujan lambat, tuaian boleh gagal"]
 
 lebak_rice_noburn:
   title:

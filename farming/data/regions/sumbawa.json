@@ -121,17 +121,17 @@
   "questions": [
     {
       "id": "residue",
-      "default": "burn",
+      "default": "",
       "options": [
-        {
-          "v": "burn",
-          "effects": []
-        },
         {
           "v": "feed",
           "effects": [
             {
               "type": "no_burn_now"
+            },
+            {
+              "type": "already_doing",
+              "rotation": "maize_stover_cattle"
             }
           ]
         },
@@ -150,6 +150,10 @@
               "type": "no_burn_now"
             }
           ]
+        },
+        {
+          "v": "burn",
+          "effects": []
         }
       ]
     },

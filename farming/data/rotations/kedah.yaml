@@ -25,11 +25,11 @@
     en:
       - "Smoke (jerebu) near homes, schools and roads"
       - "Burning wastes the potash and goodness in the straw"
-      - "Burning is only allowed under strict conditions (in Kedah, 1pm–5pm); outside them you can be fined"
+      - "Open burning is only allowed under strict conditions, such as set hours of the day; outside them you can be fined"
     ms:
       - "Asap dan jerebu dekat rumah sekolah dan jalan raya"
       - "Pembakaran membazir kalium dan zat dalam jerami"
-      - "Pembakaran hanya dibenarkan dengan syarat ketat (di Kedah, 1–5 petang); di luar syarat itu boleh dikompaun"
+      - "Pembakaran terbuka hanya dibenarkan dengan syarat ketat, seperti waktu tertentu; di luar syarat itu boleh dikompaun"
   hypothesis: Short turnaround drives burning; wastes K and organic matter; local smoke.
   benefits:
     - "Fast turnaround"
@@ -134,6 +134,7 @@
     - "Measured yield effect in MADA"
 
 - id: rice_groundnut_offseason
+  replaces_crop: true
   calendar: [main, mulch, legume, legume, legume, legume, mulch, mulch, main, main, main, main]
   added: [peanut]
   residue: mulch

@@ -12,7 +12,7 @@ challenge "Field Shift: Adapting Farms with NASA Data". The challenge ask and it
   fire check (`pipeline/screen_indonesia.py` → `data/processed/screen_idn_districts.csv`: VIIRS 2019/2022/2023 × ESA WorldCover):
   - 🇹🇭 Nakhon Sawan: irrigated rice on the central plains, straw burned after harvest. #1 of 77 Thai provinces for cropland fire in 2023–24 (`screen_indonesia.py --iso THA --adm ADM1`). It replaced Nan, where 70–90% of fire is on tree cover; Nan's files are kept but not built.
   - 🇲🇾 MADA, Kedah: double-crop rice, straw burned (fire peaks Feb–Mar); burning legal only under the Open Burning Order conditions (1–5pm)
-  - 🇮🇩 Pulang Pisau, C. Kalimantan: #1 farm-linked fire in Indonesia; rice/food crops on peat; El Niño years
+  - 🇮🇩 Pulang Pisau, C. Kalimantan: #1 of 519 districts for non-forest fire (mostly burnt scrub on peat); rice/food crops on peat; drought years
   - 🇮🇩 OKI, S. Sumatra: #2; most cropland fire; sonor swamp-rice burning in drought years
   - 🇮🇩 Kubu Raya, W. Kalimantan: burns every year; peat horticulture next to Pontianak
   - 🇮🇩 Sumbawa/Dompu/Bima, NTB: biggest every-year cropland burning; dryland maize + cattle

@@ -10,8 +10,8 @@ peat_veg_burn:
     th: ["ถูกและเร็ว", "ขี้เถ้าทำหน้าที่เหมือนปุ๋ยและปูนในระยะสั้น"]
     ms: ["Murah dan cepat", "Abu berfungsi seperti baja dan kapur untuk sementara"]
   risks:
-    th: ["การใช้ไฟเปิดพื้นที่ผิดกฎหมายในอินโดนีเซีย — มีโทษปรับและจำคุก", "ไฟอาจลามลงใต้ดินพรุ", "ควันปกคลุมเมืองปอนเตียนักและสนามบิน", "การเผาแต่ละครั้งทำให้ดินพรุยุบ แปลงจึงน้ำท่วมบ่อยขึ้น"]
-    ms: ["Membuka tanah dengan api menyalahi undang-undang di Indonesia — boleh didenda dan dipenjara", "Api boleh masuk ke dalam gambut dan merebak di bawah tanah", "Asap menyelubungi Pontianak dan lapangan terbang", "Setiap pembakaran menurunkan gambut, jadi ladang lebih kerap banjir"]
+    th: ["การใช้ไฟเปิดพื้นที่เป็นสิ่งต้องห้ามในอินโดนีเซีย มีข้อยกเว้นแคบๆ สำหรับแปลงเล็กมาก — อาจถูกปรับหรือดำเนินคดี", "ไฟอาจลามลงใต้ดินพรุ", "ควันปกคลุมเมืองปอนเตียนักและสนามบิน", "การเผาแต่ละครั้งทำให้ดินพรุยุบ แปลงจึงน้ำท่วมบ่อยขึ้น"]
+    ms: ["Membuka tanah dengan api dilarang di Indonesia, dengan pengecualian kecil untuk plot yang sangat kecil — boleh didenda atau didakwa", "Api boleh masuk ke dalam gambut dan merebak di bawah tanah", "Asap menyelubungi Pontianak dan lapangan terbang", "Setiap pembakaran menurunkan gambut, jadi ladang lebih kerap banjir"]
 
 peat_veg_compost_legume:
   title:

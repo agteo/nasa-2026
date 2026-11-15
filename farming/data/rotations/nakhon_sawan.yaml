@@ -24,12 +24,12 @@
       - "ไม่มีค่าใช้จ่ายเพิ่ม"
   risks:
     en:
-      - "Smoke and PM2.5 reach towns and Bangkok"
+      - "Smoke and PM2.5 add to haze in nearby towns and can drift much further"
       - "Burning wastes the nitrogen, potash and organic matter in the straw"
       - "Burning may be banned in the dry season, and some support payments may require no burning — ask the office"
       - "Rice all year lets pests and diseases build up"
     th:
-      - "ควันและฝุ่น PM2.5 ลอยไปถึงตัวเมืองและกรุงเทพฯ"
+      - "ควันและฝุ่น PM2.5 ทำให้หมอกควันในเมืองใกล้เคียงแย่ลง และอาจลอยไปไกลกว่านั้น"
       - "การเผาทำให้ไนโตรเจน โพแทสเซียม และอินทรียวัตถุในฟางสูญเปล่า"
       - "ช่วงหน้าแล้งอาจมีประกาศห้ามเผา และความช่วยเหลือบางอย่างอาจกำหนดให้ไม่เผา — สอบถามเกษตรอำเภอ"
       - "ปลูกข้าวตลอดปีทำให้ศัตรูพืชและโรคสะสม"
@@ -38,6 +38,7 @@
   gaps: [Share of burning from rice vs sugarcane per district, Actual off-season water allocation]
 
 - id: rice_mungbean_after_rice
+  replaces_crop: true
   calendar: [legume, legume, mulch, mulch, mulch, main, main, main, main, main, main, legume]
   added: [mung_bean]
   residue: mulch
@@ -82,6 +83,7 @@
   gaps: [Drainage per field, Local mung bean prices]
 
 - id: rice_maize_after_rice
+  replaces_crop: true
   calendar: [crop, crop, crop, mulch, mulch, main, main, main, main, main, main, crop]
   added: [maize]
   residue: mulch
@@ -136,21 +138,21 @@
     en: "Keep two rice crops, but plough the straw in with the free LDD decomposer, or bale it"
     th: "ทำนา 2 ครั้งเหมือนเดิม แต่ไถกลบฟางด้วยสารเร่ง พด.2 หรืออัดฟางขาย"
   idea:
-    en: "The Land Development Department gives out a microbe starter (Super LDD 2) that rots straw in the field in a couple of weeks. Ploughing it in returns goodness to the soil, so you may need less fertiliser. Or bale the straw and sell it to cattle farms."
-    th: "กรมพัฒนาที่ดินแจกสารเร่งซุปเปอร์ พด.2 ที่ช่วยให้ฟางย่อยสลายในแปลงภายในไม่กี่สัปดาห์ การไถกลบช่วยคืนธาตุอาหารให้ดิน อาจใช้ปุ๋ยน้อยลง หรืออัดฟางเป็นก้อนขายให้ฟาร์มวัว"
+    en: "The Land Development Department gives out free microbe starters (such as Super LDD 2) that help straw rot in the field. The station explains how to prepare the liquid before spraying. Ploughing it in returns goodness to the soil, so you may need less fertiliser. Or bale the straw and sell it to cattle farms."
+    th: "กรมพัฒนาที่ดินแจกสารเร่งจุลินทรีย์ฟรี (เช่น ซุปเปอร์ พด.2) ช่วยให้ฟางย่อยสลายในแปลง สถานีพัฒนาที่ดินจะแนะนำวิธีเตรียมน้ำหมักก่อนฉีดพ่น การไถกลบช่วยคืนธาตุอาหารให้ดิน อาจใช้ปุ๋ยน้อยลง หรืออัดฟางเป็นก้อนขายให้ฟาร์มวัว"
   start:
     en: "Right after the next harvest"
     th: "ทันทีหลังเก็บเกี่ยวรอบถัดไป"
   need:
     en:
-      - "Super LDD 2 starter (free from the Land Development station or the volunteer soil doctor)"
+      - "LDD microbe starter (free from the Land Development station or volunteer soil doctor), prepared as they explain"
       - "Water to keep the straw wet for about 2 weeks, and ploughing"
     th:
-      - "สารเร่งซุปเปอร์ พด.2 (ขอรับฟรีที่สถานีพัฒนาที่ดินหรือหมอดินอาสา)"
+      - "สารเร่งจุลินทรีย์ของกรมพัฒนาที่ดิน (ขอรับฟรีที่สถานีพัฒนาที่ดินหรือหมอดินอาสา) เตรียมตามคำแนะนำ"
       - "น้ำให้ฟางชื้นประมาณ 2 สัปดาห์ และการไถ"
   labour:
-    en: "Mixing and spraying once, then ploughing"
-    th: "ผสมและฉีดพ่น 1 ครั้ง แล้วไถ"
+    en: "Preparing the liquid, spraying the straw, then ploughing"
+    th: "เตรียมน้ำหมัก ฉีดพ่นฟาง แล้วไถ"
   risks:
     en:
       - "Needs about 2 weeks before the next planting"

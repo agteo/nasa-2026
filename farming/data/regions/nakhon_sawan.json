@@ -6,7 +6,7 @@
   "system": "Irrigated lowland rice on the central plains",
   "burn_practice": "Burning rice straw and stubble after harvest",
   "note": "Approximate bounding box of Nakhon Sawan province. Chosen by the Thailand province screen (most cropland fire in 2023–24).",
-  "places_note": "Approximate district (amphoe) centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "places_note": "Approximate district (amphoe) centre coordinates (hand-entered, ±5 km). Verify before real use. Limited to rice-plain districts along the Chao Phraya and Nan rivers; eastern and western districts grow mostly sugarcane, cassava or upland crops.",
   "bbox": {
     "west": 99.3,
     "south": 15.0,
@@ -74,24 +74,6 @@
       "lon": 99.98
     },
     {
-      "id": "nong_bua",
-      "name": {
-        "en": "Nong Bua",
-        "th": "หนองบัว"
-      },
-      "lat": 15.86,
-      "lon": 100.59
-    },
-    {
-      "id": "tha_tako",
-      "name": {
-        "en": "Tha Tako",
-        "th": "ท่าตะโก"
-      },
-      "lat": 15.64,
-      "lon": 100.49
-    },
-    {
       "id": "phayuha_khiri",
       "name": {
         "en": "Phayuha Khiri",
@@ -101,33 +83,6 @@
       "lon": 100.14
     },
     {
-      "id": "takhli",
-      "name": {
-        "en": "Takhli",
-        "th": "ตาคลี"
-      },
-      "lat": 15.26,
-      "lon": 100.34
-    },
-    {
-      "id": "tak_fa",
-      "name": {
-        "en": "Tak Fa",
-        "th": "ตากฟ้า"
-      },
-      "lat": 15.35,
-      "lon": 100.48
-    },
-    {
-      "id": "phai_sali",
-      "name": {
-        "en": "Phai Sali",
-        "th": "ไพศาลี"
-      },
-      "lat": 15.6,
-      "lon": 100.65
-    },
-    {
       "id": "krok_phra",
       "name": {
         "en": "Krok Phra",
@@ -135,24 +90,6 @@
       },
       "lat": 15.57,
       "lon": 100.07
-    },
-    {
-      "id": "lat_yao",
-      "name": {
-        "en": "Lat Yao",
-        "th": "ลาดยาว"
-      },
-      "lat": 15.75,
-      "lon": 99.79
-    },
-    {
-      "id": "mae_wong",
-      "name": {
-        "en": "Mae Wong",
-        "th": "แม่วงก์"
-      },
-      "lat": 15.75,
-      "lon": 99.53
     }
   ],
   "goals": [
@@ -165,17 +102,17 @@
   "questions": [
     {
       "id": "residue",
-      "default": "burn",
+      "default": "",
       "options": [
-        {
-          "v": "burn",
-          "effects": []
-        },
         {
           "v": "plough",
           "effects": [
             {
               "type": "no_burn_now"
+            },
+            {
+              "type": "already_doing",
+              "rotation": "rice_rice_ldd_decompose"
             }
           ]
         },
@@ -184,6 +121,10 @@
           "effects": [
             {
               "type": "no_burn_now"
+            },
+            {
+              "type": "already_doing",
+              "rotation": "rice_rice_ldd_decompose"
             }
           ]
         },
@@ -194,6 +135,10 @@
               "type": "no_burn_now"
             }
           ]
+        },
+        {
+          "v": "burn",
+          "effects": []
         }
       ]
     },
@@ -228,7 +173,12 @@
       "options": [
         {
           "v": "rain",
-          "effects": []
+          "effects": [
+            {
+              "type": "note",
+              "key": "rainfed_one_crop"
+            }
+          ]
         },
         {
           "v": "some",
@@ -267,5 +217,6 @@
         }
       ]
     }
-  ]
+  ],
+  "fire_note": true
 }

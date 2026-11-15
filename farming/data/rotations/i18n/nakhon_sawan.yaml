@@ -10,8 +10,8 @@ rice_rice_burn_th:
     id: ["Cara tercepat menyiapkan sawah", "Tanpa biaya tambahan"]
     ms: ["Cara paling cepat menyediakan bendang", "Tiada kos tambahan"]
   risks:
-    id: ["Asap dan PM2.5 sampai ke kota dan Bangkok", "Membakar membuang nitrogen, kalium, dan bahan organik dalam jerami", "Pembakaran bisa dilarang di musim kemarau, dan beberapa bantuan mungkin mensyaratkan tidak membakar — tanyakan ke kantor pertanian", "Padi sepanjang tahun membuat hama dan penyakit menumpuk"]
-    ms: ["Asap dan PM2.5 sampai ke bandar dan Bangkok", "Pembakaran membazirkan nitrogen, kalium dan bahan organik dalam jerami", "Pembakaran mungkin dilarang pada musim kemarau, dan sesetengah bantuan mungkin mensyaratkan tiada pembakaran — tanya pejabat pertanian", "Padi sepanjang tahun menyebabkan perosak dan penyakit berkumpul"]
+    id: ["Asap dan PM2.5 menambah kabut asap di kota sekitar dan bisa terbawa jauh", "Membakar membuang nitrogen, kalium, dan bahan organik dalam jerami", "Pembakaran bisa dilarang di musim kemarau, dan beberapa bantuan mungkin mensyaratkan tidak membakar — tanyakan ke kantor pertanian", "Padi sepanjang tahun membuat hama dan penyakit menumpuk"]
+    ms: ["Asap dan PM2.5 menambah jerebu di bandar berhampiran dan boleh dibawa jauh", "Pembakaran membazirkan nitrogen, kalium dan bahan organik dalam jerami", "Pembakaran mungkin dilarang pada musim kemarau, dan sesetengah bantuan mungkin mensyaratkan tiada pembakaran — tanya pejabat pertanian", "Padi sepanjang tahun menyebabkan perosak dan penyakit berkumpul"]
 
 rice_mungbean_after_rice:
   title:
@@ -64,17 +64,17 @@ rice_rice_ldd_decompose:
     id: "Tetap padi dua kali, tetapi benamkan jerami dengan dekomposer gratis dari LDD, atau dibal"
     ms: "Kekal padi dua kali, tetapi bajak masuk jerami dengan bahan pereput percuma LDD, atau dibal"
   idea:
-    id: "Departemen Pengembangan Lahan Thailand (LDD) membagikan starter mikroba (Super LDD 2) yang membuat jerami lapuk di sawah dalam beberapa minggu. Membenamkannya mengembalikan unsur hara ke tanah, jadi pupuk mungkin bisa dikurangi. Atau jerami dibal dan dijual ke peternakan sapi."
-    ms: "Jabatan Pembangunan Tanah Thailand (LDD) memberi pemula mikrob (Super LDD 2) yang mereputkan jerami di bendang dalam beberapa minggu. Membajaknya masuk memulangkan zat ke tanah, jadi mungkin kurang baja diperlukan. Atau jerami dibal dan dijual kepada ladang lembu."
+    id: "Departemen Pengembangan Lahan Thailand (LDD) membagikan gratis starter mikroba (seperti Super LDD 2) yang membantu jerami lapuk di sawah. Stasiun LDD menjelaskan cara menyiapkan cairannya sebelum disemprot. Membenamkannya mengembalikan unsur hara ke tanah, jadi pupuk mungkin bisa dikurangi. Atau jerami dibal dan dijual ke peternakan sapi."
+    ms: "Jabatan Pembangunan Tanah Thailand (LDD) memberi pemula mikrob percuma (seperti Super LDD 2) yang membantu jerami reput di bendang. Stesen LDD menerangkan cara menyediakan cecair sebelum disembur. Membajaknya masuk memulangkan zat ke tanah, jadi mungkin kurang baja diperlukan. Atau jerami dibal dan dijual kepada ladang lembu."
   start:
     id: "Segera setelah panen berikutnya"
     ms: "Sejurus selepas tuaian seterusnya"
   need:
-    id: ["Starter Super LDD 2 (gratis dari stasiun LDD atau relawan 'dokter tanah')", "Air agar jerami tetap basah sekitar 2 minggu, dan pembajakan"]
-    ms: ["Pemula Super LDD 2 (percuma dari stesen LDD atau sukarelawan 'doktor tanah')", "Air supaya jerami kekal basah kira-kira 2 minggu, dan membajak"]
+    id: ["Starter mikroba LDD (gratis dari stasiun LDD atau relawan 'dokter tanah'), disiapkan sesuai petunjuk", "Air agar jerami tetap basah sekitar 2 minggu, dan pembajakan"]
+    ms: ["Pemula mikrob LDD (percuma dari stesen LDD atau sukarelawan 'doktor tanah'), disediakan mengikut panduan", "Air supaya jerami kekal basah kira-kira 2 minggu, dan membajak"]
   labour:
-    id: "Mencampur dan menyemprot sekali, lalu membajak"
-    ms: "Mencampur dan menyembur sekali, kemudian membajak"
+    id: "Menyiapkan cairan, menyemprot jerami, lalu membajak"
+    ms: "Menyediakan cecair, menyembur jerami, kemudian membajak"
   risks:
     id: ["Butuh sekitar 2 minggu sebelum tanam berikutnya", "Jerami yang belum lapuk bisa membuat air busuk dan merusak padi muda"]
     ms: ["Perlu kira-kira 2 minggu sebelum menanam semula", "Jerami yang belum reput boleh merosakkan air dan anak padi"]

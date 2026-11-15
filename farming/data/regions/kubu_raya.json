@@ -111,12 +111,8 @@
   "questions": [
     {
       "id": "residue",
-      "default": "fire",
+      "default": "",
       "options": [
-        {
-          "v": "fire",
-          "effects": []
-        },
         {
           "v": "slash",
           "effects": [
@@ -140,6 +136,10 @@
               "type": "no_burn_now"
             }
           ]
+        },
+        {
+          "v": "fire",
+          "effects": []
         }
       ]
     },

@@ -365,7 +365,7 @@ const locale = () => ({ th: "th-TH-u-ca-buddhist", id: "id-ID", ms: "ms-MY", en:
 const months = (style = "short") => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(locale(), { month: style }).format(new Date(2021, m, 15)));
 const fmtDate = s => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(s + "T12:00:00"));
 const fmtYear = y => state.lang === "th" ? String(+y + 543) : y;
-const list = arr => new Intl.ListFormat ? new Intl.ListFormat(locale().slice(0, 5), { type: "conjunction" }).format(arr) : arr.join(", ");
+const list = arr => typeof Intl.ListFormat === "function" ? new Intl.ListFormat(locale().slice(0, 5), { type: "conjunction" }).format(arr) : arr.join(", ");
 function reasonText(r) {
   const vars = { ...r };
   const first = /^\{crops?\}/.test(t("r." + r.code));          // capitalise a crop name only at the start of the sentence
@@ -380,8 +380,8 @@ function effects() {
   const out = [];
   R().region.questions.forEach(q => {
     const v = state.answers[q.id] ?? q.default;
-    const o = q.options.find(o => o.v === v) || q.options[0];
-    out.push(...o.effects);
+    const o = q.options.find(o => o.v === v);
+    if (o) out.push(...o.effects);
   });
   return out;
 }
@@ -397,7 +397,8 @@ function weights(fx) {
 function evaluate() {
   const fx = effects(), w = weights(fx), wsum = Object.values(w).reduce((a, b) => a + b, 0) || 1;
   const noBurnNow = fx.some(e => e.type === "no_burn_now"), irrigated = fx.some(e => e.type === "window_bonus");
-  return { w, fx, noBurnNow, rots: R().rotations.map(rot => {
+  const answered = !!state.answers.residue;
+  return { w, fx, noBurnNow, answered, rots: R().rotations.map(rot => {
     const s = { ...rot.scores }, reasons = JSON.parse(JSON.stringify(rot.reasons));
     if (irrigated) { s.low_risk = s.low_risk_irrigated; reasons.low_risk = reasons.low_risk_irrigated; }
     if (rot.baseline && noBurnNow) { s.no_burn = 5; reasons.no_burn = [{ code: "no_fire" }]; }
@@ -405,7 +406,8 @@ function evaluate() {
     const warns = fx.filter(e => e.type === "warn" && e.rotation === rot.id).map(e => e.reason);
     if (blocked.length) s.low_risk = 0;
     const total = D.criteria.reduce((a, c) => a + w[c.id] * s[c.id], 0) / wsum;
-    return { rot, s, reasons, blocked, warns, total };
+    const already = fx.some(e => e.type === "already_doing" && e.rotation === rot.id);
+    return { rot, s, reasons, blocked, warns, total, already };
   }) };
 }
 
@@ -513,15 +515,21 @@ function renderYear(ev) {
     return `<div class="cell" title="${esc(months("long")[m])}: ${Math.round(mm)} mm"><i class="drop" style="width:${sz * .8}px;height:${sz}px;${dryYear ? "opacity:.45" : ""}"></i></div>`;
   }).join("");
   const pf = place?.fire;
+  // Dot size = how much fire (average detections per year in that month, relative to this place's busiest month);
+  // a hollow dot = fire seen in fewer than half the years. Presence alone saturates in dense cropland.
+  const maxAvg = pf && pf.month_avg ? Math.max(...pf.month_avg, 0.1) : 1;
   const fireRow = Array.from({ length: 12 }, (_, m) => {
     if (!pf) return `<div class="cell"></div>`;
-    const f = pf.month_years[m] / pf.n_years;
-    return `<div class="cell" title="${esc(months("long")[m])}: ${pf.month_years[m]}/${pf.n_years}">${f > 0 ? `<i class="dot ${f < .5 ? "faint" : ""}" style="width:${Math.round(8 + 16 * f)}px;height:${Math.round(8 + 16 * f)}px"></i>` : ""}</div>`;
+    const yrs = pf.month_years[m] / pf.n_years, amt = pf.month_avg ? pf.month_avg[m] / maxAvg : yrs;
+    const sz = Math.round(6 + 20 * Math.sqrt(amt));
+    return `<div class="cell" title="${esc(months("long")[m])}: ${pf.month_avg ? pf.month_avg[m] : "?"} / ${pf.month_years[m]}/${pf.n_years}">${pf.month_years[m] > 0 ? `<i class="dot ${yrs < .5 ? "faint" : ""}" style="width:${sz}px;height:${sz}px"></i>` : ""}</div>`;
   }).join("");
   const facts = [];
   const pname = pick(place?.name);
   if (pf) {
-    const peak = pf.month_years.indexOf(Math.max(...pf.month_years));
+    // the month seen in the most years; ties go to the month with the most fire
+    const peak = [...Array(12).keys()].reduce((best, m) => (pf.month_years[m] > pf.month_years[best] ||
+      (pf.month_years[m] === pf.month_years[best] && (pf.month_avg || [])[m] > (pf.month_avg || [])[best])) ? m : best, 0);
     if (pf.month_years[peak] > 0) {
       facts.push([ "flame", t("fire_sentence", { km: pf.km, place: pname, month: months("long")[peak], n: pf.month_years[peak], total: pf.n_years }) +
         (pf.last_seen ? " " + t("fire_last", { date: fmtDate(pf.last_seen) }) : "") ]);
@@ -534,6 +542,8 @@ function renderYear(ev) {
     const n = c.extreme_rain_days.reduce((a, b) => a + b, 0);
     facts.push(["drop", t("heavy_rain", { n: n.toFixed(1) })]);
   }
+  const fn = QR().fire_note; if (fn) facts.push(["sat", pick(fn)]);
+  ev.fx.filter(e => e.type === "note").forEach(e => facts.push(["warn", t("note_" + e.key)]));
   const fm = fireMap(false);
   $("year").innerHTML = `<h2>${esc(t("year_title"))}</h2>
     <figure class="minimap">${fm.svg}<figcaption>${esc(fm.caption)}</figcaption></figure>
@@ -544,6 +554,7 @@ function renderYear(ev) {
       ${fieldStrip(base, burnMonths, t("row_field"))}
     </div>
     ${legend([base], burnMonths.length > 0)}
+    <p class="small" style="margin-top:4px">${esc(t("rain_key"))} · ${esc(t("fire_key"))}</p>
     <ul class="facts">${facts.map(([i, s]) => `<li>${icon(i)}<span>${esc(s)}</span></li>`).join("")}</ul>
     <p class="small">${icon("sat", "sr")}${esc(t("sat_limits"))}</p>`;
 }
@@ -568,11 +579,12 @@ function doList(x) {
 function optionBody(x, base, ev, burnMonths) {
   const tx = x.rot.text;
   return `<p>${esc(pick(tx.idea))}</p>
+    ${x.already ? `<span class="tag">${esc(t("already_doing"))}</span>` : ""}
     ${x.rot.long_term ? `<span class="tag">${esc(t("long_term"))}</span>` : ""}
     ${tx.caveat ? `<div class="caveat">${esc(pick(tx.caveat))}</div>` : ""}
     <div class="yr">${monthHeader()}${fieldStrip(base.rot, burnMonths, t("now"))}${fieldStrip(x.rot, [], t("with_change"))}</div>
     ${legend([base.rot, x.rot], burnMonths.length > 0)}
-    <h3 style="font-size:17px;margin-top:14px">${esc(t("compare_title"))}</h3>
+    <h3 style="font-size:17px;margin-top:14px">${esc(t(ev.answered ? "compare_title" : "compare_common"))}</h3>
     ${compareList(x, base, ev)}
     ${doList(x)}`;
 }
@@ -580,13 +592,18 @@ function renderResults() {
   const ev = evaluate(), r = R();
   const base = ev.rots.find(x => x.rot.baseline);
   const burnMonths = ev.noBurnNow ? [] : r.context.burn_months;
-  const alts = ev.rots.filter(x => !x.rot.baseline && !x.blocked.length).sort((a, b) => b.total - a.total);
+  const alts = ev.rots.filter(x => !x.rot.baseline && !x.blocked.length)
+    .sort((a, b) => (b.total - a.total) || (a.rot.effort - b.rot.effort) || ((a.rot.long_term ? 1 : 0) - (b.rot.long_term ? 1 : 0)));
   const blocked = ev.rots.filter(x => x.blocked.length);
-  let pickAlt = alts[0], intro = t("change_intro_best");
+  const usable = alts.filter(x => !x.already);
+  const shortTerm = usable.filter(x => !x.rot.long_term);
+  const pool = shortTerm.length ? shortTerm : usable.length ? usable : alts;
+  let pickAlt = pool[0], intro = t("change_intro_best");
   if (pickAlt && base.total >= pickAlt.total) {
-    pickAlt = [...alts].sort((a, b) => a.rot.effort - b.rot.effort || b.total - a.total)[0];
-    intro = t("change_intro_baseline");
+    pickAlt = [...pool].sort((a, b) => a.rot.effort - b.rot.effort || b.total - a.total)[0];
+    intro = t(ev.noBurnNow ? "change_intro_none" : "change_intro_baseline");
   }
+  if (pickAlt && state.goals.length && !state.goals.some(g => pickAlt.s[g] > base.s[g])) intro = t("change_intro_none");
   const place = r.places.find(p => p.id === state.place);
   $("where").textContent = pick(QR().system);
   $("plantitle").textContent = t("plan_for", { place: pick(place?.name) });
@@ -602,11 +619,13 @@ function renderResults() {
     ${rest.map(x => `<details class="more"><summary>${esc(pick(x.rot.text.title))}</summary>${optionBody(x, base, ev, burnMonths)}</details>`).join("")}
     ${blocked.map(x => `<details class="more"><summary>${esc(pick(x.rot.text.title))}</summary>
       <div class="caveat"><b>${esc(t("not_for_you"))}:</b> ${esc(x.blocked.map(b => t("r." + b)).join(". "))}</div>${optionBody(x, base, ev, burnMonths)}</details>`).join("")}
-    <details class="more"><summary>${esc(t("what_now"))}: ${esc(pick(bt.title))}</summary>
+    ${ev.noBurnNow ? `<details class="more"><summary>${esc(t("what_now"))}: ${esc(t("baseline_noburn", { crop: cap(crop(r.context.main_crop)) }))}</summary>
+      <p>${esc(t("baseline_noburn_note"))}</p></details>`
+    : `<details class="more"><summary>${esc(t(ev.answered ? "what_now" : "what_common"))}: ${esc(pick(bt.title))}</summary>
       <p>${esc(pick(bt.idea))}</p>
       ${bt.why_people ? `<h3 style="font-size:16px">${esc(t("why_people"))}</h3><ul>${pick(bt.why_people).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
       <h3 style="font-size:16px">${esc(t("could_go_wrong"))}</h3><ul>${(pick(bt.risks) || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-    </details>`;
+    </details>`}`;
   $("assume").textContent = t("assume_note", { y1: fmtYear(r.climate.years[0]), y2: fmtYear(r.climate.years[1]) });
   $("explore").href = "explore.html?region=" + state.region;
   shareUrl.title = pickAlt ? pick(pickAlt.rot.text.title) : "";
@@ -657,7 +676,7 @@ $("locate").onclick = () => {
 };
 $("share").onclick = async () => {
   const h = new URLSearchParams({ r: state.region, p: state.place || "", l: state.lang,
-    a: Object.entries(state.answers).map(([k, v]) => `${k}:${v}`).join(","), g: state.goals.join(",") });
+    a: Object.entries(state.answers).filter(([k]) => k !== "residue").map(([k, v]) => `${k}:${v}`).join(","), g: state.goals.join(",") });
   const url = location.href.split("#")[0] + "#" + h.toString();
   const text = t("share_text", { title: shareUrl.title });
   try {

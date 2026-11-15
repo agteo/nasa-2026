@@ -23,16 +23,16 @@
       - "Memakai lahan yang biasanya tergenang"
   risks:
     en:
-      - "Using fire to clear land is against the law in Indonesia — fines and prison"
+      - "Clearing land with fire is banned in Indonesia, with only narrow exceptions for very small plots — you can be fined or prosecuted"
       - "Fire goes into the peat and can burn underground for weeks"
       - "The smoke (kabut asap) reaches Palembang and beyond"
       - "If rain comes late, the harvest can fail"
     id:
-      - "Membuka lahan dengan api dilarang hukum — bisa didenda dan dipenjara"
+      - "Membuka lahan dengan api dilarang di Indonesia, dengan pengecualian sempit untuk lahan sangat kecil — bisa didenda atau dituntut"
       - "Api masuk ke gambut dan bisa menyala di bawah tanah berminggu-minggu"
       - "Kabut asap sampai ke Palembang dan lebih jauh"
       - "Jika hujan terlambat, panen bisa gagal"
-  hypothesis: Sonor burning in El Niño years drives OKI's very large peat-fire counts; it is cheap and opportunistic.
+  hypothesis: Sonor burning in drought years drives OKI's very large peat-fire counts; it is cheap and opportunistic.
   benefits: [Near-zero cost]
   gaps: [Share of OKI fire from sonor vs plantations, Peat depth, Water-table timing]
 
