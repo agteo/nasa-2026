@@ -211,6 +211,16 @@ The site in `app/` is static: no build step, no server, no API key.
 - **Vercel:** Root Directory `farming/app`, Application Preset **Other**, no environment variables.
 - **Any static host works:** GitHub Pages, Netlify, or a USB stick (open `plan.html` directly; the landing page needs internet for satellite imagery).
 
+## How proven is each option here?
+`data/rotations/evidence.yaml` records, for every alternative, how proven it is in its own area, with source links. It comes from a quick literature and news check on 15 Nov 2026, not a field survey. The farmer page shows it as one plain line under each option, and the data page shows the note and sources. When two options otherwise tie, the better-proven one is listed first.
+
+| Level | Meaning | Options |
+|---|---|---|
+| practice | Farmers here already do it | jelutung on peat (Pulang Pisau), purun (OKI), relay mung bean before the maize harvest (NTB) |
+| programme | A government or local programme here supports it | maize after rice and straw decomposers (Thailand), MADA straw bundling (Kedah), smoke-free swamp rice (OKI) |
+| trials | Tried here or nearby, not yet common | mung bean after rice (Nakhon Sawan), no-burn rice + groundnut (Pulang Pisau), no-burn vegetables and pineapple + Liberica (Kubu Raya), rice with fish (OKI), maize stalks for cattle and cashew + gliricidia (NTB) |
+| untested | No record found here | straw decomposer and groundnut between rice seasons (Kedah), pineapple agroforestry (Pulang Pisau), jelutung (Kubu Raya) |
+
 ## Limitations and what needs review
 This is a hackathon prototype. Before real use:
 - **Challenge fit:** several options manage crop waste (baling, decomposers, no-burn land preparation) rather than change the crop rotation.

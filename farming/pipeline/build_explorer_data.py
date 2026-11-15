@@ -416,6 +416,11 @@ def build_region(path: Path, crops: dict) -> dict | None:
             for field, langs in (more.get(rot["id"]) or {}).items():
                 rot[field] = {**(rot.get(field) or {}), **langs}
     rots, context = score_rotations(region, clim, fire, crops, rotations)
+    evf = ROOT / "data/rotations/evidence.yaml"                         # how proven each option is in its area
+    ev = yaml.safe_load(open(evf)) if evf.exists() else {}
+    for r in rots:
+        if r["id"] in ev:
+            r["evidence"] = ev[r["id"]]
     place_checks(region, rots, crops, places)
     print(f"  {region['id']}: fire sources {list(fire)}; context {context}")
     for r in rots:

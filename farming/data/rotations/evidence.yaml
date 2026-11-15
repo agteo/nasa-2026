@@ -1,0 +1,116 @@
+# How proven each alternative is in its area: a quick literature/news check (15 Nov 2026), not a field survey.
+# level: practice  - farmers in this area already do it
+#        programme - a government or local programme here supports it
+#        trials    - tried in this area or nearby (trials, demos, a few villages), not yet common
+#        untested  - no record found here yet
+# The farmer page shows the level as a plain sentence plus the source links; the data page also shows `note`.
+# Baseline (current practice) options have no entry.
+
+# ---- Nakhon Sawan, Thailand ----
+rice_mungbean_after_rice:
+  level: trials
+  note: Department of Agriculture trials with mung bean farmers in Nakhon Sawan and nearby provinces; a central-Thailand soil study rates Nakhon Sawan suitable for dry-season mung bean after rice. Dry-season planting needs irrigation.
+  sources:
+    - {title: "Mung bean site suitability, Central Thailand (Agronomy, 2023)", url: "https://www.mdpi.com/2073-4395/13/4/1030"}
+    - {title: "Thai Department of Agriculture: mung bean after rice in irrigated areas", url: "https://www.doa.go.th/plan/wp-content/uploads/2021/04/391.1.6การจัดการวัชพืชแบบผสมผสานในถั่วเขียวที่ปลูกตามหลังข้าวในเขตชลประทาน.pdf"}
+rice_maize_after_rice:
+  level: programme
+  note: A government scheme in 33 provinces, with a feed company buying the crop, pays farmers to grow maize instead of off-season rice; maize after rice (Dec–Jan sowing) needs dry-season water. High rice prices pull farmers back to second-crop rice.
+  sources:
+    - {title: "CPF: maize instead of second-crop rice in the dry season", url: "https://www.cpfworldwide.com/en/media-center/1083"}
+    - {title: "Maize in Thailand (Nakhon Sawan Field Crops Research Center)", url: "https://www.doa.go.th/fc/nakhonsawan/wp-content/uploads/2018/11/013pPichet_maize_in_thailand12AMC.pdf"}
+rice_rice_ldd_decompose:
+  level: programme
+  note: Thai agencies promote microbial decomposers for rice straw and stubble instead of burning; farmer groups using the Land Development Department's bio-extract are documented.
+  sources:
+    - {title: "Thailand: low-carbon rice in the Chao Phraya basin (2024)", url: "https://www.pattayamail.com/thailandnews/thailand-successfully-develops-low-carbon-rice-production-in-chao-phraya-river-basin-486426"}
+    - {title: "WOCAT: straw ploughed in with a decomposer, Thailand", url: "https://qcat.wocat.net/lo/wocat/technologies/view/permalink/7274"}
+
+# ---- MADA, Kedah, Malaysia ----
+rice_rice_straw_bale:
+  level: programme
+  note: MADA's stalk-bundling project with farmers' organisations (about 5,000 farmers, 15,000 t sold 2021–23; free stubble cutting for members). Works mainly in dry weather.
+  sources:
+    - {title: "The Sun: MADA encourages padi farmers to join stalk bundling project (2024)", url: "https://thesun.my/local_news/mada-encourages-padi-farmers-to-join-stalk-bundling-project-avoid-open-burning-BF12176160"}
+    - {title: "Farmers' participation in rice-straw use in MADA", url: "https://www.richtmann.org/journal/index.php/mjss/article/view/4520"}
+rice_rice_straw_decompose:
+  level: untested
+  note: No MADA record found of straw decomposers in use; most MADA straw is still burned and many farmers say there is little time before the next crop.
+  sources:
+    - {title: "Farmers' knowledge on potential uses of rice straw: MADA and Sekinchan", url: "https://libmast.utm.my/Record/ukm.eprints-7858/Details"}
+rice_groundnut_offseason:
+  level: untested
+  note: No record found of groundnut or other legumes between rice seasons in MADA; the two rice seasons leave little time.
+  sources: []
+
+# ---- Pulang Pisau, Central Kalimantan ----
+peat_rice_noburn_legume:
+  level: trials
+  note: Rice followed by groundnut or soybean is reported on peat in nearby South Kalimantan; the peat agency has helped farmers adopt fire-free planting in Pulang Pisau villages.
+  sources:
+    - {title: "NU Online: anti-burning farmers in Sebangau Jaya (2018)", url: "https://nu.or.id/lingkungan/lestari-perempuan-pejuang-antibakar-lahan-dari-sebangau-jaya-np3bn"}
+peat_pineapple_agroforestry:
+  level: untested
+  note: No Pulang Pisau record found; pineapple on peat is grown in West Kalimantan (Kubu Raya).
+  sources: []
+peat_paludiculture:
+  level: practice
+  note: People in Pulang Pisau use peatland to grow jelutung and other native swamp trees; the peat restoration agency has supported paludiculture villages here.
+  sources:
+    - {title: "Mongabay: ex-PLG peatland, Pulang Pisau (2016)", url: "https://mongabay.co.id/2016/06/10/lahan-gambut-eks-plg-satu-juta-hektar-bagaimana-kabarnya-saat-ini/amp/"}
+    - {title: "Paludiculture crops in Desa Pilang, Pulang Pisau", url: "https://e-journal.upr.ac.id/index.php/bed/article/download/5292/4385"}
+
+# ---- Kubu Raya, West Kalimantan ----
+peat_veg_compost_legume:
+  level: trials
+  note: Rasau Jaya farmers grow vegetables (including long beans) and maize on peat, and a village programme there harvested maize without burning.
+  sources:
+    - {title: "Mongabay: village harvests maize without burning peat (2019)", url: "https://www.mongabay.co.id/2019/10/28/desa-ini-sukses-panen-jagung-tanpa-bakar-lahan-gambut/"}
+peat_pineapple_liberica:
+  level: trials
+  note: Pineapple is grown on peat in Rasau Jaya; Liberica coffee was introduced through agroforestry in Padi Jaya village, Kubu Raya, with yields still low (0.6–0.8 t/ha).
+  sources:
+    - {title: "RRI: Liberica coffee introduced to protect West Kalimantan peatland", url: "https://rri.co.id/en/archipelago/2699629/liberica-coffee-introduced-to-protect-west-kalimantan-peatland"}
+    - {title: "Liberica farmers' group, Padi Jaya (Univ. Mataram)", url: "https://abdiinsani.unram.ac.id/index.php/jurnal/article/download/3186/2167"}
+kr_restoration:
+  level: untested
+  note: No Kubu Raya record found for jelutung planting; it is practised in Pulang Pisau, Central Kalimantan.
+  sources: []
+
+# ---- Ogan Komering Ilir, South Sumatra ----
+lebak_rice_noburn:
+  level: programme
+  note: A district smoke-free initiative, and a 2026 participatory study in OKI swamp rice that plans more cropping with water pumps instead of sonor-style burning.
+  sources:
+    - {title: "Kemitraan: Towards a smoke-free OKI", url: "https://www.kemitraan.or.id/publication/menuju-kabupaten-ogan-komering-ilir-bebas-asap/"}
+    - {title: "Participatory cropping pattern for swamp rice, Desa Berkat, OKI", url: "https://proceedings.polije.ac.id/index.php/agropross/article/view/1002"}
+lebak_rice_fish:
+  level: trials
+  note: Some communities are turning sonor land into fish ponds through cooperative clearing.
+  sources:
+    - {title: "Palpres: OKI tradition and fish ponds", url: "https://palpres.disway.id/oki/read/684366/tradisi-unik-di-ogan-komering-ilir-mampu-hasilkan-pad-yang-signifikan-kamu-tahu"}
+oki_restoration_purun:
+  level: practice
+  note: Purun is harvested from the Pedamaran swamps and woven into mats and bags, a long-standing livelihood; the peat restoration team has backed purun crafts.
+  sources:
+    - {title: "detik: purun, the 'treasure' grass of the Pedamaran swamps", url: "https://www.detik.com/edu/detikpedia/d-6851759/purun-rumput-harta-karun-rawa-pedamaran-sumsel-yang-diberdayakan-jadi-anyaman"}
+    - {title: "Mongabay: peat restoration team develops purun and swamp buffalo (2017)", url: "https://mongabay.co.id/2017/06/24/jamin-ekonomi-masyarakat-tim-restorasi-gambut-sumsel-kembangkan-purun-dan-potensi-kerbau-rawa/"}
+
+# ---- Sumbawa, Dompu and Bima, West Nusa Tenggara ----
+maize_stover_cattle:
+  level: trials
+  note: Smallholders feed maize and rice straw to penned cattle in the dry season, and demonstrations in Bima show stalk feed; but many farmers still burn maize stalks while cattle go short of feed.
+  sources:
+    - {title: "Cattle feed from dryland farming on Sumbawa (UTS)", url: "https://blog.uts.ac.id/husni/wp-content/uploads/sites/124/2024/03/blo-spot-PENGEMBANGAN-PAKAN-SAPI-BERBASIS-PETERNAKAN-RAKYAT-DI-LAHAN.docx"}
+    - {title: "Maize straw as feed, Desa Leu, Bima (Univ. Mataram)", url: "https://gemangabdi.unram.ac.id/index.php/gemangabdi/article/download/625/316/2605"}
+maize_mungbean_ntb:
+  level: practice
+  note: In NTB drylands mung bean is sown as a relay crop shortly before the maize harvest; maize–mung bean intercropping has also been trialled on Sumbawa.
+  sources:
+    - {title: "Relay mung bean after maize in NTB (UGM Vegetalika, 2015)", url: "https://journal.ugm.ac.id/jbp/article/download/9273/7949"}
+    - {title: "Maize–mung bean intercropping, Sumbawa (Univ. Samawa)", url: "https://www.e-journallppmunsa.ac.id/index.php/agroteknologi/article/download/1673/1550"}
+maize_gliricidia_cashew:
+  level: trials
+  note: Dompu and Bima are cashew-growing areas, and gliricidia is planted between cashew trees on ridges to hold soil; yields are low where trees are not cared for.
+  sources:
+    - {title: "Cashew farming in NTB drylands (Univ. Mataram)", url: "https://siarilmuwantani.unram.ac.id/index.php/jsit/article/download/107/88"}

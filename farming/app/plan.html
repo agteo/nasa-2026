@@ -80,6 +80,14 @@ main.wrap { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }   /* ro
 .screen > h1 { font-size: 30px; }
 .hint { color: var(--ink-2); margin: 8px 0 18px; font-size: 16px; }
 
+/* how proven an option is in this area (data/rotations/evidence.yaml) */
+.evid { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--primary-soft); font-size: 15px; line-height: 1.4; }
+.evid svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--primary); }
+.evid.ev-untested { background: color-mix(in srgb, var(--straw) 22%, var(--surface)); }
+.evid.ev-untested svg { color: var(--worse); }
+.evid small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.evid small a { color: inherit; margin-left: 2px; }
+@media print { .evid small a::after { content: " (" attr(href) ")"; } }
 /* picture steps for the recommended change */
 .steps-pic { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(148px, 1fr); gap: 10px; overflow-x: auto; margin: 14px 0 6px; padding-bottom: 4px; scroll-snap-type: x mandatory; }
 .steps-pic li { list-style: none; scroll-snap-align: start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
@@ -736,12 +744,22 @@ function picStepsHtml(rot) {
       return `<li>${scene(st)}<div class="when"><span class="n">${i + 1}</span>${esc(when)}</div><p>${esc(txt)}</p></li>`;
     }).join("")}</ol>`;
 }
+const EV_RANK = { practice: 3, programme: 2, trials: 1, untested: 0 };
+const evRank = rot => rot.evidence ? EV_RANK[rot.evidence.level] ?? 0 : 0;
+function evidenceLine(rot) {
+  const e = rot.evidence;
+  if (!e) return "";
+  const src = (e.sources || []).map((s, i) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${i + 1}</a>`).join(" ");
+  return `<p class="evid ev-${e.level}">${icon(e.level === "untested" ? "warn" : "check")}<span><b>${esc(t("ev_title"))}</b> ${esc(t("ev." + e.level))}${
+    src ? ` <small>${esc(t("ev_sources"))} ${src}</small>` : ""}</span></p>`;
+}
 function optionBody(x, base, ev, burnMonths) {
   const tx = x.rot.text;
   return `<p>${esc(pick(tx.idea))}</p>
     ${x.already ? `<span class="tag">${esc(t("already_doing"))}</span>` : ""}
     ${x.rot.long_term ? `<span class="tag">${esc(t("long_term"))}</span>` : ""}
     ${tx.caveat ? `<div class="caveat">${esc(pick(tx.caveat))}</div>` : ""}
+    ${evidenceLine(x.rot)}
     ${picStepsHtml(x.rot)}
     <div class="yr">${monthHeader()}${fieldStrip(base.rot, burnMonths, t("now"))}${fieldStrip(x.rot, [], t("with_change"))}</div>
     ${legend([base.rot, x.rot], burnMonths.length > 0)}
@@ -754,7 +772,7 @@ function renderResults() {
   const base = ev.rots.find(x => x.rot.baseline);
   const burnMonths = ev.noBurnNow ? [] : r.context.burn_months;
   const alts = ev.rots.filter(x => !x.rot.baseline && !x.blocked.length)
-    .sort((a, b) => (b.total - a.total) || (a.rot.effort - b.rot.effort) || ((a.rot.long_term ? 1 : 0) - (b.rot.long_term ? 1 : 0)));
+    .sort((a, b) => (b.total - a.total) || (a.rot.effort - b.rot.effort) || (evRank(b.rot) - evRank(a.rot)) || ((a.rot.long_term ? 1 : 0) - (b.rot.long_term ? 1 : 0)));
   const blocked = ev.rots.filter(x => x.blocked.length);
   const usable = alts.filter(x => !x.already);
   const shortTerm = usable.filter(x => !x.rot.long_term);

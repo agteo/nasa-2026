@@ -314,6 +314,7 @@ function rots() {
         <h4>Benefits</h4>${list(r.benefits)}
         <h4>Risks needing local review</h4>${list(r.risks)}
         <h4>Information gaps</h4>${list(r.gaps)}
+        ${r.evidence ? `<h4>How proven in this area: ${r.evidence.level}</h4><p>${r.evidence.note}</p>${(r.evidence.sources || []).length ? `<ul>${r.evidence.sources.map(x => `<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a></li>`).join("")}</ul>` : ""}` : ""}
       </details>
     </article>`).join("");
   document.querySelectorAll(".crit").forEach(n => { n.onmousemove = e => showTip(e, n.dataset.tip); n.onmouseleave = hideTip; });
