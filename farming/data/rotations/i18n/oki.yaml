@@ -1,0 +1,86 @@
+# Extra languages for data/rotations/oki.yaml (Thai, Malay). DRAFT AI translations — need native review.
+sonor_burn:
+  title:
+    th: "ซอนอร์: เผาพื้นที่ลุ่มที่แห้ง แล้วหว่านเมล็ดข้าว"
+    ms: "Sonor: membakar paya yang kering, kemudian menabur benih padi"
+  idea:
+    th: "ในหน้าแล้งที่ยาวนาน พื้นที่ลุ่มน้ำจะแห้ง ชาวบ้านจึงเผาแล้วหว่านเมล็ดข้าวบนขี้เถ้า"
+    ms: "Semasa kemarau panjang, paya menjadi kering. Ia dibakar dan benih padi ditabur di atas abu."
+  why_people:
+    th: ["แทบไม่ต้องใช้แรงงานหรือเงิน", "ใช้พื้นที่ที่ปกติจมน้ำ"]
+    ms: ["Hampir tiada tenaga atau kos", "Menggunakan tanah yang biasanya digenangi air"]
+  risks:
+    th: ["การใช้ไฟเปิดพื้นที่ผิดกฎหมายในอินโดนีเซีย — มีโทษปรับและจำคุก", "ไฟลามลงใต้ดินพรุและไหม้ได้นานหลายสัปดาห์", "หมอกควันลอยไปถึงปาเล็มบังและไกลกว่านั้น", "ถ้าฝนมาช้า อาจเก็บเกี่ยวไม่ได้"]
+    ms: ["Membuka tanah dengan api menyalahi undang-undang di Indonesia — boleh didenda dan dipenjara", "Api masuk ke dalam gambut dan boleh menyala di bawah tanah berminggu-minggu", "Jerebu sampai ke Palembang dan lebih jauh", "Jika hujan lambat, tuaian boleh gagal"]
+
+lebak_rice_noburn:
+  title:
+    th: "ข้าวในที่ลุ่มโดยไม่ใช้ไฟ: ตัด กอง และปลูกเมื่อน้ำลด"
+    ms: "Padi paya tanpa api: tebas, longgok dan tanam apabila air surut"
+  idea:
+    th: "ตัดหญ้าแล้วกองไว้ให้เน่าแทนการเผา ปลูกข้าวเมื่อน้ำลด หญ้าที่เน่าช่วยบำรุงดิน"
+    ms: "Tebas rumput dan longgokkan sehingga reput, jangan dibakar. Tanam padi apabila air surut. Rumput yang reput menyuburkan tanah."
+  start:
+    th: "ก่อนปลูกรอบถัดไป เมื่อน้ำเริ่มลด"
+    ms: "Sebelum menanam seterusnya, apabila air mula surut"
+  need:
+    th: ["เครื่องมือตัดหญ้า (หรือรถไถเดินตามของกลุ่ม)", "เมล็ดพันธุ์ข้าวสำหรับที่ลุ่ม"]
+    ms: ["Alat menebas (atau traktor tangan milik kumpulan)", "Benih padi untuk tanah paya"]
+  labour:
+    th: "ใช้แรงงานมากกว่าการเผา"
+    ms: "Lebih banyak kerja daripada membakar"
+  risks:
+    th: ["ต้องใช้วันทำงานมากขึ้น", "กองหญ้ายังติดไฟจากการเผาของเพื่อนบ้านได้ — ทำแนวกันไฟ"]
+    ms: ["Perlu lebih banyak hari bekerja", "Longgokan rumput masih boleh terbakar daripada api jiran — buat penghadang api"]
+  ask:
+    th: ["มีโครงการเตรียมพื้นที่โดยไม่เผา (PLTB) ที่ให้เครื่องมือหรือเมล็ดพันธุ์ไหม", "กลุ่มเกษตรกรใช้รถไถเดินตามร่วมกันได้ไหม"]
+    ms: ["Adakah program pembukaan tanah tanpa bakar (PLTB) dengan alat atau benih?", "Bolehkah kumpulan petani berkongsi traktor tangan?"]
+
+lebak_rice_fish:
+  title:
+    th: "ปลูกข้าวช่วงแล้ง เลี้ยงปลาหรือเป็ดช่วงน้ำหลาก"
+    ms: "Padi pada musim kering, ikan atau itik pada musim basah"
+  idea:
+    th: "เลี้ยงปลาในบ่อหรือหลุม (เบอเจ) และเลี้ยงเป็ดขณะที่ที่ดินจมน้ำ ปลูกข้าวเมื่อแห้ง ที่ลุ่มที่มีปลาเป็นที่ที่ควรปกป้องจากไฟ"
+    ms: "Pelihara ikan dalam lubang atau kolam (beje) dan itik semasa tanah digenangi air. Tanam padi apabila kering. Tanah basah yang ada ikan wajar dijaga daripada api."
+  start:
+    th: "ขุดหรือซ่อมบ่อปลาก่อนหน้าฝน"
+    ms: "Gali atau baiki beje sebelum musim hujan"
+  need:
+    th: ["บ่อหรือหลุมเลี้ยงปลา (เบอเจ)", "พันธุ์ปลาหรือลูกเป็ด"]
+    ms: ["Lubang atau kolam ikan (beje)", "Benih ikan atau anak itik"]
+  labour:
+    th: "ขุดบ่อครั้งเดียว ให้อาหารและจับปลา"
+    ms: "Menggali kolam sekali; memberi makan dan menuai ikan"
+  risks:
+    th: ["ปลาอาจหายไปเมื่อน้ำท่วมใหญ่", "ต้องมีตลาดขายปลาหรือไข่"]
+    ms: ["Ikan boleh hilang semasa banjir besar", "Perlu pasaran untuk ikan atau telur"]
+  ask:
+    th: ["มีการสนับสนุนการทำบ่อปลาหรือเลี้ยงเป็ดในหมู่บ้านไหม", "ใครรับซื้อปลาหรือไข่เป็ดในพื้นที่"]
+    ms: ["Adakah bantuan untuk beje atau ternakan itik di kampung saya?", "Siapa yang membeli ikan atau telur itik di sini?"]
+
+oki_restoration_purun:
+  title:
+    th: "เข้าร่วมโครงการฟื้นฟูพรุ และเก็บต้นปูรุนมาจักสาน"
+    ms: "Sertai program pemulihan gambut dan tuai purun untuk anyaman"
+  idea:
+    th: "พรุที่ชุ่มน้ำไม่ติดไฟ โครงการฟื้นฟูกั้นคลองให้ที่ดินชุ่มน้ำ ต้นปูรุนเป็นกกพื้นเมืองที่ขึ้นในที่ชื้นแฉะ นำมาสานเป็นเสื่อและกระเป๋าได้"
+    ms: "Gambut yang basah tidak terbakar. Program pemulihan menyekat parit supaya tanah kekal basah. Purun, sejenis rumput paya asli, tumbuh di tanah basah dan dianyam menjadi tikar dan beg."
+  caveat:
+    th: "การทำให้พรุชุ่มน้ำ (กั้นคลอง) เป็นการตัดสินใจของหมู่บ้านหรือหน่วยงาน ไม่ใช่ของเกษตรกรคนเดียว"
+    ms: "Membasahkan gambut (menyekat parit) diputuskan oleh kampung atau agensi, bukan oleh seorang petani."
+  start:
+    th: "สอบถามผู้ใหญ่บ้านหรือเจ้าหน้าที่โครงการฟื้นฟู"
+    ms: "Tanya ketua kampung atau fasilitator pemulihan"
+  need:
+    th: ["มติของหมู่บ้านหรือโครงการ", "กลุ่มจักสานหรือผู้รับซื้อปูรุน"]
+    ms: ["Keputusan kampung atau program", "Kumpulan penganyam atau pembeli purun"]
+  labour:
+    th: "ทำงานร่วมกัน งานจักสานมักทำโดยกลุ่มแม่บ้าน"
+    ms: "Gotong-royong; anyaman sering dibuat oleh kumpulan wanita"
+  risks:
+    th: ["ได้ข้าวจากพื้นที่นั้นน้อยลง", "ปูรุนดิบราคาต่ำถ้าไม่ได้สาน"]
+    ms: ["Hasil padi dari tanah itu berkurang", "Harga purun mentah rendah jika tidak dianyam"]
+  ask:
+    th: ["หมู่บ้านของเราอยู่ในโครงการฟื้นฟูไหม", "มีกลุ่มจักสานหรือผู้รับซื้อใกล้ๆ ไหม"]
+    ms: ["Adakah program pemulihan untuk kampung kami?", "Adakah kumpulan penganyam atau pembeli berhampiran?"]

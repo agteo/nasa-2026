@@ -8,7 +8,7 @@
 <meta name="description" content="Crop plans for burning-prone farms in Thailand, Indonesia and Malaysia, built on NASA FIRMS, POWER and GIBS satellite data. NASA Space Apps 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@600;700&family=Sarabun:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root {
@@ -36,6 +36,12 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+:root:lang(th) body { font-family: "Sarabun", "Noto Sans Thai", sans-serif; line-height: 1.75; }
+:root:lang(th) h1, :root:lang(th) h2, :root:lang(th) h3, :root:lang(th) .stat .v { font-family: "IBM Plex Sans Thai Looped", "Sarabun", sans-serif; letter-spacing: 0; }
+:root:lang(th) .eyebrow { letter-spacing: 0; text-transform: none; }
+.lang { font: inherit; font-size: 15px; padding: 7px 30px 7px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237D877F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 12px; color: var(--ink); appearance: none; -webkit-appearance: none; min-height: 38px; }
+.draftpill { font-size: 12px; color: var(--ink-2); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+@media (max-width: 560px) { .draftpill { display: none; } header.top .btn.sm { display: none; } }
 h1, h2, h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
 a { color: var(--primary); }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -135,8 +141,11 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><span class="mark"><svg><use href="#i-eye"/></svg></span>Field of View</a>
-    <nav class="links"><a href="#map-section">Map</a><a href="#how">How it works</a><a href="#data">Space data</a><a href="#regions">Regions</a></nav>
-    <a class="btn primary sm" href="plan.html">Open the tool</a>
+    <nav class="links"><a href="#map-section" data-t="nav_map"></a><a href="#how" data-t="nav_how"></a><a href="#data" data-t="nav_data"></a><a href="#regions" data-t="nav_regions"></a></nav>
+    <span class="draftpill" id="draft" hidden></span>
+    <label for="lang" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</label>
+    <select id="lang" class="lang"></select>
+    <a class="btn primary sm" href="plan.html" data-t="open_tool"></a>
   </div>
 </header>
 
@@ -144,12 +153,12 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
   <div class="wrap">
     <div class="hero">
       <div>
-        <p class="eyebrow">NASA Space Apps 2026 · Field Shift: Adapting Farms with NASA Data</p>
-        <h1>See your farm's year from space, and one change to try instead of burning.</h1>
-        <p class="lede">Every dry season, farmers across Southeast Asia clear fields with fire. Field of View turns NASA satellite fire and climate records into a plain-language crop plan that a farmer and an agriculture officer can go through together on one phone. It works in English, Thai, Bahasa Indonesia and Bahasa Melayu.</p>
+        <p class="eyebrow" data-t="hero_eyebrow"></p>
+        <h1 data-t="hero_title"></h1>
+        <p class="lede" data-t="hero_lede"></p>
         <div class="ctas">
-          <a class="btn primary" href="plan.html">Open the farmer tool</a>
-          <a class="btn" href="#map-section">See the satellite map</a>
+          <a class="btn primary" href="plan.html" data-t="cta_tool"></a>
+          <a class="btn" href="#map-section" data-t="cta_map"></a>
         </div>
       </div>
       <div class="stats" id="stats"></div>
@@ -158,18 +167,18 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
 
   <section id="map-section" style="padding-top:24px">
     <div class="wrap">
-      <p class="eyebrow">Seen from space</p>
-      <h2>Six farming areas where fire is part of the farming calendar</h2>
-      <p class="lede">The background is NASA satellite imagery (MODIS Terra true colour, via NASA GIBS) from each area's worst burning day. Orange squares are every fire NASA FIRMS (VIIRS, 375 m) detected there from 2015 to 2025. Choose an area to fly there.</p>
+      <p class="eyebrow" data-t="map_eyebrow"></p>
+      <h2 data-t="map_title"></h2>
+      <p class="lede" data-t="map_lede"></p>
       <div class="mapcard">
         <div class="chips" id="chips"></div>
-        <div id="map" role="img" aria-label="Map of fire detections over NASA satellite imagery"></div>
+        <div id="map" role="img" aria-label="NASA satellite imagery with fire detections"></div>
         <div class="mapfoot">
           <div class="cap" id="mapcap"></div>
           <div class="toggles">
-            <span class="legend-fire">Fewer <i></i> more fire</span>
-            <label><input type="checkbox" id="tg-fire" checked> Fire detections</label>
-            <label><input type="checkbox" id="tg-img" checked> Satellite image</label>
+            <span class="legend-fire"><span data-t="fewer"></span> <i></i> <span data-t="more_fire"></span></span>
+            <label><input type="checkbox" id="tg-fire" checked> <span data-t="tg_fire"></span></label>
+            <label><input type="checkbox" id="tg-img" checked> <span data-t="tg_img"></span></label>
           </div>
         </div>
       </div>
@@ -178,53 +187,42 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
 
   <section id="how">
     <div class="wrap">
-      <p class="eyebrow">For farmers</p>
-      <h2>Three minutes, one phone, one practical change</h2>
-      <p class="lede">The most likely user is an agriculture officer or village head sitting with a farmer. The tool never asks "do you burn?", because burning is illegal or restricted in all three countries. It asks what happens to crop waste.</p>
-      <div class="grid g4">
-        <div class="card"><div class="ico"><svg><use href="#i-pin"/></svg></div><p class="step-n">Step 1</p><h3>Where is your farm?</h3><p>Choose a district. A small map shows where satellites saw fire nearby.</p></div>
-        <div class="card"><div class="ico"><svg><use href="#i-ask"/></svg></div><p class="step-n">Step 2</p><h3>About your farm</h3><p>Three or four plain questions: crop waste, slope, standing water, cattle.</p></div>
-        <div class="card"><div class="ico"><svg><use href="#i-check"/></svg></div><p class="step-n">Step 3</p><h3>What matters most</h3><p>Up to three goals: no smoke, less fertiliser, protect the soil, money soon…</p></div>
-        <div class="card"><div class="ico"><svg><use href="#i-cal"/></svg></div><p class="step-n">Step 4</p><h3>Your plan</h3><p>Your year as seen from space, one change to try, compared with what you do now, and what to ask the officer.</p></div>
-      </div>
+      <p class="eyebrow" data-t="how_eyebrow"></p>
+      <h2 data-t="how_title"></h2>
+      <p class="lede" data-t="how_lede"></p>
+      <div class="grid g4" id="steps"></div>
       <div class="grid g2">
-        <div class="callout"><b>Built for low-end phones and weak signal.</b> The farmer page has no map service and loads about 150 KB of pre-computed data. It can be shared to LINE or WhatsApp as a link that reopens the same plan, or printed as one page with a box for the officer's notes.</div>
-        <div class="callout"><b>Honest about risk.</b> Each option is checked against an average year <i>and</i> a dry El Niño year. Options that don't fit the farmer's answers are marked "probably not for your field", with the reason, e.g. drainage on deep peat or groundnut on wet paddy.</div>
+        <div class="callout" data-h="callout1_h"></div>
+        <div class="callout" data-h="callout2_h"></div>
       </div>
-      <p style="margin-top:22px"><a class="btn primary" href="plan.html">Try the farmer tool</a></p>
+      <p style="margin-top:22px"><a class="btn primary" href="plan.html" data-t="try_tool"></a></p>
     </div>
   </section>
 
   <section id="data" style="background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
-      <p class="eyebrow">Space data</p>
-      <h2>Every fact in a farmer's plan comes from a satellite record</h2>
+      <p class="eyebrow" data-t="data_eyebrow"></p>
+      <h2 data-t="data_title"></h2>
       <div class="grid g2" id="datasets"></div>
-      <h3 style="margin-top:40px;font-size:24px">From satellite to advice</h3>
+      <h3 style="margin-top:40px;font-size:24px" data-t="flow_title"></h3>
       <div class="flow">
-        <div><b>1 · Observe</b><span>FIRMS fire detections (2015–2025) and POWER daily climate (2001–2025) for each area.</span></div>
-        <div><b>2 · Measure</b><span>Burning months, fire seen near each district (years out of 11), dry months, dry El Niño years, heavy-rain days.</span></div>
-        <div><b>3 · Match</b><span>Transparent rules compare each crop option's needs with the wet window after harvest. The farmer's answers and goals change the result.</span></div>
-        <div><b>4 · Explain</b><span>Every score comes with a reason, shown as a plain sentence in the farmer's language. No black box.</span></div>
+        <div><b data-t="f1_b"></b><span data-t="f1_s"></span></div>
+        <div><b data-t="f2_b"></b><span data-t="f2_s"></span></div>
+        <div><b data-t="f3_b"></b><span data-t="f3_s"></span></div>
+        <div><b data-t="f4_b"></b><span data-t="f4_s"></span></div>
       </div>
     </div>
   </section>
 
   <section id="regions">
     <div class="wrap">
-      <p class="eyebrow">Where, and why</p>
-      <h2>We used satellite data to choose the places, too</h2>
-      <p class="lede">To find where farm-linked burning is highest in Indonesia, we screened all 519 districts:</p>
-      <ol class="lede">
-        <li>We took NASA FIRMS VIIRS detections for 2019 (El Niño), 2022 (a normal year) and 2023 (El Niño).</li>
-        <li>We labelled each detection with its ESA WorldCover land-cover class.</li>
-        <li>We counted fires on cropland and on shrub or grassland as farm-linked. Forest and plantation fires were left out on purpose, because those are company decisions, not a farmer's crop choice.</li>
-      </ol>
+      <p class="eyebrow" data-t="reg_eyebrow"></p>
+      <h2 data-t="reg_title"></h2>
+      <p class="lede" data-t="reg_lede"></p>
+      <ol class="lede" id="regsteps"></ol>
       <div class="grid g2" style="align-items:start">
-        <div class="card"><h3 style="margin-top:0">Indonesia: top districts for farm-linked fire</h3><table class="tbl" id="screen"></table>
-          <p class="note">Highlighted rows are in the tool. Sumbawa, Dompu and Bima (maize) were added because they have the most <i>every-year</i> burning on cropland, even in normal years. Land cover is from 2021, after the 2019 fires.</p></div>
-        <div class="card"><h3 style="margin-top:0">The six areas</h3><table class="tbl" id="regtable"></table>
-          <p class="note">Thailand (Nan) and Malaysia (MADA, Kedah) were chosen as typical examples of upland maize and rice-straw burning.</p></div>
+        <div class="card"><h3 style="margin-top:0" data-t="scr_title"></h3><table class="tbl" id="screen"></table><p class="note" data-h="scr_note_h"></p></div>
+        <div class="card"><h3 style="margin-top:0" data-t="areas_title"></h3><table class="tbl" id="regtable"></table><p class="note" data-t="areas_note"></p></div>
       </div>
     </div>
   </section>
@@ -232,8 +230,8 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
   <section style="padding-top:0">
     <div class="wrap">
       <div class="grid g2">
-        <div class="card"><h3 style="margin-top:0">Limitations</h3><p>This is a hackathon prototype. Crop facts are placeholders, district centres were entered by hand (±5 km), and each area's climate comes from one NASA POWER point. Satellites miss small fires and can't tell whose fire it is. Option text and calendars need review by local agriculture offices before real use.</p></div>
-        <div class="card"><h3 style="margin-top:0">AI use</h3><p>Code, crop options, crop-trait placeholders and the Thai, Indonesian and Malay translations were drafted with AI assistance (Claude), and the tool shows a "draft translation" label. A separate AI model reviewed the design. All data comes directly from NASA, ESA and geoBoundaries. We use no NASA logos or insignia.</p></div>
+        <div class="card"><h3 style="margin-top:0" data-t="lim_title"></h3><p data-t="lim_text"></p></div>
+        <div class="card"><h3 style="margin-top:0" data-t="ai_title"></h3><p data-t="ai_text"></p></div>
       </div>
     </div>
   </section>
@@ -241,72 +239,75 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
 
 <footer>
   <div class="wrap">
-    <p><b>Team Field of View</b> · NASA Space Apps Challenge 2026 · <a href="https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/">Field Shift: Adapting Farms with NASA Data</a></p>
-    <p><a href="plan.html">Farmer tool</a> · <a href="explore.html">Data explorer (charts per area)</a></p>
-    <p>Data: NASA FIRMS (VIIRS S-NPP, MODIS), NASA POWER, NASA GIBS / Worldview imagery, ESA WorldCover 2021 (CC BY 4.0), geoBoundaries (CC BY 4.0). Coastlines and place labels: NASA GIBS reference layers.</p>
+    <p><b data-t="foot_team"></b> · <a href="https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/">Field Shift: Adapting Farms with NASA Data</a></p>
+    <p><a href="plan.html" data-t="foot_tool"></a> · <a href="explore.html" data-t="foot_explore"></a></p>
+    <p data-t="foot_data"></p>
   </div>
 </footer>
 
 <script src="data_explore.js"></script>
+<script src="i18n.js"></script>
+<script src="landing_i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 "use strict";
-const D = window.FOV_DATA, $ = id => document.getElementById(id);
+const D = window.FOV_DATA, LT = window.LANDING, TR = window.I18N_REGION || {}, $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const fmt = n => Number(n).toLocaleString("en-US");
-const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const FLAG = { Thailand: "🇹🇭", Malaysia: "🇲🇾", Indonesia: "🇮🇩" };
 const ORDER = ["nan", "kedah", "pulang_pisau", "oki", "kubu_raya", "sumbawa"].filter(k => D.regions[k]);
-const SHORT = { nan: "Nan, Thailand", kedah: "Kedah, Malaysia", pulang_pisau: "Pulang Pisau", oki: "OKI, S. Sumatra", kubu_raya: "Kubu Raya", sumbawa: "Sumbawa–Bima" };
 const src = r => r.fire.VIIRS_SNPP_SP || r.fire.MODIS_SP;
-const dateStr = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-// ---- headline numbers
-(function stats() {
+// ---- language: shared with the farmer tool (same storage key), English by default
+let lang = "en";
+try { const st = JSON.parse(localStorage.getItem("fov3") || "{}"); if (st.langExplicit && LT[st.lang]) lang = st.lang; } catch (e) {}
+const qs = new URLSearchParams(location.search).get("lang"); if (qs && LT[qs]) lang = qs;
+function setLang(l) {
+  lang = l;
+  try { const st = JSON.parse(localStorage.getItem("fov3") || "{}"); st.lang = l; st.langExplicit = true; localStorage.setItem("fov3", JSON.stringify(st)); } catch (e) {}
+  render();
+}
+const T = (k, v) => { let s = LT[lang][k] ?? LT.en[k] ?? k; if (v && typeof s === "string") s = s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? ""); return s; };
+const loc = () => ({ th: "th-TH-u-ca-buddhist", id: "id-ID", ms: "ms-MY", en: "en-GB" }[lang]);
+const fmt = n => Number(n).toLocaleString(loc().slice(0, 5));
+const mon = m => new Intl.DateTimeFormat(loc(), { month: "short" }).format(new Date(2021, m, 15));
+const dateStr = d => new Intl.DateTimeFormat(loc(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(d + "T12:00:00"));
+const pickR = (k, field) => { const o = TR[k]?.[field]; return o ? (o[lang] ?? o.en) : ""; };
+const areaName = k => pickR(k, "area") || D.regions[k].region.name;
+
+function stats() {
   const tot = ORDER.reduce((a, k) => a + (src(D.regions[k])?.total || 0), 0);
   const pp = (D.idn_screen || []).find(r => r.district === "Pulang Pisau");
   const peakShare = Math.round(100 * ORDER.reduce((a, k) => { const s = src(D.regions[k]); if (!s) return a;
       return a + D.regions[k].context.burn_months.reduce((b, m) => b + s.monthly_avg[m], 0) / s.monthly_avg.reduce((b, v) => b + v, 0); }, 0) / ORDER.length);
-  const cards = [
-    [fmt(tot), "fire detections by NASA's VIIRS satellite sensor in our six areas, 2015–2025", true],
-    [peakShare + "%", "of each area's fires, on average, fall in just two or three burning months, the gap a crop plan can fill", false],
-    pp ? [fmt(pp.y2019) + " vs " + fmt(pp.y2022), "detections in Pulang Pisau in El Niño 2019 vs normal 2022, which is why the tool checks dry years", false] : null,
-  ].filter(Boolean);
-  $("stats").innerHTML = cards.map(([v, l, f]) => `<div class="stat"><div class="v ${f ? "fire" : ""}">${v}</div><div class="l">${l}</div></div>`).join("");
-})();
-
-// ---- datasets
-(function datasets() {
+  const cards = [[fmt(tot), T("stat1"), true], [peakShare + "%", T("stat2"), false],
+    pp ? [`${fmt(pp.y2019)} ${T("vs")} ${fmt(pp.y2022)}`, T("stat3"), false] : null].filter(Boolean);
+  $("stats").innerHTML = cards.map(([v, l, f]) => `<div class="stat"><div class="v ${f ? "fire" : ""}">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+}
+function steps() {
+  const ic = ["pin", "ask", "check", "cal"];
+  $("steps").innerHTML = [1, 2, 3, 4].map(n => `<div class="card"><div class="ico"><svg><use href="#i-${ic[n - 1]}"/></svg></div><p class="step-n">${esc(T("step", { n }))}</p><h3>${esc(T("s" + n + "_t"))}</h3><p>${esc(T("s" + n + "_p"))}</p></div>`).join("");
+}
+function datasets() {
   const tot = ORDER.reduce((a, k) => a + (src(D.regions[k])?.total || 0), 0);
-  const ds = [
-    ["NASA", "NASA FIRMS: active fires", fmt(tot) + " detections",
-      ["VIIRS S-NPP (375 m) and MODIS (1 km), standard processing, 2015–2025", "The farm's burning months, and fire seen within 10 km of each district (in how many of 11 years, and when last seen)", "Screening of all 519 Indonesian districts"]],
-    ["NASA", "NASA POWER: daily agro-climate", "25 years × 6 areas",
-      ["Daily rainfall, temperature and root-zone soil wetness, 2001–2025", "Dry months, the driest-20% years (El Niño), heavy-rain days", "Checks whether a new crop fits the wet window after harvest"]],
-    ["NASA", "NASA GIBS / Worldview imagery", "Map on this page",
-      ["MODIS Terra corrected-reflectance true colour", "Shows each area on its worst burning day, where smoke and burn scars are visible"]],
-    ["ESA · partner agency", "ESA WorldCover 2021", "10 m land cover",
-      ["The land-cover class at each fire detection in Indonesia", "Separates farm-linked fire (cropland, shrub, grassland) from forest and plantation fire"]],
-  ];
-  $("datasets").innerHTML = ds.map(([b, h, big, items]) => `<div class="card ds"><span class="badge ${b.startsWith("ESA") ? "esa" : ""}">${b}</span>
-    <h3>${h}</h3><div class="big">${big}</div><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
-})();
-
-// ---- tables
-(function tables() {
+  const ds = [["NASA", "ds_fire", T("ds_fire_big", { n: fmt(tot) })], ["NASA", "ds_power", T("ds_power_big")], ["NASA", "ds_gibs", T("ds_gibs_big")], [T("ds_esa_badge"), "ds_esa", T("ds_esa_big")]];
+  $("datasets").innerHTML = ds.map(([b, k, big]) => `<div class="card ds"><span class="badge ${k === "ds_esa" ? "esa" : ""}">${esc(b)}</span>
+    <h3>${esc(T(k + "_h"))}</h3><div class="big">${esc(big)}</div><ul>${T(k + "_items").map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+}
+function tables() {
+  $("regsteps").innerHTML = T("reg_steps").map(s => `<li>${esc(s)}</li>`).join("");
   const scr = D.idn_screen || [], max = Math.max(...scr.map(r => r.farm_linked), 1);
   const picked = ["Pulang Pisau", "Ogan Komering Ilir", "Kubu Raya"];
-  $("screen").innerHTML = `<tr><th>District</th><th>Farm-linked fire*</th><th>2019</th><th>2022</th><th>2023</th></tr>` +
+  const y = v => lang === "th" ? v + 543 : v;
+  $("screen").innerHTML = `<tr><th>${esc(T("th_district"))}</th><th>${esc(T("th_farm"))}</th><th>${y(2019)}</th><th>${y(2022)}</th><th>${y(2023)}</th></tr>` +
     scr.slice(0, 10).map(r => `<tr class="${picked.includes(r.district) ? "pick" : ""}"><td>${esc(r.district)}</td><td>${fmt(r.farm_linked)}<span class="bar-inline" style="width:${Math.round(60 * r.farm_linked / max)}px"></span></td><td>${fmt(r.y2019)}</td><td>${fmt(r.y2022)}</td><td>${fmt(r.y2023)}</td></tr>`).join("") +
-    `<tr><td colspan="5" style="text-align:left;color:var(--muted);font-size:13px">* cropland + shrub/grassland detections, all three years. Year columns are all fire detections.</td></tr>`;
-  $("regtable").innerHTML = `<tr><th>Area</th><th>Detections 2015–25</th><th>Burning months</th></tr>` +
+    `<tr><td colspan="5" style="text-align:left;color:var(--muted);font-size:13px">${esc(T("scr_foot"))}</td></tr>`;
+  $("regtable").innerHTML = `<tr><th>${esc(T("th_area"))}</th><th>${esc(T("th_det"))}</th><th>${esc(T("th_months"))}</th></tr>` +
     ORDER.map(k => { const r = D.regions[k], s = src(r);
-      return `<tr><td>${FLAG[r.region.country] || ""} ${esc(SHORT[k])}</td><td>${s ? fmt(s.total) : "–"}</td><td>${r.context.burn_months.map(m => M[m]).join(", ") || "–"}</td></tr>`; }).join("");
-})();
+      return `<tr><td>${FLAG[r.region.country] || ""} ${esc(areaName(k))}</td><td>${s ? fmt(s.total) : "–"}</td><td>${r.context.burn_months.map(mon).join(", ") || "–"}</td></tr>`; }).join("");
+}
 
 // ---- map
-let map, fireLayer, imgLayer;
-const boxes = {};
+let map, fireLayer, imgLayer, current = "all";
 function gibs(date) {
   return L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
     { maxZoom: 12, maxNativeZoom: 9, attribution: 'Imagery: NASA GIBS / Worldview (MODIS Terra)' });
@@ -323,48 +324,57 @@ function initMap() {
   fireLayer = L.layerGroup().addTo(map);
   ORDER.forEach(k => {
     const r = D.regions[k], b = r.region.bbox, s = src(r);
-    boxes[k] = L.rectangle([[b.south, b.west], [b.north, b.east]], { color: "#ffd27a", weight: 1.5, fill: false, dashArray: "6 5" })
-      .bindTooltip(SHORT[k], { permanent: false }).on("click", () => select(k)).addTo(map);
+    L.rectangle([[b.south, b.west], [b.north, b.east]], { color: "#ffd27a", weight: 1.5, fill: false, dashArray: "6 5" })
+      .bindTooltip(() => areaName(k)).on("click", () => select(k)).addTo(map);
     if (!s) return;
     const max = Math.max(...s.grid.map(g => g[2])), h = s.grid_deg / 2;
-    s.grid.forEach(([la, lo, n]) => {
-      const t = Math.sqrt(n / max);
-      L.rectangle([[la - h, lo - h], [la + h, lo + h]], { stroke: false, fillColor: "#ff6a2b", fillOpacity: 0.18 + 0.75 * t, interactive: false }).addTo(fireLayer);
-    });
+    s.grid.forEach(([la, lo, n]) => L.rectangle([[la - h, lo - h], [la + h, lo + h]],
+      { stroke: false, fillColor: "#ff6a2b", fillOpacity: 0.18 + 0.75 * Math.sqrt(n / max), interactive: false }).addTo(fireLayer));
   });
   setImage("2019-09-15");
-  $("mapcap").innerHTML = `<b>All six areas.</b> Background: NASA satellite image from 15 September 2019, at the height of the El Niño fire season. Choose an area above to fly to it and see its worst burning day.`;
   $("tg-fire").onchange = e => e.target.checked ? fireLayer.addTo(map) : map.removeLayer(fireLayer);
   $("tg-img").onchange = e => e.target.checked ? imgLayer.addTo(map) : map.removeLayer(imgLayer);
 }
 function setImage(date) {
+  if (!map) return;
   if (imgLayer) map.removeLayer(imgLayer);
   imgLayer = gibs(date);
   if ($("tg-img").checked) imgLayer.addTo(map);
   imgLayer.bringToBack();
 }
+function caption() {
+  if (current === "all") { $("mapcap").innerHTML = T("cap_all_h", { date: dateStr("2019-09-15") }); return; }
+  const r = D.regions[current], s = src(r);
+  $("mapcap").innerHTML = s ? T("cap_region_h", { name: esc(areaName(current)), system: esc(pickR(current, "system") || r.region.system),
+    total: fmt(s.total), months: r.context.burn_months.map(m => mon(m)).join("–"), date: dateStr(s.peak_day), count: fmt(s.peak_day_count) }) : esc(areaName(current));
+}
+function chips() {
+  $("chips").innerHTML = `<button class="chip" data-k="all" aria-pressed="${current === "all"}">${esc(T("all_six"))}</button>` +
+    ORDER.map(k => `<button class="chip" data-k="${k}" aria-pressed="${current === k}">${FLAG[D.regions[k].region.country] || ""} ${esc(areaName(k))}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => select(c.dataset.k));
+}
 function select(k) {
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === k));
+  current = k; chips(); caption();
+  if (!map) return;
+  if (k === "all") {
+    const all = ORDER.flatMap(x => { const b = D.regions[x].region.bbox; return [[b.south, b.west], [b.north, b.east]]; });
+    map.flyToBounds(all, { padding: [20, 20], duration: 1.2 }); setImage("2019-09-15"); return;
+  }
   const r = D.regions[k], s = src(r), b = r.region.bbox;
   map.flyToBounds([[b.south, b.west], [b.north, b.east]], { padding: [16, 16], duration: 1.2 });
   if (s) setImage(s.peak_day);
-  const months = r.context.burn_months.map(m => M[m]).join("–");
-  $("mapcap").innerHTML = s
-    ? `<b>${esc(r.region.name)}.</b> ${esc(r.region.system)}. ${fmt(s.total)} fire detections in 2015–2025, mostly in ${months}. The image shows the worst day, <b>${dateStr(s.peak_day)}</b>, when VIIRS saw ${fmt(s.peak_day_count)} fires in this box.`
-    : `<b>${esc(r.region.name)}.</b> Fire data not loaded.`;
 }
-$("chips").innerHTML = `<button class="chip" data-k="all" aria-pressed="true">All six</button>` +
-  ORDER.map(k => `<button class="chip" data-k="${k}" aria-pressed="false">${FLAG[D.regions[k].region.country] || ""} ${esc(SHORT[k])}</button>`).join("");
-document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
-  if (c.dataset.k === "all") { document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c)); initView(); }
-  else select(c.dataset.k);
-});
-function initView() {
-  const all = ORDER.flatMap(k => { const b = D.regions[k].region.bbox; return [[b.south, b.west], [b.north, b.east]]; });
-  map.flyToBounds(all, { padding: [20, 20], duration: 1.2 }); setImage("2019-09-15");
-  $("mapcap").innerHTML = `<b>All six areas.</b> Background: NASA satellite image from 15 September 2019, at the height of the El Niño fire season.`;
+
+function render() {
+  document.documentElement.lang = lang;
+  $("lang").innerHTML = Object.entries(LT).map(([k, v]) => `<option value="${k}" ${k === lang ? "selected" : ""}>${v._name}</option>`).join("");
+  $("draft").hidden = !LT[lang].draft; $("draft").textContent = LT[lang].draft;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = T(n.dataset.t));
+  document.querySelectorAll("[data-h]").forEach(n => n.innerHTML = T(n.dataset.h));   // trusted strings from landing_i18n.js
+  stats(); steps(); datasets(); tables(); chips(); caption();
 }
-initMap();
+$("lang").onchange = e => setLang(e.target.value);
+render(); initMap();
 </script>
 </body>
 </html>

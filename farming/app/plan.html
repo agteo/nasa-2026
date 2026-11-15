@@ -601,7 +601,7 @@ function renderResults() {
       ${bt.why_people ? `<h3 style="font-size:16px">${esc(t("why_people"))}</h3><ul>${pick(bt.why_people).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
       <h3 style="font-size:16px">${esc(t("could_go_wrong"))}</h3><ul>${(pick(bt.risks) || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     </details>`;
-  $("assume").textContent = `${r.region.crop_calendar.note} ${r.region.places_note}`;
+  $("assume").textContent = t("assume_note", { y1: fmtYear(r.climate.years[0]), y2: fmtYear(r.climate.years[1]) });
   $("explore").href = "explore.html?region=" + state.region;
   shareUrl.title = pickAlt ? pick(pickAlt.rot.text.title) : "";
 }

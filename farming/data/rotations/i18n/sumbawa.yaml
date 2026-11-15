@@ -1,0 +1,86 @@
+# Extra languages for data/rotations/sumbawa.yaml (Thai, Malay). DRAFT AI translations — need native review.
+maize_burn_ntb:
+  title:
+    th: "ปลูกข้าวโพด แล้วเผาต้นและเนินเขาก่อนฝนมา"
+    ms: "Jagung, kemudian membakar batang dan cerun sebelum hujan"
+  idea:
+    th: "วิธีที่ทำกันอยู่ ปลูกข้าวโพดในหน้าฝนที่สั้น แล้วเผาต้นและหญ้าก่อนปลูกรอบใหม่"
+    ms: "Cara biasa. Jagung ditanam pada musim hujan yang pendek. Batang dan rumput dibakar sebelum menanam semula."
+  why_people:
+    th: ["เคลียร์แปลงได้เร็วก่อนฝนมา", "ใช้แรงงานน้อย"]
+    ms: ["Cara cepat membersihkan ladang sebelum hujan", "Sedikit kerja"]
+  risks:
+    th: ["เนินที่โล่งหลังเผาถูกชะล้างเมื่อฝนหนักครั้งแรก", "การเผาทำให้เสียต้นข้าวโพดที่ใช้เลี้ยงวัวในหน้าแล้งยาวได้", "ไฟอาจลามเข้าป่าและแปลงอื่น"]
+    ms: ["Cerun yang gondol selepas dibakar dihakis oleh hujan lebat pertama", "Membakar membazirkan batang yang boleh jadi makanan lembu pada kemarau panjang", "Api boleh merebak ke hutan dan ladang lain"]
+
+maize_stover_cattle:
+  title:
+    th: "เก็บต้นข้าวโพดไว้เป็นอาหารวัวในหน้าแล้ง"
+    ms: "Simpan batang jagung sebagai makanan lembu untuk musim kemarau"
+  idea:
+    th: "ตัดและเก็บต้นข้าวโพดหลังเก็บเกี่ยว ต้นที่สับหรือหมัก (ข้าวโพดหมัก) เลี้ยงวัวได้ตลอดหน้าแล้งยาวเมื่อหญ้าหมด"
+    ms: "Potong dan simpan batang selepas menuai. Batang yang dicincang atau ditapai (silaj) menjadi makanan lembu sepanjang kemarau panjang apabila rumput habis."
+  start:
+    th: "ทันทีหลังเก็บข้าวโพด (เมษายน)"
+    ms: "Sejurus selepas menuai jagung (April)"
+  need:
+    th: ["ที่เก็บต้นข้าวโพด", "เครื่องสับหรือถังพลาสติกสำหรับทำหมัก (ไม่จำเป็น)"]
+    ms: ["Tempat menyimpan batang", "Mesin pencincang atau tong plastik untuk silaj (tidak wajib)"]
+  labour:
+    th: "ตัดและขนต้นข้าวโพดหลังเก็บเกี่ยว"
+    ms: "Memotong dan mengangkut batang selepas menuai"
+  risks:
+    th: ["ต้นที่เก็บไว้อาจเน่าหรือติดไฟถ้าเก็บไม่ดี", "ขนต้นออกทั้งหมดทำให้ดินโล่ง — เหลือไว้บางส่วนบนเนิน"]
+    ms: ["Batang yang disimpan boleh reput atau terbakar jika tidak dijaga", "Mengangkut semua batang membiarkan tanah terdedah — tinggalkan sebahagian di cerun"]
+  ask:
+    th: ["มีการอบรมหรือเครื่องสับสำหรับทำข้าวโพดหมักไหม", "ขายต้นข้าวโพดให้ผู้เลี้ยงวัวใกล้ๆ ได้ไหม"]
+    ms: ["Adakah latihan atau mesin pencincang untuk membuat silaj?", "Bolehkah saya menjual batang kepada penternak berhampiran?"]
+
+maize_mungbean_ntb:
+  title:
+    th: "หยอดถั่วเขียวในแปลงข้าวโพดก่อนเก็บเกี่ยว และเก็บต้นไว้คลุมดิน"
+    ms: "Tanam kacang hijau di celah jagung sebelum menuai, tinggalkan batang sebagai sungkupan"
+  idea:
+    th: "ถั่วเขียวใช้เวลาประมาณ 2 เดือนและใช้น้ำน้อย หยอดในแปลงข้าวโพดประมาณหนึ่งเดือนก่อนเก็บเกี่ยว ถั่วจะใช้ฝนช่วงท้ายและบำรุงดิน"
+    ms: "Kacang hijau mengambil masa kira-kira 2 bulan dan memerlukan sedikit air. Ditanam di celah jagung sebulan sebelum menuai, ia menggunakan baki hujan dan menyuburkan tanah."
+  start:
+    th: "มีนาคม ประมาณหนึ่งเดือนก่อนเก็บข้าวโพด"
+    ms: "Mac, kira-kira sebulan sebelum menuai jagung"
+  need:
+    th: ["เมล็ดพันธุ์ถั่วเขียว"]
+    ms: ["Benih kacang hijau"]
+  labour:
+    th: "หยอดเมล็ดและเก็บเกี่ยวรอบที่สอง"
+    ms: "Menanam dan tuaian kedua"
+  risks:
+    th: ["ถ้าฝนหยุดเร็ว ถั่วอาจไม่ได้ผล", "เศษพืชแห้งอาจติดไฟจากการเผาของเพื่อนบ้าน — ทำแนวกันไฟ"]
+    ms: ["Jika hujan berhenti awal, kacang mungkin gagal", "Sungkupan kering boleh terbakar daripada api jiran — buat penghadang api"]
+  ask:
+    th: ["ถั่วเขียวพันธุ์ไหนเหมาะกับที่นี่", "ใครรับซื้อถั่วเขียวในบีมาหรือดมปู"]
+    ms: ["Varieti kacang hijau mana yang paling sesuai di sini?", "Siapa yang membeli kacang hijau di Bima atau Dompu?"]
+
+maize_gliricidia_cashew:
+  title:
+    th: "บนเนินชัน: ปลูกแนวแคฝรั่งคั่นแถบข้าวโพด และปลูกมะม่วงหิมพานต์"
+    ms: "Di cerun curam: pagar gamal di antara jalur jagung, dengan pokok gajus"
+  idea:
+    th: "ปลูกแนวแคฝรั่ง (กามาล) ตามแนวระดับของเนิน ช่วยยึดดิน บำรุงดิน และใช้เลี้ยงวัว มะม่วงหิมพานต์ให้รายได้ระยะยาวบนที่ดินแห้งและชัน"
+    ms: "Tanam pagar gamal mengikut kontur cerun. Gamal menahan tanah, menyuburkan tanah dan menjadi makanan lembu. Pokok gajus memberi pendapatan jangka panjang di tanah kering dan curam."
+  caveat:
+    th: "เฉพาะที่ดินที่มีสิทธิ์ปลูกไม้ยืนต้น สอบถามก่อน"
+    ms: "Hanya di tanah yang dibenarkan untuk menanam pokok. Tanya dahulu."
+  start:
+    th: "ต้นฤดูฝน (ธันวาคม)"
+    ms: "Awal musim hujan (Disember)"
+  need:
+    th: ["กิ่งปักชำแคฝรั่งและกล้ามะม่วงหิมพานต์", "การวางแนวระดับ"]
+    ms: ["Keratan gamal dan anak benih gajus", "Menanda garisan kontur"]
+  labour:
+    th: "มากในปีแรก จากนั้นตัดแต่งแนวรั้ว"
+    ms: "Banyak pada tahun pertama, kemudian memangkas pagar"
+  risks:
+    th: ["มะม่วงหิมพานต์ใช้เวลา 3 ปีขึ้นไปกว่าจะออกเมล็ด", "แนวรั้วใช้พื้นที่ปลูกข้าวโพดไปบ้าง"]
+    ms: ["Gajus mengambil masa 3 tahun atau lebih untuk berbuah", "Pagar mengambil sedikit tanah jagung"]
+  ask:
+    th: ["มีโครงการแจกกล้าแคฝรั่งหรือมะม่วงหิมพานต์ไหม", "ฉันปลูกไม้ยืนต้นในที่ดินนี้ได้ไหม"]
+    ms: ["Adakah program yang memberi anak benih gamal atau gajus?", "Bolehkah saya menanam pokok di tanah ini?"]

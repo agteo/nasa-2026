@@ -288,6 +288,12 @@ def build_region(path: Path, crops: dict) -> dict | None:
         return None
     fire, places = fires(region)
     rotations = yaml.safe_load(open(ROOT / region["rotations_file"]))
+    extra = ROOT / "data/rotations/i18n" / f"{region['id']}.yaml"       # additional languages for the option text
+    if extra.exists():
+        more = yaml.safe_load(open(extra)) or {}
+        for rot in rotations:
+            for field, langs in (more.get(rot["id"]) or {}).items():
+                rot[field] = {**(rot.get(field) or {}), **langs}
     rots, context = score_rotations(region, clim, fire, crops, rotations)
     print(f"  {region['id']}: fire sources {list(fire)}; context {context}")
     for r in rots:

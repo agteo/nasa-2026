@@ -141,10 +141,22 @@ python pipeline/build_explorer_data.py data/regions/{nan,kedah,pulang_pisau,kubu
 python pipeline/screen_indonesia.py --years 2019 2022 2023
 ```
 
+### Translations
+All user-facing text is in English, Thai, Bahasa Indonesia and Bahasa Melayu. Every non-English string is a draft AI translation and needs native-speaker review.
+
+| Text | File |
+|---|---|
+| Farmer-tool interface | `app/i18n.js` (`I18N`) |
+| Region forms: area, questions, answers, goal labels | `app/i18n.js` (`I18N_REGION`) |
+| Option text | `data/rotations/<id>.yaml` (English + local language) plus `data/rotations/i18n/<id>.yaml` (the other two) |
+| Landing page | `app/landing_i18n.js` |
+
+Run `python pipeline/check_translations.py` after any text change. It lists every missing string or list item across all of the above.
+
 ### Add a region
 1. Copy a file in `data/regions/` and set the bounding box, districts, crop calendar, questions (with their effects) and goals.
 2. Write `data/rotations/<id>.yaml`: the current practice plus at least three alternatives, in English and the local language.
-3. Add the region's question text to `I18N_REGION` in `app/i18n.js`, plus any new crop names.
+3. Add the region's area, system and question text to `I18N_REGION` in `app/i18n.js` in all four languages, plus any new crop names. Add `data/rotations/i18n/<id>.yaml` for the two remaining languages, then run `pipeline/check_translations.py`.
 4. Fetch POWER and FIRMS data for the region, then rebuild.
 
 The app code doesn't change.

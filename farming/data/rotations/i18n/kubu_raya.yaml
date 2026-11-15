@@ -1,0 +1,89 @@
+# Extra languages for data/rotations/kubu_raya.yaml (Thai, Malay). DRAFT AI translations — need native review.
+peat_veg_burn:
+  title:
+    th: "ใช้ไฟเปิดพื้นที่และบำรุงดินพรุ แล้วปลูกผักหรือข้าวโพด"
+    ms: "Membersih dan menyuburkan gambut dengan api, kemudian menanam sayur atau jagung"
+  idea:
+    th: "วิธีที่ทำกันอยู่ ไฟกำจัดวัชพืชและเศษพืช ขี้เถ้าทำให้ดินพรุที่เป็นกรดดีขึ้นได้หนึ่งหรือสองรอบปลูก"
+    ms: "Cara biasa. Api membersihkan rumpai dan sisa tanaman, dan abunya menjadikan tanah gambut berasid lebih subur untuk satu atau dua kali tanaman."
+  why_people:
+    th: ["ถูกและเร็ว", "ขี้เถ้าทำหน้าที่เหมือนปุ๋ยและปูนในระยะสั้น"]
+    ms: ["Murah dan cepat", "Abu berfungsi seperti baja dan kapur untuk sementara"]
+  risks:
+    th: ["การใช้ไฟเปิดพื้นที่ผิดกฎหมายในอินโดนีเซีย — มีโทษปรับและจำคุก", "ไฟอาจลามลงใต้ดินพรุ", "ควันปกคลุมเมืองปอนเตียนักและสนามบิน", "การเผาแต่ละครั้งทำให้ดินพรุยุบ แปลงจึงน้ำท่วมบ่อยขึ้น"]
+    ms: ["Membuka tanah dengan api menyalahi undang-undang di Indonesia — boleh didenda dan dipenjara", "Api boleh masuk ke dalam gambut dan merebak di bawah tanah", "Asap menyelubungi Pontianak dan lapangan terbang", "Setiap pembakaran menurunkan gambut, jadi ladang lebih kerap banjir"]
+
+peat_veg_compost_legume:
+  title:
+    th: "ไม่ใช้ไฟ: ใช้ปุ๋ยหมักและปูน และปลูกถั่วลิสงช่วงแล้ง"
+    ms: "Tanpa api: guna kompos dan kapur, dan tanam kacang tanah pada bulan kering"
+  idea:
+    th: "ทำปุ๋ยหมักจากวัชพืชและเศษพืชแทนการเผา ปูนโดโลไมต์หรือปุ๋ยหมักทำหน้าที่แทนขี้เถ้า ถั่วลิสงช่วงแล้งช่วยบำรุงดิน"
+    ms: "Buat kompos daripada rumpai dan sisa tanaman, jangan dibakar. Kapur (dolomit) atau kompos menggantikan fungsi abu. Kacang tanah pada bulan kering menyuburkan tanah."
+  start:
+    th: "ก่อนหน้าแล้ง (มิถุนายน)"
+    ms: "Sebelum musim kemarau (Jun)"
+  need:
+    th: ["ปูนโดโลไมต์หรือปุ๋ยหมัก", "เมล็ดพันธุ์ถั่วลิสง"]
+    ms: ["Kapur dolomit atau kompos", "Benih kacang tanah"]
+  labour:
+    th: "การทำปุ๋ยหมักต้องใช้แรงงานเพิ่ม"
+    ms: "Membuat kompos memerlukan kerja tambahan"
+  risks:
+    th: ["อย่าปลูกถั่วลิสงถ้าแปลงมีน้ำขังบ่อย", "ปูนและปุ๋ยหมักมีค่าใช้จ่าย"]
+    ms: ["Jangan tanam kacang tanah jika ladang kerap bertakung air", "Kapur dan kompos ada kos"]
+  ask:
+    th: ["มีโครงการแจกปูน ปุ๋ยหมัก หรือเครื่องย่อยไหม", "กลุ่มของเราทำปุ๋ยหมักร่วมกันได้ไหม"]
+    ms: ["Adakah program yang memberi kapur, kompos atau mesin pencincang?", "Bolehkah kumpulan kami membuat kompos bersama?"]
+
+peat_pineapple_liberica:
+  title:
+    th: "สับปะรดกับกาแฟลิเบอริกาบนพรุตื้น ไม่ใช้ไฟ"
+    ms: "Nanas dengan kopi Liberica di gambut cetek, tanpa membakar"
+  idea:
+    th: "สับปะรดและกาแฟลิเบอริกาขึ้นได้บนดินพรุ และมีการปลูกรอบกูบูรายาอยู่แล้ว ทั้งสองคลุมดินตลอดปี จึงไม่มีอะไรต้องเผา"
+    ms: "Nanas dan kopi Liberica sama-sama tumbuh di gambut dan sudah ditanam di sekitar Kubu Raya. Kedua-duanya menutup tanah sepanjang tahun, jadi tiada apa yang perlu dibakar."
+  caveat:
+    th: "เฉพาะพรุตื้น และห้ามขุดคลองระบายน้ำใหม่ การระบายน้ำออกจากพรุทำให้ไฟรุนแรงขึ้นและมีกฎหมายควบคุม"
+    ms: "Hanya untuk gambut cetek, dan tanpa menggali parit baharu. Mengeringkan gambut memburukkan kebakaran dan dikawal undang-undang."
+  start:
+    th: "ต้นฤดูฝน"
+    ms: "Awal musim hujan"
+  need:
+    th: ["หน่อสับปะรดและกล้ากาแฟ", "ผู้รับซื้อหรือกลุ่มกาแฟ"]
+    ms: ["Sulur nanas dan anak benih kopi", "Pembeli atau kumpulan kopi"]
+  labour:
+    th: "ปลูกและกำจัดวัชพืชในปีแรก"
+    ms: "Menanam dan merumput pada tahun pertama"
+  risks:
+    th: ["ประมาณ 18 เดือนกว่าจะได้สับปะรดครั้งแรก และ 3 ปีสำหรับกาแฟ", "อย่าขุดร่องระบายน้ำในพรุลึก"]
+    ms: ["Kira-kira 18 bulan sebelum nanas pertama dan 3 tahun untuk kopi", "Jangan gali parit di gambut dalam"]
+  ask:
+    th: ["ดินพรุในแปลงของฉันลึกแค่ไหน", "มีกลุ่มกาแฟลิเบอริกาใกล้ๆ ไหม"]
+    ms: ["Berapa dalam gambut di tanah saya?", "Adakah kumpulan kopi Liberica berhampiran?"]
+
+kr_restoration:
+  title:
+    th: "เข้าร่วมโครงการฟื้นฟูพรุของหมู่บ้าน (ทำให้พรุชุ่มน้ำและปลูกไม้ท้องถิ่น)"
+    ms: "Sertai program pemulihan gambut kampung (gambut dibasahkan dan pokok asli)"
+  idea:
+    th: "พรุที่ชุ่มน้ำไม่ติดไฟ โครงการจะกั้นคลองให้พรุชุ่มน้ำ และปลูกไม้ท้องถิ่น เช่น เจลูตง"
+    ms: "Gambut yang basah tidak terbakar. Program menyekat parit supaya gambut kekal basah dan menanam pokok asli seperti jelutong."
+  caveat:
+    th: "การทำให้พรุชุ่มน้ำ (กั้นคลอง) เป็นการตัดสินใจของหมู่บ้านหรือหน่วยงาน ไม่ใช่ของเกษตรกรคนเดียว"
+    ms: "Membasahkan gambut (menyekat parit) diputuskan oleh kampung atau agensi, bukan oleh seorang petani."
+  start:
+    th: "สอบถามผู้ใหญ่บ้านหรือเจ้าหน้าที่โครงการฟื้นฟู"
+    ms: "Tanya ketua kampung atau fasilitator pemulihan"
+  need:
+    th: ["มติของหมู่บ้านหรือโครงการ", "กล้าไม้จากโครงการ"]
+    ms: ["Keputusan kampung atau program", "Anak benih daripada program"]
+  labour:
+    th: "ทำงานร่วมกันทั้งหมู่บ้าน"
+    ms: "Gotong-royong bersama kampung"
+  risks:
+    th: ["ไม้ท้องถิ่นใช้เวลา 8 ปีขึ้นไปกว่าจะมีรายได้"]
+    ms: ["Pokok asli mengambil masa 8 tahun atau lebih untuk memberi hasil"]
+  ask:
+    th: ["หมู่บ้านของเราอยู่ในโครงการฟื้นฟูไหม"]
+    ms: ["Adakah program pemulihan untuk kampung kami?"]

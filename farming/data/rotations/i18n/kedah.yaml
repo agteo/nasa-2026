@@ -1,0 +1,86 @@
+# Extra languages for data/rotations/kedah.yaml (Thai, Indonesian). DRAFT AI translations — need native review.
+rice_rice_burn:
+  title:
+    th: "ทำนา 2 ฤดู เผาฟางระหว่างฤดู"
+    id: "Padi dua musim, jerami dibakar di antara musim"
+  idea:
+    th: "วิธีที่ทำกันอยู่ ช่วงพักระหว่างฤดูสั้น จึงเผาฟางเพื่อเตรียมแปลงให้เร็ว"
+    id: "Cara yang biasa. Jeda antar musim pendek, jadi jerami dibakar agar sawah cepat siap."
+  why_people:
+    th: ["เตรียมแปลงได้เร็วที่สุดก่อนฤดูถัดไป", "ไม่มีค่าใช้จ่ายเพิ่ม"]
+    id: ["Cara tercepat bersiap untuk musim berikutnya", "Tanpa biaya tambahan"]
+  risks:
+    th: ["ควันใกล้บ้าน โรงเรียน และถนน", "การเผาทำให้โพแทสเซียมและธาตุอาหารในฟางสูญเปล่า", "การเผาในที่โล่งอาจถูกปรับ"]
+    id: ["Asap dekat rumah, sekolah, dan jalan", "Membakar membuang kalium dan unsur hara dalam jerami", "Pembakaran terbuka bisa didenda"]
+
+rice_rice_straw_bale:
+  title:
+    th: "ทำนา 2 ฤดู อัดฟางเป็นก้อนแล้วขาย"
+    id: "Padi dua musim, jerami dibal lalu dijual"
+  idea:
+    th: "เครื่องอัดฟางเก็บฟางหลังเก็บเกี่ยว ผู้เลี้ยงวัวและผู้เพาะเห็ดรับซื้อ ฟางจึงกลายเป็นเงินแทนที่จะเป็นควัน"
+    id: "Mesin pengebal mengumpulkan jerami setelah panen. Peternak sapi dan petani jamur membelinya, jadi jerami menjadi uang, bukan asap."
+  start:
+    th: "ทันทีหลังเก็บเกี่ยวรอบถัดไป"
+    id: "Segera setelah panen berikutnya"
+  need:
+    th: ["บริการเครื่องอัดฟาง (มักเช่าหรือใช้ร่วมกัน)", "ผู้รับซื้อฟาง"]
+    id: ["Jasa mesin pengebal (biasanya disewa atau dipakai bersama)", "Pembeli jerami"]
+  labour:
+    th: "น้อย — เครื่องอัดฟางทำงานแทน"
+    id: "Sedikit — mesin yang bekerja"
+  risks:
+    th: ["เครื่องอัดฟางอาจมาไม่ทันทุกแปลง", "การขนฟางออกทั้งหมดทำให้ดินเสียธาตุอาหารบางส่วน"]
+    id: ["Mesin pengebal mungkin tidak sempat ke semua sawah", "Mengangkut semua jerami mengurangi sedikit unsur hara tanah"]
+  ask:
+    th: ["ในพื้นที่ของฉันมีบริการอัดฟางไหม", "ใครรับซื้อฟางในพื้นที่ — ฟาร์มวัวหรือผู้เพาะเห็ด"]
+    id: ["Apakah ada jasa pengebal di daerah saya?", "Siapa yang membeli jerami di sini — peternak sapi atau petani jamur?"]
+
+rice_rice_straw_decompose:
+  title:
+    th: "ทำนา 2 ฤดู ฉีดจุลินทรีย์ย่อยสลายแล้วไถกลบฟาง"
+    id: "Padi dua musim, semprot dekomposer dan benamkan jerami"
+  idea:
+    th: "จุลินทรีย์ย่อยสลาย (น้ำหมักชีวภาพ) ทำให้ฟางเปื่อยเร็ว จึงไถกลบได้ ฟางคืนโพแทสเซียมและธาตุอาหารให้ดิน อาจใช้ปุ๋ยน้อยลง"
+    id: "Dekomposer (semprotan mikroba) membuat jerami cepat lapuk sehingga bisa dibenamkan. Jerami mengembalikan kalium dan unsur hara ke tanah, jadi pupuk mungkin bisa dikurangi."
+  start:
+    th: "ทันทีหลังเก็บเกี่ยวรอบถัดไป"
+    id: "Segera setelah panen berikutnya"
+  need:
+    th: ["จุลินทรีย์ย่อยสลายฟาง", "การไถ"]
+    id: ["Dekomposer", "Pengolahan tanah (bajak)"]
+  labour:
+    th: "ฉีดพ่น 1 ครั้งและไถ"
+    id: "Satu kali semprot dan membajak"
+  risks:
+    th: ["ฟางที่ยังไม่เปื่อยอาจทำให้น้ำเน่าและทำร้ายต้นข้าวอ่อน", "มีค่าใช้จ่ายค่าจุลินทรีย์"]
+    id: ["Jerami yang belum lapuk bisa membuat air busuk dan merusak padi muda", "Ada biaya untuk dekomposer"]
+  ask:
+    th: ["ขอรับจุลินทรีย์ผ่าน MADA หรือองค์กรเกษตรกรในพื้นที่ (PPK) ได้ไหม", "ช่วงพักก่อนฤดูหน้ายาวพอไหม"]
+    id: ["Bisakah mendapat dekomposer lewat MADA atau organisasi petani (PPK)?", "Apakah jeda sebelum musim berikutnya cukup lama?"]
+
+rice_groundnut_offseason:
+  title:
+    th: "ทำนาฤดูหลัก แล้วปลูกถั่วลิสงแทนนาปรัง"
+    id: "Padi musim utama, lalu kacang tanah sebagai pengganti padi luar musim"
+  idea:
+    th: "ในพื้นที่ที่ไม่มีน้ำชลประทานนอกฤดู ถั่วลิสงใช้น้ำน้อยกว่าข้าวมาก ตัดวงจรศัตรูข้าว และเพิ่มไนโตรเจนให้ดิน"
+    id: "Di blok yang tidak mendapat air di luar musim, kacang tanah memakai jauh lebih sedikit air daripada padi, memutus siklus hama padi, dan menambah nitrogen."
+  caveat:
+    th: "เหมาะเฉพาะพื้นที่ที่ไม่มีน้ำนอกฤดู หรือแปลงที่ระบายน้ำได้ดี อาจเสียสิทธิ์ความช่วยเหลือนาปรัง ปรึกษา MADA ก่อน"
+    id: "Hanya untuk blok yang tidak mendapat air di luar musim, atau sawah yang cepat kering. Bantuan padi luar musim mungkin hilang. Bicarakan dengan MADA dulu."
+  start:
+    th: "หลังเก็บเกี่ยวฤดูหลัก (กุมภาพันธ์–มีนาคม)"
+    id: "Setelah panen musim utama (Februari–Maret)"
+  need:
+    th: ["เมล็ดพันธุ์ถั่วลิสง", "ยกร่องหรือการระบายน้ำที่ดี", "ผู้รับซื้อ"]
+    id: ["Benih kacang tanah", "Bedengan atau drainase yang baik", "Pembeli"]
+  labour:
+    th: "ใช้แรงงานมากกว่าข้าว — ยกร่องและเก็บเกี่ยวด้วยมือ"
+    id: "Lebih banyak kerja daripada padi — membuat bedengan dan panen dengan tangan"
+  risks:
+    th: ["ดินเหนียวในนาอุ้มน้ำ อาจทำให้ถั่วลิสงเน่า", "น้ำจากแปลงข้างเคียงอาจท่วมแปลงของท่าน", "ต้องมีผู้รับซื้อ"]
+    id: ["Tanah liat sawah menahan air dan bisa membuat kacang tanah busuk", "Air dari sawah tetangga bisa membanjiri sawah Anda", "Perlu ada pembeli"]
+  ask:
+    th: ["ปีนี้พื้นที่ของฉันจะได้น้ำนอกฤดูไหม", "แปลงของฉันแห้งพอไหม", "ใครรับซื้อถั่วลิสงในพื้นที่"]
+    id: ["Apakah blok saya mendapat air di luar musim tahun ini?", "Apakah sawah saya cukup kering?", "Siapa yang membeli kacang tanah di sini?"]

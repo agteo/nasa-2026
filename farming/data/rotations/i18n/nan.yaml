@@ -1,0 +1,86 @@
+# Extra languages for data/rotations/nan.yaml (Indonesian, Malay). DRAFT AI translations — need native review.
+maize_mono_burn:
+  title:
+    id: "Jagung pakan, lalu batangnya dibakar"
+    ms: "Jagung makanan ternakan, kemudian batangnya dibakar"
+  idea:
+    id: "Cara yang biasa. Jagung pakan ditanam di musim hujan, sisa tanaman dibakar sebelum tanam lagi."
+    ms: "Cara biasa. Jagung makanan ternakan ditanam pada musim hujan, sisa tanaman dibakar sebelum menanam semula."
+  why_people:
+    id: ["Cepat dan murah untuk membersihkan lahan", "Sedikit tenaga sebelum tanam", "Pembelinya sudah ada"]
+    ms: ["Cepat dan murah untuk membersihkan ladang", "Sedikit kerja sebelum menanam", "Pembeli sudah ada"]
+  risks:
+    id: ["Asap dan kabut PM2.5 merusak kesehatan semua orang pada Feb–Apr", "Pembakaran mengurangi kesuburan tanah setiap tahun", "Lereng gundul tergerus pada hujan lebat pertama", "Pembakaran bisa dilarang di musim kemarau"]
+    ms: ["Asap dan jerebu PM2.5 menjejaskan kesihatan semua orang pada Feb–Apr", "Pembakaran mengurangkan kesuburan tanah setiap tahun", "Cerun yang gondol dihakis oleh hujan lebat pertama", "Pembakaran mungkin dilarang pada musim kemarau"]
+
+maize_relay_bean:
+  title:
+    id: "Tanam kacang di sela jagung sebelum panen, sisakan batangnya"
+    ms: "Tanam kacang di celah jagung sebelum menuai, tinggalkan batangnya"
+  idea:
+    id: "Tanam kacang di antara barisan jagung sekitar 2 bulan sebelum panen. Kacang memakai sisa hujan, menyuburkan tanah, dan batang jagung dibiarkan menutupi tanah, tidak dibakar."
+    ms: "Tanam kacang di antara barisan jagung kira-kira 2 bulan sebelum menuai. Kacang menggunakan baki hujan, menyuburkan tanah, dan batang jagung dibiarkan menutup tanah, tidak dibakar."
+  start:
+    id: "Awal Agustus, saat jagung masih berdiri"
+    ms: "Awal Ogos, ketika jagung masih berdiri"
+  need:
+    id: ["Benih kacang (kacang uci atau kacang lokal)", "Alat tugal untuk menanam"]
+    ms: ["Benih kacang (kacang beras atau kacang tempatan)", "Alat tugal untuk menanam"]
+  labour:
+    id: "Tambahan tenaga saat menanam dan panen kacang"
+    ms: "Kerja tambahan semasa menanam dan menuai kacang"
+  risks:
+    id: ["Kacang bisa gagal jika hujan berhenti lebih awal", "Batang kering bisa terbakar dari api tetangga — buat sekat bakar", "Perlu pembeli kacang, atau dimakan sendiri"]
+    ms: ["Kacang mungkin gagal jika hujan berhenti awal", "Batang kering boleh terbakar daripada api jiran — buat penghadang api", "Perlu pembeli kacang, atau dimakan sendiri"]
+  ask:
+    id: ["Kacang apa yang cocok ditanam di sela jagung di sini?", "Di mana bisa mendapat benih?", "Apakah ada pembeli kacang?"]
+    ms: ["Kacang apa yang sesuai ditanam di celah jagung di sini?", "Di mana boleh dapat benih?", "Adakah pembeli kacang?"]
+
+maize_pigeonpea_intercrop:
+  title:
+    id: "Tanam kacang gude bersama jagung, sisakan batangnya"
+    ms: "Tanam kacang dal bersama jagung, tinggalkan batangnya"
+  idea:
+    id: "Kacang gude tumbuh pelan bersama jagung, lalu tetap hijau di musim kemarau. Akarnya yang dalam menahan tanah di lereng, dan daunnya bisa jadi pakan ternak."
+    ms: "Kacang dal tumbuh perlahan bersama jagung, kemudian kekal hijau pada musim kemarau. Akarnya yang dalam menahan tanah di cerun, dan daunnya boleh jadi makanan ternakan."
+  start:
+    id: "Saat menanam jagung (Mei–Juni)"
+    ms: "Semasa menanam jagung (Mei–Jun)"
+  need:
+    id: ["Benih kacang gude", "Jarak tanam jagung lebih lebar di beberapa barisan"]
+    ms: ["Benih kacang dal", "Jarak tanaman jagung lebih lebar di beberapa barisan"]
+  labour:
+    id: "Sedikit tambahan saat menanam; memangkas cabang di musim kemarau"
+    ms: "Sedikit tambahan semasa menanam; memangkas dahan pada musim kemarau"
+  risks:
+    id: ["Bisa menaungi jagung dan sedikit menurunkan hasil", "Pasar biji kacang gude masih kecil", "Batang kering bisa terbakar dari api tetangga — buat sekat bakar"]
+    ms: ["Boleh meneduhkan jagung dan sedikit mengurangkan hasil", "Pasaran biji kacang dal masih kecil", "Batang kering boleh terbakar daripada api jiran — buat penghadang api"]
+  ask:
+    id: ["Berapa banyak hasil jagung yang mungkin berkurang?", "Siapa yang mau membeli biji atau daunnya untuk pakan?", "Di mana bisa mendapat benih?"]
+    ms: ["Berapa banyak hasil jagung yang mungkin berkurang?", "Siapa yang mahu membeli biji atau daunnya untuk makanan ternakan?", "Di mana boleh dapat benih?"]
+
+agroforestry_transition:
+  title:
+    id: "Perlahan ubah lahan curam menjadi kebun kopi dan buah"
+    ms: "Perlahan-lahan tukar ladang curam kepada kebun kopi dan buah"
+  idea:
+    id: "Tanam kopi di bawah pohon peneduh di lahan paling curam, dengan kacang penutup tanah di antaranya. Tanah tertutup sepanjang tahun dan tidak ada yang perlu dibakar."
+    ms: "Tanam kopi di bawah pokok teduhan di ladang paling curam, dengan kacang penutup bumi di antaranya. Tanah tertutup sepanjang tahun dan tiada apa yang perlu dibakar."
+  caveat:
+    id: "Hanya jika Anda punya hak atas lahan atau izin garapan, dan lahannya cukup tinggi untuk kopi (sekitar 800 m atau lebih). Tanyakan dulu."
+    ms: "Hanya jika anda ada hak ke atas tanah atau permit peruntukan tanah, dan ladangnya cukup tinggi untuk kopi (kira-kira 800 m atau lebih). Tanya dahulu."
+  start:
+    id: "Mulai dari sebagian kecil satu lahan, di awal musim hujan"
+    ms: "Mulakan di sebahagian kecil satu ladang, pada awal musim hujan"
+  need:
+    id: ["Bibit kopi dan pohon peneduh", "Air untuk tanaman muda di kemarau pertama", "Pembeli atau kelompok pengolah kopi"]
+    ms: ["Anak benih kopi dan pokok teduhan", "Air untuk anak pokok pada kemarau pertama", "Pembeli atau kumpulan pemprosesan kopi"]
+  labour:
+    id: "Banyak di 2 tahun pertama, lalu stabil"
+    ms: "Banyak dalam 2 tahun pertama, kemudian stabil"
+  risks:
+    id: ["Belum ada hasil kopi selama 3 tahun atau lebih", "Tanaman muda bisa mati di kemarau pertama", "Penghasilan jagung dari lahan itu akan hilang"]
+    ms: ["Tiada hasil kopi selama 3 tahun atau lebih", "Anak pokok boleh mati pada kemarau pertama", "Pendapatan jagung dari ladang itu akan hilang"]
+  ask:
+    id: ["Bolehkah saya menanam pohon di lahan ini?", "Apakah ada program bibit atau pinjaman?", "Apakah lahan saya cukup tinggi untuk kopi?"]
+    ms: ["Bolehkah saya menanam pokok di tanah ini?", "Adakah program anak benih atau pinjaman?", "Adakah ladang saya cukup tinggi untuk kopi?"]

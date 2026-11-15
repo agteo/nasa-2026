@@ -8,6 +8,7 @@
 window.I18N = {
   en: {
     _name: "English", _draft: false,
+    assume_note: "The crop calendar and district locations are estimates that need local checking. Rain and soil wetness come from one NASA POWER point, averaged {y1}–{y2}.",
     map_caption: "Fires seen from space, {years} (NASA VIIRS). Darker = more often. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
     hero_eyebrow: "NASA satellite data for your farm", hero_title: "Plan next season without burning", hero_body: "See what satellites saw on farms near you, and get one practical change to try.", nav_place: "Place", nav_farm: "Farm", nav_goals: "Goals", nav_plan: "Plan", draft_short: "", plan_for: "Your plan for {place}",
     tagline: "See what your field does through the year, and one change you could try.",
@@ -83,6 +84,7 @@ window.I18N = {
 
   th: {
     _name: "ไทย", _draft: true,
+    assume_note: "ปฏิทินการปลูกและตำแหน่งอำเภอเป็นค่าประมาณที่ต้องตรวจสอบในพื้นที่ ข้อมูลฝนและความชื้นดินมาจากจุด NASA POWER จุดเดียว เฉลี่ยปี {y1}–{y2}",
     map_caption: "จุดความร้อนจากดาวเทียม {years} (NASA VIIRS) สีเข้ม = พบบ่อย วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
     hero_eyebrow: "ข้อมูลดาวเทียม NASA สำหรับแปลงของคุณ", hero_title: "วางแผนฤดูหน้าโดยไม่ต้องเผา", hero_body: "ดูว่าดาวเทียมเห็นอะไรในแปลงใกล้บ้านคุณ และรับข้อเสนอหนึ่งข้อที่ลองทำได้จริง", nav_place: "พื้นที่", nav_farm: "แปลง", nav_goals: "เป้าหมาย", nav_plan: "แผน", draft_short: "คำแปลฉบับร่าง", plan_for: "แผนสำหรับ{place}",
     tagline: "ดูว่าแปลงของคุณเป็นอย่างไรตลอดปี และสิ่งหนึ่งที่ลองเปลี่ยนได้",
@@ -158,6 +160,7 @@ window.I18N = {
 
   id: {
     _name: "Bahasa Indonesia", _draft: true,
+    assume_note: "Kalender tanam dan lokasi kecamatan adalah perkiraan yang perlu dicek di lapangan. Data hujan dan kelembapan tanah dari satu titik NASA POWER, rata-rata {y1}–{y2}.",
     map_caption: "Titik api dari satelit, {years} (NASA VIIRS). Makin gelap = makin sering. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk lahan Anda", hero_title: "Rencanakan musim depan tanpa membakar", hero_body: "Lihat apa yang terlihat satelit di lahan dekat Anda, dan dapatkan satu perubahan yang bisa dicoba.", nav_place: "Lokasi", nav_farm: "Lahan", nav_goals: "Tujuan", nav_plan: "Rencana", draft_short: "Terjemahan draf", plan_for: "Rencana untuk {place}",
     tagline: "Lihat keadaan lahan Anda sepanjang tahun, dan satu perubahan yang bisa dicoba.",
@@ -233,6 +236,7 @@ window.I18N = {
 
   ms: {
     _name: "Bahasa Melayu", _draft: true,
+    assume_note: "Kalendar tanaman dan lokasi daerah adalah anggaran yang perlu disemak di lapangan. Data hujan dan kelembapan tanah daripada satu titik NASA POWER, purata {y1}–{y2}.",
     map_caption: "Titik panas dari satelit, {years} (NASA VIIRS). Lebih gelap = lebih kerap. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk ladang anda", hero_title: "Rancang musim depan tanpa membakar", hero_body: "Lihat apa yang dikesan satelit di ladang berhampiran anda, dan dapatkan satu perubahan yang boleh dicuba.", nav_place: "Lokasi", nav_farm: "Ladang", nav_goals: "Matlamat", nav_plan: "Pelan", draft_short: "Terjemahan draf", plan_for: "Pelan untuk {place}",
     tagline: "Lihat keadaan bendang anda sepanjang tahun, dan satu perubahan yang boleh dicuba.",
@@ -307,96 +311,637 @@ window.I18N = {
   },
 };
 
-// Region-specific questions. Only English + the region's own language are needed.
+// Region-specific text: area names, farming system, goal labels, questions and answers — all four languages.
+// DRAFT AI translations (Claude); need native-speaker review.
 window.I18N_REGION = {
-  nan: {
-    area: { en: "Nan, northern Thailand", th: "จังหวัดน่าน" },
-    system: { en: "Feed maize on hillsides", th: "ข้าวโพดเลี้ยงสัตว์บนที่ลาดชัน" },
-    goals: { cover: { en: "Keep soil from washing away", th: "กันหน้าดินถูกชะล้าง" } },
-    q: {
-      residue: { en: "After the maize harvest, what do you usually do with the stalks and leaves?", th: "หลังเก็บข้าวโพด ท่านจัดการต้นและใบที่เหลืออย่างไร",
-        o: { burn: { en: "Burn them", th: "เผา" }, plough: { en: "Plough them in", th: "ไถกลบ" },
-             mulch: { en: "Leave them on the ground", th: "ทิ้งไว้คลุมดิน" }, feed: { en: "Give them to animals", th: "ให้สัตว์กิน" } } },
-      slope: { en: "How steep is your field?", th: "แปลงของท่านลาดชันแค่ไหน",
-        o: { flat: { en: "Flat", th: "ราบ" }, gentle: { en: "A little slope", th: "ลาดเล็กน้อย" }, steep: { en: "Steep", th: "ลาดชันมาก" } } },
-      water: { en: "In the dry season, can you water your crops?", th: "หน้าแล้ง ท่านมีน้ำรดพืชไหม",
-        o: { rain: { en: "No, rain only", th: "ไม่มี ใช้น้ำฝนอย่างเดียว" }, some: { en: "Yes, some water", th: "มีน้ำบ้าง" } } },
-      animals: { en: "Do you keep cattle, buffalo or goats?", th: "ท่านเลี้ยงวัว ควาย หรือแพะไหม",
-        o: { yes: { en: "Yes", th: "เลี้ยง" }, no: { en: "No", th: "ไม่เลี้ยง" } } },
-    },
+ "nan": {
+  "area": {
+   "en": "Nan, northern Thailand",
+   "th": "จังหวัดน่าน",
+   "id": "Nan, Thailand utara",
+   "ms": "Nan, utara Thailand"
   },
-  pulang_pisau: {
-    area: { en: "Pulang Pisau, Central Kalimantan", id: "Pulang Pisau, Kalimantan Tengah" },
-    system: { en: "Rice and food crops on peat land", id: "Padi dan tanaman pangan di lahan gambut" },
-    goals: { cover: { en: "Protect the peat", id: "Menjaga gambut" } },
-    q: {
-      residue: { en: "How do you usually prepare your land before planting?", id: "Bagaimana Bapak/Ibu biasanya menyiapkan lahan sebelum tanam?",
-        o: { fire: { en: "With fire", id: "Dengan api" }, slash: { en: "Cut and pile, no fire", id: "Tebas dan tumpuk, tanpa api" },
-             spray: { en: "Spray weed killer", id: "Semprot herbisida" }, other: { en: "Another way", id: "Cara lain" } } },
-      standing_water: { en: "In the rainy season, does water stand on your field?", id: "Saat musim hujan, apakah lahan Anda tergenang air?",
-        o: { often: { en: "Often", id: "Sering" }, sometimes: { en: "Sometimes", id: "Kadang-kadang" }, never: { en: "Never", id: "Tidak pernah" } } },
-      peat_depth: { en: "How deep is the peat on your land?", id: "Seberapa dalam gambut di lahan Anda?",
-        o: { shallow: { en: "Shallow (less than 1 metre)", id: "Dangkal (kurang dari 1 meter)" }, deep: { en: "Deep (1 metre or more)", id: "Dalam (1 meter atau lebih)" },
-             unknown: { en: "I don't know", id: "Tidak tahu" } } },
-    },
+  "system": {
+   "en": "Feed maize on hillsides",
+   "th": "ข้าวโพดเลี้ยงสัตว์บนที่ลาดชัน",
+   "id": "Jagung pakan ternak di lereng bukit",
+   "ms": "Jagung makanan ternakan di lereng bukit"
   },
-  kedah: {
-    area: { en: "MADA rice area, Kedah and Perlis", ms: "Kawasan MADA, Kedah dan Perlis" },
-    system: { en: "Two rice seasons a year", ms: "Padi dua musim setahun" },
-    q: {
-      residue: { en: "After harvest, what do you usually do with the straw?", ms: "Selepas menuai, jerami biasanya dibuat apa?",
-        o: { burn: { en: "Burn it", ms: "Dibakar" }, plough: { en: "Plough it in", ms: "Dibajak masuk" },
-             bale: { en: "Bale it or someone collects it", ms: "Dibal atau dikutip orang" }, leave: { en: "Leave it", ms: "Dibiarkan" } } },
-      drains: { en: "Between seasons, does your field dry out?", ms: "Antara musim, adakah bendang anda kering?",
-        o: { yes: { en: "Yes, it dries", ms: "Ya, kering" }, no: { en: "No, it stays wet", ms: "Tidak, kekal basah" } } },
-      animals: { en: "Do you keep cattle or goats?", ms: "Adakah anda membela lembu atau kambing?",
-        o: { yes: { en: "Yes", ms: "Ya" }, no: { en: "No", ms: "Tidak" } } },
-    },
+  "goals": {
+   "cover": {
+    "en": "Keep soil from washing away",
+    "th": "กันหน้าดินถูกชะล้าง",
+    "id": "Mencegah tanah tergerus",
+    "ms": "Elak tanah dihakis"
+   }
   },
+  "q": {
+   "residue": {
+    "en": "After the maize harvest, what do you usually do with the stalks and leaves?",
+    "th": "หลังเก็บข้าวโพด ท่านจัดการต้นและใบที่เหลืออย่างไร",
+    "id": "Setelah panen jagung, batang dan daunnya biasanya diapakan?",
+    "ms": "Selepas menuai jagung, batang dan daunnya biasanya dibuat apa?",
+    "o": {
+     "burn": {
+      "en": "Burn them",
+      "th": "เผา",
+      "id": "Dibakar",
+      "ms": "Dibakar"
+     },
+     "plough": {
+      "en": "Plough them in",
+      "th": "ไถกลบ",
+      "id": "Dibenamkan ke tanah",
+      "ms": "Dibajak masuk ke tanah"
+     },
+     "mulch": {
+      "en": "Leave them on the ground",
+      "th": "ทิ้งไว้คลุมดิน",
+      "id": "Dibiarkan menutupi tanah",
+      "ms": "Dibiarkan menutup tanah"
+     },
+     "feed": {
+      "en": "Give them to animals",
+      "th": "ให้สัตว์กิน",
+      "id": "Untuk pakan ternak",
+      "ms": "Untuk makanan ternakan"
+     }
+    }
+   },
+   "slope": {
+    "en": "How steep is your field?",
+    "th": "แปลงของท่านลาดชันแค่ไหน",
+    "id": "Seberapa curam lahan Anda?",
+    "ms": "Berapa curam ladang anda?",
+    "o": {
+     "flat": {
+      "en": "Flat",
+      "th": "ราบ",
+      "id": "Datar",
+      "ms": "Rata"
+     },
+     "gentle": {
+      "en": "A little slope",
+      "th": "ลาดเล็กน้อย",
+      "id": "Agak miring",
+      "ms": "Sedikit cerun"
+     },
+     "steep": {
+      "en": "Steep",
+      "th": "ลาดชันมาก",
+      "id": "Curam",
+      "ms": "Curam"
+     }
+    }
+   },
+   "water": {
+    "en": "In the dry season, can you water your crops?",
+    "th": "หน้าแล้ง ท่านมีน้ำรดพืชไหม",
+    "id": "Saat kemarau, bisakah Anda mengairi tanaman?",
+    "ms": "Pada musim kemarau, bolehkah anda mengairi tanaman?",
+    "o": {
+     "rain": {
+      "en": "No, rain only",
+      "th": "ไม่มี ใช้น้ำฝนอย่างเดียว",
+      "id": "Tidak, hanya air hujan",
+      "ms": "Tidak, air hujan sahaja"
+     },
+     "some": {
+      "en": "Yes, some water",
+      "th": "มีน้ำบ้าง",
+      "id": "Ya, ada sedikit air",
+      "ms": "Ya, ada sedikit air"
+     }
+    }
+   },
+   "animals": {
+    "en": "Do you keep cattle, buffalo or goats?",
+    "th": "ท่านเลี้ยงวัว ควาย หรือแพะไหม",
+    "id": "Apakah Anda memelihara sapi, kerbau, atau kambing?",
+    "ms": "Adakah anda membela lembu, kerbau atau kambing?",
+    "o": {
+     "yes": {
+      "en": "Yes",
+      "th": "ใช่",
+      "id": "Ya",
+      "ms": "Ya"
+     },
+     "no": {
+      "en": "No",
+      "th": "ไม่ใช่",
+      "id": "Tidak",
+      "ms": "Tidak"
+     }
+    }
+   }
+  }
+ },
+ "kedah": {
+  "area": {
+   "en": "MADA rice area, Kedah and Perlis",
+   "th": "พื้นที่นาข้าว MADA รัฐเกดะห์และเปอร์ลิส",
+   "id": "Kawasan padi MADA, Kedah dan Perlis",
+   "ms": "Kawasan MADA, Kedah dan Perlis"
+  },
+  "system": {
+   "en": "Two rice seasons a year",
+   "th": "ทำนาปีละ 2 ครั้ง",
+   "id": "Padi dua musim setahun",
+   "ms": "Padi dua musim setahun"
+  },
+  "q": {
+   "residue": {
+    "en": "After harvest, what do you usually do with the straw?",
+    "th": "หลังเก็บเกี่ยว ท่านจัดการฟางข้าวอย่างไร",
+    "id": "Setelah panen, jeraminya biasanya diapakan?",
+    "ms": "Selepas menuai, jerami biasanya dibuat apa?",
+    "o": {
+     "burn": {
+      "en": "Burn it",
+      "th": "เผา",
+      "id": "Dibakar",
+      "ms": "Dibakar"
+     },
+     "plough": {
+      "en": "Plough it in",
+      "th": "ไถกลบ",
+      "id": "Dibenamkan ke tanah",
+      "ms": "Dibajak masuk"
+     },
+     "bale": {
+      "en": "Bale it or someone collects it",
+      "th": "อัดเป็นก้อน หรือมีคนมาเก็บ",
+      "id": "Dibal atau diambil orang",
+      "ms": "Dibal atau dikutip orang"
+     },
+     "leave": {
+      "en": "Leave it",
+      "th": "ทิ้งไว้",
+      "id": "Dibiarkan",
+      "ms": "Dibiarkan"
+     }
+    }
+   },
+   "drains": {
+    "en": "Between seasons, does your field dry out?",
+    "th": "ระหว่างฤดู แปลงนาของท่านแห้งไหม",
+    "id": "Di antara musim, apakah sawah Anda kering?",
+    "ms": "Antara musim, adakah bendang anda kering?",
+    "o": {
+     "yes": {
+      "en": "Yes, it dries",
+      "th": "แห้ง",
+      "id": "Ya, kering",
+      "ms": "Ya, kering"
+     },
+     "no": {
+      "en": "No, it stays wet",
+      "th": "ไม่แห้ง ยังเปียกอยู่",
+      "id": "Tidak, tetap basah",
+      "ms": "Tidak, kekal basah"
+     }
+    }
+   },
+   "animals": {
+    "en": "Do you keep cattle or goats?",
+    "th": "ท่านเลี้ยงวัวหรือแพะไหม",
+    "id": "Apakah Anda memelihara sapi atau kambing?",
+    "ms": "Adakah anda membela lembu atau kambing?",
+    "o": {
+     "yes": {
+      "en": "Yes",
+      "th": "ใช่",
+      "id": "Ya",
+      "ms": "Ya"
+     },
+     "no": {
+      "en": "No",
+      "th": "ไม่ใช่",
+      "id": "Tidak",
+      "ms": "Tidak"
+     }
+    }
+   }
+  }
+ },
+ "pulang_pisau": {
+  "area": {
+   "en": "Pulang Pisau, Central Kalimantan",
+   "th": "ปูลังปีเซา กาลีมันตันกลาง",
+   "id": "Pulang Pisau, Kalimantan Tengah",
+   "ms": "Pulang Pisau, Kalimantan Tengah"
+  },
+  "system": {
+   "en": "Rice and food crops on peat land",
+   "th": "ข้าวและพืชอาหารบนดินพรุ",
+   "id": "Padi dan tanaman pangan di lahan gambut",
+   "ms": "Padi dan tanaman makanan di tanah gambut"
+  },
+  "goals": {
+   "cover": {
+    "en": "Protect the peat",
+    "th": "ปกป้องดินพรุ",
+    "id": "Menjaga gambut",
+    "ms": "Jaga tanah gambut"
+   }
+  },
+  "q": {
+   "residue": {
+    "en": "How do you usually prepare your land before planting?",
+    "th": "ก่อนปลูก ท่านเตรียมพื้นที่อย่างไร",
+    "id": "Bagaimana Bapak/Ibu biasanya menyiapkan lahan sebelum tanam?",
+    "ms": "Bagaimana anda biasanya menyediakan tanah sebelum menanam?",
+    "o": {
+     "fire": {
+      "en": "With fire",
+      "th": "ใช้ไฟ",
+      "id": "Dengan api",
+      "ms": "Dengan api"
+     },
+     "slash": {
+      "en": "Cut and pile, no fire",
+      "th": "ตัดและกองไว้ ไม่ใช้ไฟ",
+      "id": "Tebas dan tumpuk, tanpa api",
+      "ms": "Tebas dan longgok, tanpa api"
+     },
+     "spray": {
+      "en": "Spray weed killer",
+      "th": "ฉีดยาฆ่าหญ้า",
+      "id": "Semprot herbisida",
+      "ms": "Sembur racun rumpai"
+     },
+     "other": {
+      "en": "Another way",
+      "th": "วิธีอื่น",
+      "id": "Cara lain",
+      "ms": "Cara lain"
+     }
+    }
+   },
+   "standing_water": {
+    "en": "In the rainy season, does water stand on your field?",
+    "th": "หน้าฝน มีน้ำขังในแปลงของท่านไหม",
+    "id": "Saat musim hujan, apakah lahan Anda tergenang air?",
+    "ms": "Pada musim hujan, adakah air bertakung di ladang anda?",
+    "o": {
+     "often": {
+      "en": "Often",
+      "th": "บ่อย",
+      "id": "Sering",
+      "ms": "Kerap"
+     },
+     "sometimes": {
+      "en": "Sometimes",
+      "th": "บางครั้ง",
+      "id": "Kadang-kadang",
+      "ms": "Kadang-kadang"
+     },
+     "never": {
+      "en": "Never",
+      "th": "ไม่เคย",
+      "id": "Tidak pernah",
+      "ms": "Tidak pernah"
+     }
+    }
+   },
+   "peat_depth": {
+    "en": "How deep is the peat on your land?",
+    "th": "ดินพรุในแปลงของท่านลึกแค่ไหน",
+    "id": "Seberapa dalam gambut di lahan Anda?",
+    "ms": "Berapa dalam tanah gambut di ladang anda?",
+    "o": {
+     "shallow": {
+      "en": "Shallow (less than 1 metre)",
+      "th": "ตื้น (น้อยกว่า 1 เมตร)",
+      "id": "Dangkal (kurang dari 1 meter)",
+      "ms": "Cetek (kurang daripada 1 meter)"
+     },
+     "deep": {
+      "en": "Deep (1 metre or more)",
+      "th": "ลึก (1 เมตรขึ้นไป)",
+      "id": "Dalam (1 meter atau lebih)",
+      "ms": "Dalam (1 meter atau lebih)"
+     },
+     "unknown": {
+      "en": "I don't know",
+      "th": "ไม่ทราบ",
+      "id": "Tidak tahu",
+      "ms": "Tidak tahu"
+     }
+    }
+   }
+  }
+ },
+ "oki": {
+  "area": {
+   "en": "Ogan Komering Ilir (OKI), South Sumatra",
+   "th": "โอกันโกเมอริงอีลีร์ (OKI) สุมาตราใต้",
+   "id": "Ogan Komering Ilir (OKI), Sumatera Selatan",
+   "ms": "Ogan Komering Ilir (OKI), Sumatera Selatan"
+  },
+  "system": {
+   "en": "Swamp rice on peat and lebak land",
+   "th": "ข้าวในพื้นที่ลุ่มน้ำขังและดินพรุ",
+   "id": "Padi rawa di lahan gambut dan lebak",
+   "ms": "Padi paya di tanah gambut dan lebak"
+  },
+  "goals": {
+   "cover": {
+    "en": "Protect the peat",
+    "th": "ปกป้องดินพรุ",
+    "id": "Menjaga gambut",
+    "ms": "Jaga tanah gambut"
+   }
+  },
+  "q": {
+   "residue": {
+    "en": "How do you usually prepare your land before planting?",
+    "th": "ก่อนปลูก ท่านเตรียมพื้นที่อย่างไร",
+    "id": "Bagaimana Bapak/Ibu biasanya menyiapkan lahan sebelum tanam?",
+    "ms": "Bagaimana anda biasanya menyediakan tanah sebelum menanam?",
+    "o": {
+     "fire": {
+      "en": "With fire",
+      "th": "ใช้ไฟ",
+      "id": "Dengan api",
+      "ms": "Dengan api"
+     },
+     "slash": {
+      "en": "Cut and pile, no fire",
+      "th": "ตัดและกองไว้ ไม่ใช้ไฟ",
+      "id": "Tebas dan tumpuk, tanpa api",
+      "ms": "Tebas dan longgok, tanpa api"
+     },
+     "spray": {
+      "en": "Spray weed killer",
+      "th": "ฉีดยาฆ่าหญ้า",
+      "id": "Semprot herbisida",
+      "ms": "Sembur racun rumpai"
+     },
+     "other": {
+      "en": "Another way",
+      "th": "วิธีอื่น",
+      "id": "Cara lain",
+      "ms": "Cara lain"
+     }
+    }
+   },
+   "standing_water": {
+    "en": "In the rainy season, does water stand on your field?",
+    "th": "หน้าฝน มีน้ำขังในแปลงของท่านไหม",
+    "id": "Saat musim hujan, apakah lahan Anda tergenang air?",
+    "ms": "Pada musim hujan, adakah air bertakung di ladang anda?",
+    "o": {
+     "often": {
+      "en": "Often",
+      "th": "บ่อย",
+      "id": "Sering",
+      "ms": "Kerap"
+     },
+     "sometimes": {
+      "en": "Sometimes",
+      "th": "บางครั้ง",
+      "id": "Kadang-kadang",
+      "ms": "Kadang-kadang"
+     },
+     "never": {
+      "en": "Never",
+      "th": "ไม่เคย",
+      "id": "Tidak pernah",
+      "ms": "Tidak pernah"
+     }
+    }
+   },
+   "animals": {
+    "en": "Do you keep fish, ducks or swamp buffalo?",
+    "th": "ท่านเลี้ยงปลา เป็ด หรือควายน้ำไหม",
+    "id": "Apakah Anda memelihara ikan, itik, atau kerbau rawa?",
+    "ms": "Adakah anda membela ikan, itik atau kerbau paya?",
+    "o": {
+     "yes": {
+      "en": "Yes",
+      "th": "ใช่",
+      "id": "Ya",
+      "ms": "Ya"
+     },
+     "no": {
+      "en": "No",
+      "th": "ไม่ใช่",
+      "id": "Tidak",
+      "ms": "Tidak"
+     }
+    }
+   }
+  }
+ },
+ "kubu_raya": {
+  "area": {
+   "en": "Kubu Raya, West Kalimantan",
+   "th": "กูบูรายา กาลีมันตันตะวันตก",
+   "id": "Kubu Raya, Kalimantan Barat",
+   "ms": "Kubu Raya, Kalimantan Barat"
+  },
+  "system": {
+   "en": "Vegetables, maize and pineapple on peat",
+   "th": "ผัก ข้าวโพด และสับปะรดบนดินพรุ",
+   "id": "Sayur, jagung, dan nanas di lahan gambut",
+   "ms": "Sayur, jagung dan nanas di tanah gambut"
+  },
+  "goals": {
+   "cover": {
+    "en": "Protect the peat",
+    "th": "ปกป้องดินพรุ",
+    "id": "Menjaga gambut",
+    "ms": "Jaga tanah gambut"
+   }
+  },
+  "q": {
+   "residue": {
+    "en": "How do you usually prepare your land before planting?",
+    "th": "ก่อนปลูก ท่านเตรียมพื้นที่อย่างไร",
+    "id": "Bagaimana Bapak/Ibu biasanya menyiapkan lahan sebelum tanam?",
+    "ms": "Bagaimana anda biasanya menyediakan tanah sebelum menanam?",
+    "o": {
+     "fire": {
+      "en": "With fire",
+      "th": "ใช้ไฟ",
+      "id": "Dengan api",
+      "ms": "Dengan api"
+     },
+     "slash": {
+      "en": "Cut and pile, no fire",
+      "th": "ตัดและกองไว้ ไม่ใช้ไฟ",
+      "id": "Tebas dan tumpuk, tanpa api",
+      "ms": "Tebas dan longgok, tanpa api"
+     },
+     "spray": {
+      "en": "Spray weed killer",
+      "th": "ฉีดยาฆ่าหญ้า",
+      "id": "Semprot herbisida",
+      "ms": "Sembur racun rumpai"
+     },
+     "other": {
+      "en": "Another way",
+      "th": "วิธีอื่น",
+      "id": "Cara lain",
+      "ms": "Cara lain"
+     }
+    }
+   },
+   "peat_depth": {
+    "en": "How deep is the peat on your land?",
+    "th": "ดินพรุในแปลงของท่านลึกแค่ไหน",
+    "id": "Seberapa dalam gambut di lahan Anda?",
+    "ms": "Berapa dalam tanah gambut di ladang anda?",
+    "o": {
+     "shallow": {
+      "en": "Shallow (less than 1 metre)",
+      "th": "ตื้น (น้อยกว่า 1 เมตร)",
+      "id": "Dangkal (kurang dari 1 meter)",
+      "ms": "Cetek (kurang daripada 1 meter)"
+     },
+     "deep": {
+      "en": "Deep (1 metre or more)",
+      "th": "ลึก (1 เมตรขึ้นไป)",
+      "id": "Dalam (1 meter atau lebih)",
+      "ms": "Dalam (1 meter atau lebih)"
+     },
+     "unknown": {
+      "en": "I don't know",
+      "th": "ไม่ทราบ",
+      "id": "Tidak tahu",
+      "ms": "Tidak tahu"
+     }
+    }
+   },
+   "standing_water": {
+    "en": "In the rainy season, does water stand on your field?",
+    "th": "หน้าฝน มีน้ำขังในแปลงของท่านไหม",
+    "id": "Saat musim hujan, apakah lahan Anda tergenang air?",
+    "ms": "Pada musim hujan, adakah air bertakung di ladang anda?",
+    "o": {
+     "often": {
+      "en": "Often",
+      "th": "บ่อย",
+      "id": "Sering",
+      "ms": "Kerap"
+     },
+     "sometimes": {
+      "en": "Sometimes",
+      "th": "บางครั้ง",
+      "id": "Kadang-kadang",
+      "ms": "Kadang-kadang"
+     },
+     "never": {
+      "en": "Never",
+      "th": "ไม่เคย",
+      "id": "Tidak pernah",
+      "ms": "Tidak pernah"
+     }
+    }
+   }
+  }
+ },
+ "sumbawa": {
+  "area": {
+   "en": "Sumbawa, Dompu and Bima (NTB)",
+   "th": "ซุมบาวา ดมปู และบีมา (นูซาเต็งการาตะวันตก)",
+   "id": "Sumbawa, Dompu, dan Bima (NTB)",
+   "ms": "Sumbawa, Dompu dan Bima (NTB)"
+  },
+  "system": {
+   "en": "Maize on dry hillsides, with cattle",
+   "th": "ข้าวโพดบนเนินเขาแห้งแล้ง และเลี้ยงวัว",
+   "id": "Jagung di lahan kering berbukit, dengan ternak sapi",
+   "ms": "Jagung di lereng bukit kering, dengan ternakan lembu"
+  },
+  "goals": {
+   "cover": {
+    "en": "Keep soil from washing away",
+    "th": "กันหน้าดินถูกชะล้าง",
+    "id": "Mencegah tanah tergerus",
+    "ms": "Elak tanah dihakis"
+   }
+  },
+  "q": {
+   "residue": {
+    "en": "After the maize harvest, what do you usually do with the stalks?",
+    "th": "หลังเก็บข้าวโพด ท่านจัดการต้นข้าวโพดอย่างไร",
+    "id": "Setelah panen jagung, batangnya biasanya diapakan?",
+    "ms": "Selepas menuai jagung, batangnya biasanya dibuat apa?",
+    "o": {
+     "burn": {
+      "en": "Burn them",
+      "th": "เผา",
+      "id": "Dibakar",
+      "ms": "Dibakar"
+     },
+     "feed": {
+      "en": "Give them to cattle",
+      "th": "ให้วัวกิน",
+      "id": "Untuk pakan sapi",
+      "ms": "Untuk makanan lembu"
+     },
+     "leave": {
+      "en": "Leave them on the field",
+      "th": "ทิ้งไว้ในแปลง",
+      "id": "Dibiarkan di lahan",
+      "ms": "Dibiarkan di ladang"
+     },
+     "plough": {
+      "en": "Plough them in",
+      "th": "ไถกลบ",
+      "id": "Dibenamkan ke tanah",
+      "ms": "Dibajak masuk ke tanah"
+     }
+    }
+   },
+   "slope": {
+    "en": "How steep is your field?",
+    "th": "แปลงของท่านลาดชันแค่ไหน",
+    "id": "Seberapa curam lahan Anda?",
+    "ms": "Berapa curam ladang anda?",
+    "o": {
+     "flat": {
+      "en": "Flat",
+      "th": "ราบ",
+      "id": "Datar",
+      "ms": "Rata"
+     },
+     "gentle": {
+      "en": "A little slope",
+      "th": "ลาดเล็กน้อย",
+      "id": "Agak miring",
+      "ms": "Sedikit cerun"
+     },
+     "steep": {
+      "en": "Steep",
+      "th": "ลาดชันมาก",
+      "id": "Curam",
+      "ms": "Curam"
+     }
+    }
+   },
+   "animals": {
+    "en": "Do you keep cattle or goats?",
+    "th": "ท่านเลี้ยงวัวหรือแพะไหม",
+    "id": "Apakah Anda memelihara sapi atau kambing?",
+    "ms": "Adakah anda membela lembu atau kambing?",
+    "o": {
+     "yes": {
+      "en": "Yes",
+      "th": "ใช่",
+      "id": "Ya",
+      "ms": "Ya"
+     },
+     "no": {
+      "en": "No",
+      "th": "ไม่ใช่",
+      "id": "Tidak",
+      "ms": "Tidak"
+     }
+    }
+   }
+  }
+ }
 };
-
-Object.assign(window.I18N_REGION, {
-  oki: {
-    area: { en: "Ogan Komering Ilir (OKI), South Sumatra", id: "Ogan Komering Ilir (OKI), Sumatera Selatan" },
-    system: { en: "Swamp rice on peat and lebak land", id: "Padi rawa di lahan gambut dan lebak" },
-    goals: { cover: { en: "Protect the peat", id: "Menjaga gambut" } },
-    q: {
-      residue: { en: "How do you usually prepare your land before planting?", id: "Bagaimana Bapak/Ibu biasanya menyiapkan lahan sebelum tanam?",
-        o: { fire: { en: "With fire", id: "Dengan api" }, slash: { en: "Cut and pile, no fire", id: "Tebas dan tumpuk, tanpa api" },
-             spray: { en: "Spray weed killer", id: "Semprot herbisida" }, other: { en: "Another way", id: "Cara lain" } } },
-      standing_water: { en: "In the rainy season, does water stand on your field?", id: "Saat musim hujan, apakah lahan Anda tergenang air?",
-        o: { often: { en: "Often", id: "Sering" }, sometimes: { en: "Sometimes", id: "Kadang-kadang" }, never: { en: "Never", id: "Tidak pernah" } } },
-      animals: { en: "Do you keep fish, ducks or swamp buffalo?", id: "Apakah Anda memelihara ikan, itik, atau kerbau rawa?",
-        o: { yes: { en: "Yes", id: "Ya" }, no: { en: "No", id: "Tidak" } } },
-    },
-  },
-  kubu_raya: {
-    area: { en: "Kubu Raya, West Kalimantan", id: "Kubu Raya, Kalimantan Barat" },
-    system: { en: "Vegetables, maize and pineapple on peat", id: "Sayur, jagung, dan nanas di lahan gambut" },
-    goals: { cover: { en: "Protect the peat", id: "Menjaga gambut" } },
-    q: {
-      residue: { en: "How do you usually prepare your land before planting?", id: "Bagaimana Bapak/Ibu biasanya menyiapkan lahan sebelum tanam?",
-        o: { fire: { en: "With fire", id: "Dengan api" }, slash: { en: "Cut and pile, no fire", id: "Tebas dan tumpuk, tanpa api" },
-             spray: { en: "Spray weed killer", id: "Semprot herbisida" }, other: { en: "Another way", id: "Cara lain" } } },
-      peat_depth: { en: "How deep is the peat on your land?", id: "Seberapa dalam gambut di lahan Anda?",
-        o: { shallow: { en: "Shallow (less than 1 metre)", id: "Dangkal (kurang dari 1 meter)" }, deep: { en: "Deep (1 metre or more)", id: "Dalam (1 meter atau lebih)" },
-             unknown: { en: "I don't know", id: "Tidak tahu" } } },
-      standing_water: { en: "In the rainy season, does water stand on your field?", id: "Saat musim hujan, apakah lahan Anda tergenang air?",
-        o: { often: { en: "Often", id: "Sering" }, sometimes: { en: "Sometimes", id: "Kadang-kadang" }, never: { en: "Never", id: "Tidak pernah" } } },
-    },
-  },
-  sumbawa: {
-    area: { en: "Sumbawa, Dompu and Bima (NTB)", id: "Sumbawa, Dompu, dan Bima (NTB)" },
-    system: { en: "Maize on dry hillsides, with cattle", id: "Jagung di lahan kering berbukit, dengan ternak sapi" },
-    goals: { cover: { en: "Keep soil from washing away", id: "Mencegah tanah tergerus" } },
-    q: {
-      residue: { en: "After the maize harvest, what do you usually do with the stalks?", id: "Setelah panen jagung, batangnya biasanya diapakan?",
-        o: { burn: { en: "Burn them", id: "Dibakar" }, feed: { en: "Give them to cattle", id: "Untuk pakan sapi" },
-             leave: { en: "Leave them on the field", id: "Dibiarkan di lahan" }, plough: { en: "Plough them in", id: "Dibenamkan ke tanah" } } },
-      slope: { en: "How steep is your field?", id: "Seberapa curam lahan Anda?",
-        o: { flat: { en: "Flat", id: "Datar" }, gentle: { en: "A little slope", id: "Agak miring" }, steep: { en: "Steep", id: "Curam" } } },
-      animals: { en: "Do you keep cattle or goats?", id: "Apakah Anda memelihara sapi atau kambing?",
-        o: { yes: { en: "Yes", id: "Ya" }, no: { en: "No", id: "Tidak" } } },
-    },
-  },
-});
