@@ -15,7 +15,7 @@ Team: **Field of View**
 - **Farmer app** (`farming/app/plan.html`): choose a district, answer a few questions about the farm, pick what matters most. See the farm's year (rain, fires seen from space, what's in the field) and one change to try next season. Available in English, Thai, Bahasa Indonesia and Bahasa Melayu.
 - **Data page** (`farming/app/explore.html`): fire and climate charts and a fire map, for agriculture officers and judges.
 - **Regions:** Nakhon Sawan (Thailand), MADA rice area in Kedah (Malaysia), and Pulang Pisau, Ogan Komering Ilir, Kubu Raya and Sumbawa/Dompu/Bima (Indonesia). The Thai and Indonesian areas were picked by screening every province or district for satellite fire detections on farmland.
-- **NASA data:** FIRMS active fires (VIIRS and MODIS), GPM IMERG rain, SMAP soil moisture and POWER daily weather, all harmonised to one district × month grid. Also uses SoilGrids soil, ESA WorldCover land cover, geoBoundaries district boundaries and Sentinel-2 cloudless map backgrounds (EOX, CC BY 4.0).
+- **NASA data:** FIRMS active fires (VIIRS), GPM IMERG rain, SMAP soil moisture and POWER daily weather, all harmonised to one district × month grid. Also uses SoilGrids soil, ESA WorldCover land cover, geoBoundaries district boundaries and Sentinel-2 cloudless map backgrounds (EOX, CC BY 4.0).
 
 The site is static HTML and JavaScript, so it needs no server or API key. Python scripts in `farming/pipeline/` download the data and build it into `farming/app/data.js`. See [`farming/README.md`](farming/README.md) to rebuild it.
 

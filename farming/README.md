@@ -69,7 +69,7 @@ The results are in `data/processed/screen_idn_districts.csv`. The screen found t
 
 | Source | What we use it for | Access |
 |---|---|---|
-| **NASA FIRMS**: VIIRS S-NPP 375 m and MODIS 1 km active fire, standard processing, 2015–2025 | Burning calendar, burning months, "fire seen near here" by district, Indonesia screen | Free MAP_KEY |
+| **NASA FIRMS**: VIIRS S-NPP 375 m active fire, standard processing, 2015–2025 (MODIS 1 km was also downloaded for Kedah and Pulang Pisau as a cross-check, but nothing in the app uses it) | Burning calendar, burning months, "fire seen near here" by district, Indonesia screen | Free MAP_KEY |
 | **NASA POWER**: daily agro-climate, 2001–2025 | Rainfall, dry months, dry-year months (the driest fifth of years), heavy-rain days, heat days, root-zone soil wetness | Open |
 | **NASA GPM IMERG** V07 Final monthly, 0.1°, 2001–2024 | Rain for each district (8 km around it): dry months, dry years, and the "will a new crop get enough water" check | Earthdata token (cloud OPeNDAP) |
 | **NASA SMAP** L3 enhanced surface soil moisture (SPL3SMP_E), 9 km, every third day 2015–2025 | Topsoil wetness by month and in a dry year; lowers the safety score when a new crop is sown into very dry topsoil. Recommended-quality readings exist for only 6 of 42 districts (Nakhon Sawan's rice plain and Pendang in Kedah); over peat, coasts and dense vegetation SMAP flags its retrievals as uncertain and we leave them out | Earthdata token (cloud OPeNDAP) |

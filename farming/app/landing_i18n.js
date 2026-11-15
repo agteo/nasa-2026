@@ -49,7 +49,7 @@ window.LANDING = {
   "ds_fire_h": "NASA FIRMS: active fires",
   "ds_fire_big": "{n} detections",
   "ds_fire_items": [
-   "VIIRS S-NPP (375 m) and MODIS (1 km), standard processing, 2015–2025",
+   "VIIRS S-NPP (375 m), standard processing, 2015–2025",
    "Each area’s peak burning months, and fire on non-forest land within 10 km of each district (in how many of 11 years, and when last seen)",
    "Screens of 519 Indonesian districts (491 had detections) and 77 Thai provinces"
   ],
@@ -173,7 +173,7 @@ window.LANDING = {
   "ds_fire_h": "NASA FIRMS: จุดความร้อน",
   "ds_fire_big": "{n} จุด",
   "ds_fire_items": [
-   "VIIRS S-NPP (375 ม.) และ MODIS (1 กม.) ข้อมูลมาตรฐาน ปี 2015–2025",
+   "VIIRS S-NPP (375 ม.) ข้อมูลมาตรฐาน ปี 2015–2025",
    "เดือนที่มีไฟมากที่สุดของแต่ละพื้นที่ และไฟบนพื้นที่ที่ไม่ใช่ป่าในรัศมี 10 กม. ของแต่ละอำเภอ (กี่ปีจาก 11 ปี และพบล่าสุดเมื่อไร)",
    "คัดกรอง 519 อำเภอในอินโดนีเซีย (491 แห่งมีจุดความร้อน) และ 77 จังหวัดของไทย"
   ],
@@ -297,7 +297,7 @@ window.LANDING = {
   "ds_fire_h": "NASA FIRMS: titik api aktif",
   "ds_fire_big": "{n} titik api",
   "ds_fire_items": [
-   "VIIRS S-NPP (375 m) dan MODIS (1 km), pemrosesan standar, 2015–2025",
+   "VIIRS S-NPP (375 m), pemrosesan standar, 2015–2025",
    "Bulan puncak pembakaran tiap wilayah, dan api di lahan bukan hutan dalam 10 km dari tiap kecamatan (berapa dari 11 tahun, dan kapan terakhir)",
    "Penyaringan 519 kabupaten/kota di Indonesia (491 memiliki titik api) dan 77 provinsi Thailand"
   ],
@@ -421,7 +421,7 @@ window.LANDING = {
   "ds_fire_h": "NASA FIRMS: titik panas aktif",
   "ds_fire_big": "{n} titik panas",
   "ds_fire_items": [
-   "VIIRS S-NPP (375 m) dan MODIS (1 km), pemprosesan standard, 2015–2025",
+   "VIIRS S-NPP (375 m), pemprosesan standard, 2015–2025",
    "Bulan puncak pembakaran setiap kawasan, dan api di tanah bukan hutan dalam 10 km dari setiap daerah (berapa daripada 11 tahun, dan bila kali terakhir)",
    "Saringan 519 daerah di Indonesia (491 ada titik panas) dan 77 wilayah Thailand"
   ],
