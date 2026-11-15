@@ -124,7 +124,7 @@ window.LANDING = {
   "foot_team": "Team Field of View · NASA Space Apps Challenge 2026",
   "foot_tool": "Farmer tool",
   "foot_explore": "Data explorer (charts per area)",
-  "foot_data": "Data: NASA FIRMS (VIIRS S-NPP, MODIS), NASA POWER, NASA GIBS / Worldview imagery, ESA WorldCover 2021 (CC BY 4.0), geoBoundaries (CC BY 4.0). Coastlines and place labels: NASA GIBS reference layers."
+  "foot_data": "Data: NASA FIRMS (VIIRS S-NPP), NASA GPM IMERG, NASA SMAP, NASA POWER, NASA GIBS / Worldview imagery, ESA WorldCover 2021 (CC BY 4.0), SoilGrids 2.0 (ISRIC, CC BY 4.0), geoBoundaries (CC BY 4.0), Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). Coastlines and place labels: NASA GIBS reference layers."
  },
  "th": {
   "_name": "ไทย",
@@ -248,7 +248,7 @@ window.LANDING = {
   "foot_team": "ทีม Field of View · NASA Space Apps Challenge 2026",
   "foot_tool": "เครื่องมือสำหรับเกษตรกร",
   "foot_explore": "สำรวจข้อมูล (กราฟรายพื้นที่)",
-  "foot_data": "ข้อมูล: NASA FIRMS (VIIRS S-NPP, MODIS), NASA POWER, ภาพ NASA GIBS / Worldview, ESA WorldCover 2021 (CC BY 4.0), geoBoundaries (CC BY 4.0) แนวชายฝั่งและชื่อสถานที่: ชั้นข้อมูลอ้างอิงของ NASA GIBS"
+  "foot_data": "ข้อมูล: NASA FIRMS (VIIRS S-NPP), NASA GPM IMERG, NASA SMAP, NASA POWER, ภาพ NASA GIBS / Worldview, ESA WorldCover 2021 (CC BY 4.0), SoilGrids 2.0 (ISRIC, CC BY 4.0), geoBoundaries (CC BY 4.0), Sentinel-2 cloudless 2016 โดย EOX (CC BY 4.0) แนวชายฝั่งและชื่อสถานที่: ชั้นข้อมูลอ้างอิงของ NASA GIBS"
  },
  "id": {
   "_name": "Bahasa Indonesia",
@@ -372,7 +372,7 @@ window.LANDING = {
   "foot_team": "Tim Field of View · NASA Space Apps Challenge 2026",
   "foot_tool": "Alat untuk petani",
   "foot_explore": "Penjelajah data (grafik per wilayah)",
-  "foot_data": "Data: NASA FIRMS (VIIRS S-NPP, MODIS), NASA POWER, citra NASA GIBS / Worldview, ESA WorldCover 2021 (CC BY 4.0), geoBoundaries (CC BY 4.0). Garis pantai dan nama tempat: lapisan referensi NASA GIBS."
+  "foot_data": "Data: NASA FIRMS (VIIRS S-NPP), NASA GPM IMERG, NASA SMAP, NASA POWER, citra NASA GIBS / Worldview, ESA WorldCover 2021 (CC BY 4.0), SoilGrids 2.0 (ISRIC, CC BY 4.0), geoBoundaries (CC BY 4.0), Sentinel-2 cloudless 2016 oleh EOX (CC BY 4.0). Garis pantai dan nama tempat: lapisan referensi NASA GIBS."
  },
  "ms": {
   "_name": "Bahasa Melayu",
@@ -496,6 +496,6 @@ window.LANDING = {
   "foot_team": "Pasukan Field of View · NASA Space Apps Challenge 2026",
   "foot_tool": "Alat untuk petani",
   "foot_explore": "Penjelajah data (carta setiap kawasan)",
-  "foot_data": "Data: NASA FIRMS (VIIRS S-NPP, MODIS), NASA POWER, imej NASA GIBS / Worldview, ESA WorldCover 2021 (CC BY 4.0), geoBoundaries (CC BY 4.0). Garis pantai dan nama tempat: lapisan rujukan NASA GIBS."
+  "foot_data": "Data: NASA FIRMS (VIIRS S-NPP), NASA GPM IMERG, NASA SMAP, NASA POWER, imej NASA GIBS / Worldview, ESA WorldCover 2021 (CC BY 4.0), SoilGrids 2.0 (ISRIC, CC BY 4.0), geoBoundaries (CC BY 4.0), Sentinel-2 cloudless 2016 oleh EOX (CC BY 4.0). Garis pantai dan nama tempat: lapisan rujukan NASA GIBS."
  }
 };
