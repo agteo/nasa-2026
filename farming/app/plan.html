@@ -72,7 +72,7 @@ nav.steps button.on { background: var(--surface); color: var(--ink); box-shadow:
 nav.steps button.on .n { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 nav.steps button:disabled { cursor: default; }
 
-main { padding-bottom: 130px; }
+main.wrap { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }   /* room for the fixed Back/Next bar; must beat .wrap padding */
 .screen { display: none; padding-top: 26px; animation: rise .25s ease both; }
 .screen.on { display: block; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
