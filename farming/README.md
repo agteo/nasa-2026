@@ -1,19 +1,175 @@
 # Field of View
 
-Crop-rotation decision support for Southeast Asian farmers, built on NASA Earth observations.
-NASA Space Apps 2026 — challenge "Field Shift: Adapting Farms with NASA Data".
+**See your farm's year from space, and one change to try instead of burning.** Field of View helps smallholder farmers in Thailand, Indonesia and Malaysia plan crops without burning. It uses NASA satellite fire and climate data.
 
-Satellites show when fields sit bare or burned and where they are most vulnerable.
-Field of View compares a farm's current rotation with no-burn alternatives, scored against the farmer's
-own priorities, and explains why each option was suggested, what supports it, and what still needs local checking.
+Built by team **Field of View** for the [NASA Space Apps Challenge 2026](https://www.spaceappschallenge.org/2026/), challenge [**Field Shift: Adapting Farms with NASA Data**](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/).
 
-## Layout
-- `BRIEF.md` — challenge summary · `docs/PLAN.md` — build order · `docs/DATA_SOURCES.md` — datasets
-- `data/regions/` — region configs · `data/crops.csv` — crop traits · `data/rotations.yaml` — strategies
-- `pipeline/` — fetch and compute scripts · `app/` — web UI (TODO)
+---
 
-## Quick start
-    python3 -m venv .venv && source .venv/bin/activate
-    pip install -r requirements.txt
-    python pipeline/fetch_power.py data/regions/nan.json
-    FIRMS_MAP_KEY=... python pipeline/fetch_firms.py data/regions/nan.json
+## The problem
+Every dry season, farmers across Southeast Asia clear fields with fire. They burn maize stalks on Thai hillsides, rice straw in Malaysian paddies, and dried peat swamp in Indonesia. Fire is quick and cheap, but it causes serious harm:
+- haze and PM2.5 that cross borders
+- peat fires that smoulder underground for weeks
+- lost soil fertility
+- bare slopes that wash away in the first heavy rains
+
+Farmers rarely get advice that starts from their own field, their own year and their own priorities.
+
+## What the tool does
+The tool is designed for a farmer and an agriculture officer or village leader to use together on one phone, in about three minutes.
+
+1. **Where is your farm?** Choose an area and the nearest district, or use the phone's location.
+2. **About your farm.** Three or four plain questions, such as what happens to stalks after harvest, how steep the field is, whether water stands on it, and whether the farmer keeps cattle. The tool never asks "do you burn?", because burning is illegal or restricted in all three countries.
+3. **What matters most?** Pick up to three goals, e.g. no smoke, less fertiliser to buy, protecting the soil or peat, safe to try, money soon, or animal feed.
+4. **Your plan.**
+   - **Your year now:** one picture with three rows across the 12 months. It shows rain from NASA POWER, fire seen from space near the farmer's district from NASA FIRMS, and what is in the field. Plain sentences go with it, e.g. *"Fire was seen within 10 km of Pua in March in 9 of the last 11 years."* The page also says what the satellite cannot see.
+   - **One change to try next season:** a "now" vs "with this change" year strip. Each of the farmer's goals is marked Better, Same or Worse, with the reason. Then it covers when to start, what you need, how much work it takes, what could go wrong, and what to ask your agriculture officer.
+   - **Other ideas**, plus options marked *"probably not for your field"* with the reason. Examples: groundnut on paddy that stays wet, or pineapple on deep peat.
+   - **Share** a link that reopens the same plan, e.g. through LINE or WhatsApp, or **print** a one-page plan with a box for the officer's notes.
+
+The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa Melayu**. The pages are:
+- **Farmer app:** `app/index.html`
+- **Data page for officers and judges:** `app/explore.html`, with fire and climate charts and a fire map
+
+## Regions
+
+| Region | Farming system | How it burns | Why it's included |
+|---|---|---|---|
+| 🇹🇭 **Nan**, northern Thailand | Feed maize on steep hillsides | Stalks burned Feb–Apr before planting | Typical upland-maize burning and a cause of northern Thai haze |
+| 🇲🇾 **MADA rice area**, Kedah & Perlis | Two irrigated rice crops a year | Straw burned between seasons (fire peaks Feb–Mar) | Malaysia's main rice area; straw burning near towns |
+| 🇮🇩 **Pulang Pisau**, Central Kalimantan | Rice and food crops on peat | Land cleared with fire; huge peat fires in El Niño years | **#1** in Indonesia for farm-linked fire (our screen) |
+| 🇮🇩 **Ogan Komering Ilir (OKI)**, South Sumatra | Swamp rice (*sonor* / *padi lebak*) | Dry swamp burned to plant rice in drought years | **#2**, and the most fire on cropland of any district |
+| 🇮🇩 **Kubu Raya**, West Kalimantan (Borneo) | Vegetables, maize and pineapple on peat next to Pontianak | Fire for clearing and ash fertiliser, every dry season | Burns even in normal years, close to a city |
+| 🇮🇩 **Sumbawa, Dompu & Bima**, West Nusa Tenggara | Rain-fed maize on dry hillsides, with cattle | Stalks and slopes burned Aug–Oct | The most every-year burning on cropland in Indonesia |
+
+Each region offers its current practice plus three alternatives. Examples:
+- relay-sown beans or pigeon pea with maize
+- straw baling or decomposer instead of burning
+- no-burn land preparation with lime or compost
+- rice with fish or ducks
+- maize stalks kept as dry-season cattle feed
+- hedgerows and tree crops on steep slopes
+- peat-restoration programmes
+
+### How the Indonesian regions were chosen
+`pipeline/screen_indonesia.py` ranks all 519 Indonesian districts by farm-linked fire:
+1. It takes NASA FIRMS VIIRS fire detections for 2019 (El Niño), 2022 (a normal year) and 2023 (El Niño).
+2. It labels each detection with its ESA WorldCover 2021 land-cover class.
+3. It counts fires on cropland and on shrub or grassland as farm-linked. Forest and plantation fires are left out on purpose: plantations are company decisions, not smallholder rotation choices.
+
+The results are in `data/processed/screen_idn_districts.csv`. The screen found two patterns:
+- **drought-year peat burning:** Central Kalimantan, South Sumatra, Jambi
+- **every-year farm burning:** Nusa Tenggara maize, peat near Pontianak, West Java rice straw
+
+## Data
+
+| Source | What we use it for | Access |
+|---|---|---|
+| **NASA FIRMS**: VIIRS S-NPP 375 m and MODIS 1 km active fire, standard processing, 2015–2025 | Burning calendar, burning months, "fire seen near here" by district, Indonesia screen | Free MAP_KEY |
+| **NASA POWER**: daily agro-climate, 2001–2025 | Rainfall, dry months, dry-year (El Niño) months, heavy-rain days, heat days, root-zone soil wetness | Open |
+| **ESA WorldCover 2021** (10 m, read at ~270 m) | Land cover for each fire in the Indonesia screen | Open (CC BY 4.0) |
+| **geoBoundaries** ADM2 (Indonesia) | District boundaries for the screen | Open (CC BY 4.0) |
+| OpenStreetMap tiles, NASA GIBS imagery | Base maps on the data page only | Open |
+
+## How it works
+
+```
+data/regions/<id>.json      area: bounding box, districts, crop calendar, questions, goals
+data/rotations/<id>.yaml    current practice + alternatives: field calendar, crops, text in English + local language
+data/crops.csv              crop traits (season length, water need, roots, nitrogen fixing, ground cover…)
+        │
+pipeline/fetch_power.py     → data/raw/power/…      (NASA POWER daily climate)
+pipeline/fetch_firms.py     → data/raw/firms/…      (NASA FIRMS, cached per year)
+        │
+pipeline/build_explorer_data.py
+        → app/data.js           slim data for the farmer app (~85 KB)
+        → app/data_explore.js   full data for the data page (fire grid, all charts)
+        │
+app/index.html + app/i18n.js    farmer app (static, no server)
+app/explore.html                data page
+```
+
+**Scoring is transparent and rule-based.** The tool scores each option from 0 to 5 on six goals:
+- no burning
+- soil fertility (nitrogen)
+- soil cover in the dry season
+- low risk of crop failure
+- quick income
+- animal feed
+
+The risk score compares how long each new crop needs with the wet window after harvest. It checks both an average year and a dry year (the driest 20% of years), so El Niño risk isn't averaged away.
+
+The pipeline doesn't produce sentences. It outputs a reason code with numbers for each score, and the app turns these into sentences in the reader's language.
+
+The farmer's answers change the result:
+- Irrigation lengthens the growing window.
+- Owning cattle raises the weight on animal feed.
+- A field where water often stands rules out dryland crops.
+- Deep peat rules out options that need drainage.
+
+The recommended change is the best fit for the farmer's goals. If the current practice already scores better, the tool says so and offers the easiest no-burn step instead.
+
+## Run it locally
+
+```bash
+cd farming
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# Preview the app (the data is already built and committed)
+cd app && python3 -m http.server 8765    # then open http://127.0.0.1:8765
+```
+
+### Refresh or rebuild the data
+```bash
+cp .env.example .env          # add FIRMS_MAP_KEY (free: https://firms.modaps.eosdis.nasa.gov/api/map_key/)
+set -a; source .env; set +a
+
+# Climate (no key needed)
+python pipeline/fetch_power.py data/regions/nan.json --start 2001-01-01 --end 2025-12-31
+
+# Fires: 5 days per request, cached one file per year, resumes if interrupted.
+# The key allows 5,000 requests per 10 minutes; the script waits when the limit is reached.
+python pipeline/fetch_firms.py data/regions/nan.json --start 2015-01-01 --end 2025-12-31 --sources VIIRS_SNPP_SP
+
+# Build the app data for all regions
+python pipeline/build_explorer_data.py data/regions/{nan,kedah,pulang_pisau,kubu_raya,oki,sumbawa}.json
+
+# Optional: re-run the Indonesia district screen
+python pipeline/screen_indonesia.py --years 2019 2022 2023
+```
+
+### Add a region
+1. Copy a file in `data/regions/` and set the bounding box, districts, crop calendar, questions (with their effects) and goals.
+2. Write `data/rotations/<id>.yaml`: the current practice plus at least three alternatives, in English and the local language.
+3. Add the region's question text to `I18N_REGION` in `app/i18n.js`, plus any new crop names.
+4. Fetch POWER and FIRMS data for the region, then rebuild.
+
+The app code doesn't change.
+
+## Deploy
+The site in `app/` is static: no build step, no server, no API key.
+- **Vercel:** Root Directory `farming/app`, Application Preset **Other**, no environment variables.
+- **Any static host works:** GitHub Pages, Netlify, or a USB stick (open `index.html` directly).
+
+## Limitations and what needs review
+This is a hackathon prototype. Before real use:
+- **Agronomy:** values in `data/crops.csv` are placeholders. The rotation options, calendars and "what you need" lists are AI-drafted and need checking by local extension services, e.g. Thai Department of Agriculture and Highland Research and Development Institute, Dinas Pertanian and penyuluh in each Indonesian regency, and MADA.
+- **Translations:** all Thai, Indonesian and Malay text is a draft, and the app shows a "draft translation" banner. The most important strings to review are the questions, the risk lines and the disclaimer.
+- **Coordinates:** district centres were entered by hand and are accurate to about ±5 km.
+- **Calendar vs data:**
+  - In Pulang Pisau and OKI, satellite fire peaks in Sep–Oct, about a month later than the assumed burning months. Those calendars should shift.
+  - In Kedah, the data shows no August straw-burning peak.
+- **Climate:** each region uses one NASA POWER point (~0.5°), so it shows regional climate, not field-level climate.
+- **Fire detections:** the satellite passes about twice a day. It misses small or brief fires and can't tell whose fire it is. WorldCover is from 2021, after the 2019 fires.
+- **Not built yet:** "save as picture" for sharing, a dated satellite photo of a burning day, read-aloud, and field-level slope from SRTM.
+
+## AI use
+Following the Space Apps rules on super intelligence (SI): the code, crop options, crop trait placeholders, option text and all translations were drafted with AI assistance (Claude, by Anthropic). A separate AI model reviewed the app's design and content. Every AI-drafted file is marked as such, and the app says this in its footer. The data comes directly from NASA, ESA and geoBoundaries and is not AI-generated.
+
+## Credits and licences
+- NASA FIRMS, NASA POWER and NASA GIBS: NASA open data. We use no NASA logos or insignia.
+- ESA WorldCover 2021 © ESA WorldCover project, CC BY 4.0.
+- geoBoundaries (Runfola et al.), CC BY 4.0.
+- Map tiles © OpenStreetMap contributors (ODbL). Leaflet (BSD-2-Clause) is used on the data page only.
+- Fonts: IBM Plex Sans, IBM Plex Sans Thai Looped, Sarabun (SIL Open Font License), via Google Fonts.
