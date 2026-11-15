@@ -28,7 +28,8 @@ The tool is designed for a farmer and an agriculture officer or village leader t
    - **Share** a link that reopens the same plan, e.g. through LINE or WhatsApp, or **print** a one-page plan with a box for the officer's notes.
 
 The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa Melayu**. The pages are:
-- **Farmer app:** `app/index.html`
+- **Landing page for judges:** `app/index.html`, with a satellite map of all six areas over NASA GIBS imagery on each area's worst burning day
+- **Farmer app:** `app/plan.html`
 - **Data page for officers and judges:** `app/explore.html`, with fire and climate charts and a fire map
 
 ## Regions
@@ -85,7 +86,8 @@ pipeline/build_explorer_data.py
         → app/data.js           slim data for the farmer app (~85 KB)
         → app/data_explore.js   full data for the data page (fire grid, all charts)
         │
-app/index.html + app/i18n.js    farmer app (static, no server)
+app/index.html                  landing page: satellite map (NASA GIBS + FIRMS), data sources, region screen
+app/plan.html + app/i18n.js     farmer app (static, no server)
 app/explore.html                data page
 ```
 
@@ -150,7 +152,7 @@ The app code doesn't change.
 ## Deploy
 The site in `app/` is static: no build step, no server, no API key.
 - **Vercel:** Root Directory `farming/app`, Application Preset **Other**, no environment variables.
-- **Any static host works:** GitHub Pages, Netlify, or a USB stick (open `index.html` directly).
+- **Any static host works:** GitHub Pages, Netlify, or a USB stick (open `plan.html` directly; the landing page needs internet for satellite imagery).
 
 ## Limitations and what needs review
 This is a hackathon prototype. Before real use:

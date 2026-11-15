@@ -11,7 +11,8 @@ Each project lives in its own folder.
 Team: **Field of View**
 
 ## Field of View at a glance
-- **Farmer app** (`farming/app/index.html`): choose a district, answer a few questions about the farm, pick what matters most. See the farm's year (rain, fires seen from space, what's in the field) and one change to try next season. Available in English, Thai, Bahasa Indonesia and Bahasa Melayu.
+- **Landing page** (`farming/app/index.html`): an interactive map of the six areas over NASA satellite imagery, with every fire detection; explains the space data used.
+- **Farmer app** (`farming/app/plan.html`): choose a district, answer a few questions about the farm, pick what matters most. See the farm's year (rain, fires seen from space, what's in the field) and one change to try next season. Available in English, Thai, Bahasa Indonesia and Bahasa Melayu.
 - **Data page** (`farming/app/explore.html`): fire and climate charts and a fire map, for agriculture officers and judges.
 - **Regions:** Nan (Thailand), MADA rice area in Kedah (Malaysia), and Pulang Pisau, Ogan Komering Ilir, Kubu Raya and Sumbawa/Dompu/Bima (Indonesia). The Indonesian areas were picked using a district-level screen of satellite fire detections on farmland.
 - **NASA data:** FIRMS active fires (VIIRS and MODIS) and POWER (rainfall, temperature, soil wetness). Also uses ESA WorldCover land cover and geoBoundaries district boundaries.

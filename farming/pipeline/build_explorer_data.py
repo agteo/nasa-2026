@@ -92,13 +92,24 @@ def km(la1, lo1, la2, lo2):
     return math.hypot(dx, dy)
 
 
+COARSE = 0.05
+
+
+def coarse_grid(cells: dict) -> list:
+    """Aggregate the ~2 km grid to ~5 km for the farmer page's small fire map."""
+    out = defaultdict(int)
+    for (la, lo), c in cells.items():
+        out[(round(math.floor(la / COARSE) * COARSE + COARSE / 2, 3), round(math.floor(lo / COARSE) * COARSE + COARSE / 2, 3))] += c
+    return [[la, lo, c] for (la, lo), c in out.items()]
+
+
 def fires(region: dict) -> tuple[dict, list]:
     out, points = {}, {}
     for source in ("VIIRS_SNPP_SP", "MODIS_SP"):
         f = ROOT / "data/raw/firms" / f"{region['id']}_{source}.csv"
         if not f.exists():
             continue
-        by_ym, cells, pts = defaultdict(int), defaultdict(int), []
+        by_ym, cells, pts, by_day = defaultdict(int), defaultdict(int), [], defaultdict(int)
         for r in csv.DictReader(open(f)):
             if r.get("type") not in (None, "", "0"):            # presumed vegetation fires only
                 continue
@@ -107,6 +118,7 @@ def fires(region: dict) -> tuple[dict, list]:
             d = r["acq_date"]
             y, m = d[:4], int(d[5:7]) - 1
             by_ym[(y, m)] += 1
+            by_day[d] += 1
             lat, lon = float(r["latitude"]), float(r["longitude"])
             cells[(round(lat // GRID * GRID + GRID / 2, 3), round(lon // GRID * GRID + GRID / 2, 3))] += 1
             pts.append((lat, lon, d))
@@ -120,6 +132,11 @@ def fires(region: dict) -> tuple[dict, list]:
             "yearly_total": [sum(by_ym[(y, m)] for m in range(12)) for y in years],
             "grid": [[la, lo, c] for (la, lo), c in cells.items()],
             "grid_deg": GRID,
+            "coarse": coarse_grid(cells),
+            "coarse_deg": COARSE,
+            "peak_day": max(by_day, key=by_day.get),
+            "peak_day_count": max(by_day.values()),
+            "total": sum(by_ym.values()),
         }
         points[source] = (pts, years)
     # Per-place "fire seen near here": in how many years was fire seen in each month, and when last.
@@ -292,13 +309,21 @@ def main() -> None:
             "crops": crops, "regions": regions, "default_region": next(iter(regions)),
             "thresholds": {"dry_mm": DRY_MM, "heat_c": HEAT_C, "extreme_mm": EXTREME_MM, "place_km": PLACE_KM},
             "built": date.today().isoformat()}
-    # Analyst page gets everything; the farmer page gets a slim copy (no fire map grid, no crop table).
+    scr = ROOT / "data/processed/screen_idn_districts.csv"
+    if scr.exists():
+        rows = list(csv.DictReader(open(scr)))[:12]
+        data["idn_screen"] = [{"district": r["district"], "farm_linked": int(r["farm_linked_all_years"]),
+                               "cropland": int(r["cropland_all_years"]), "total": int(r["total_all_years"]),
+                               "y2019": int(r["2019_total"]), "y2022": int(r["2022_total"]), "y2023": int(r["2023_total"])} for r in rows]
+    # Analyst/landing pages get everything; the farmer page gets a slim copy (coarse fire grid only, no crop table).
     full = ROOT / "app/data_explore.js"
     full.write_text("window.FOV_DATA = " + json.dumps(data, separators=(",", ":"), ensure_ascii=False) + ";\n")
     slim = json.loads(json.dumps(data))
     slim.pop("crops", None)
+    slim.pop("idn_screen", None)
     for r in slim["regions"].values():
-        r["fire"] = {k: {"years": v["years"]} for k, v in r["fire"].items()}
+        keep = "VIIRS_SNPP_SP" if "VIIRS_SNPP_SP" in r["fire"] else next(iter(r["fire"]), None)
+        r["fire"] = {k: {kk: v[kk] for kk in ("years", "coarse", "coarse_deg", "total")} for k, v in r["fire"].items() if k == keep}
         for k in ("root_wetness", "heat_days"):
             r["climate"].pop(k, None)
         for rot in r["rotations"]:

@@ -8,6 +8,8 @@
 window.I18N = {
   en: {
     _name: "English", _draft: false,
+    map_caption: "Fires seen from space, {years} (NASA VIIRS). Darker = more often. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
+    hero_eyebrow: "NASA satellite data for your farm", hero_title: "Plan next season without burning", hero_body: "See what satellites saw on farms near you, and get one practical change to try.", nav_place: "Place", nav_farm: "Farm", nav_goals: "Goals", nav_plan: "Plan", draft_short: "", plan_for: "Your plan for {place}",
     tagline: "See what your field does through the year, and one change you could try.",
     language: "Language",
     privacy: "Your answers stay on this phone.",
@@ -81,6 +83,8 @@ window.I18N = {
 
   th: {
     _name: "ไทย", _draft: true,
+    map_caption: "จุดความร้อนจากดาวเทียม {years} (NASA VIIRS) สีเข้ม = พบบ่อย วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
+    hero_eyebrow: "ข้อมูลดาวเทียม NASA สำหรับแปลงของคุณ", hero_title: "วางแผนฤดูหน้าโดยไม่ต้องเผา", hero_body: "ดูว่าดาวเทียมเห็นอะไรในแปลงใกล้บ้านคุณ และรับข้อเสนอหนึ่งข้อที่ลองทำได้จริง", nav_place: "พื้นที่", nav_farm: "แปลง", nav_goals: "เป้าหมาย", nav_plan: "แผน", draft_short: "คำแปลฉบับร่าง", plan_for: "แผนสำหรับ{place}",
     tagline: "ดูว่าแปลงของคุณเป็นอย่างไรตลอดปี และสิ่งหนึ่งที่ลองเปลี่ยนได้",
     language: "ภาษา",
     privacy: "คำตอบของคุณเก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น",
@@ -154,6 +158,8 @@ window.I18N = {
 
   id: {
     _name: "Bahasa Indonesia", _draft: true,
+    map_caption: "Titik api dari satelit, {years} (NASA VIIRS). Makin gelap = makin sering. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
+    hero_eyebrow: "Data satelit NASA untuk lahan Anda", hero_title: "Rencanakan musim depan tanpa membakar", hero_body: "Lihat apa yang terlihat satelit di lahan dekat Anda, dan dapatkan satu perubahan yang bisa dicoba.", nav_place: "Lokasi", nav_farm: "Lahan", nav_goals: "Tujuan", nav_plan: "Rencana", draft_short: "Terjemahan draf", plan_for: "Rencana untuk {place}",
     tagline: "Lihat keadaan lahan Anda sepanjang tahun, dan satu perubahan yang bisa dicoba.",
     language: "Bahasa",
     privacy: "Jawaban Anda hanya tersimpan di HP ini.",
@@ -227,6 +233,8 @@ window.I18N = {
 
   ms: {
     _name: "Bahasa Melayu", _draft: true,
+    map_caption: "Titik panas dari satelit, {years} (NASA VIIRS). Lebih gelap = lebih kerap. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
+    hero_eyebrow: "Data satelit NASA untuk ladang anda", hero_title: "Rancang musim depan tanpa membakar", hero_body: "Lihat apa yang dikesan satelit di ladang berhampiran anda, dan dapatkan satu perubahan yang boleh dicuba.", nav_place: "Lokasi", nav_farm: "Ladang", nav_goals: "Matlamat", nav_plan: "Pelan", draft_short: "Terjemahan draf", plan_for: "Pelan untuk {place}",
     tagline: "Lihat keadaan bendang anda sepanjang tahun, dan satu perubahan yang boleh dicuba.",
     language: "Bahasa",
     privacy: "Jawapan anda hanya disimpan dalam telefon ini.",

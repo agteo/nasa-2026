@@ -3,551 +3,368 @@
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field of View</title>
-<meta name="description" content="Crop plans for smallholder farmers in Thailand, Indonesia and Malaysia, using NASA satellite fire and rain data.">
+<meta name="description" content="Crop plans for burning-prone farms in Thailand, Indonesia and Malaysia, built on NASA FIRMS, POWER and GIBS satellite data. NASA Space Apps 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Thai+Looped:wght@600&family=Sarabun:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root {
   color-scheme: light;
-  --bg: #F3EDE0; --surface: #FBF8F1; --ink: #1E2A1F; --ink-2: #4A5547; --line: #D8CFBC;
-  --primary: #1F5F3F; --on-primary: #FBF8F1; --fire: #C4411C; --straw: #D9A23A; --legume: #4E8F4A;
-  --water: #2C6E8F; --bare: #B9A68C; --tree: #2F6B3A; --mulch: #A8875A; --crop2: #6A7FA8;
-  --better: #1F5F3F; --worse: #A33A1A;
-  --font: "IBM Plex Sans", system-ui, sans-serif;
-  --font-head: "IBM Plex Sans", system-ui, sans-serif;
-  --lh: 1.5;
+  --bg: #F4EFE4; --surface: #FFFFFF; --surface-2: #FAF7F0; --ink: #1C2B22; --ink-2: #4F5C54; --muted: #7D877F;
+  --line: #E7E0D1; --line-strong: #D3C9B4; --primary: #2E6A4E; --on-primary: #FFFFFF; --primary-soft: #E4EFE7;
+  --fire: #C8502A; --straw: #DDA63F; --legume: #4E8F4A; --water: #2F7395; --tree: #2F6B3A; --sky: #E9F1F2;
+  --shadow: 0 1px 2px rgba(28,43,34,.05), 0 10px 30px -12px rgba(28,43,34,.18);
 }
-:root:lang(th) { --font: "Sarabun", "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif; --font-head: "IBM Plex Sans Thai Looped", "Sarabun", sans-serif; --lh: 1.7; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #151A15; --surface: #1E241E; --ink: #ECE7DA; --ink-2: #B9C0B2; --line: #364036;
-    --primary: #7FC79A; --on-primary: #10180F; --fire: #F0825C; --straw: #C08F2E; --legume: #6FB56A;
-    --water: #6FB3D3; --bare: #5A4E3E; --tree: #4F9A5C; --mulch: #8A7048; --crop2: #8C9FC8;
-    --better: #7FC79A; --worse: #F0825C;
+    --bg: #111612; --surface: #1A211C; --surface-2: #1F2721; --ink: #EDF0EA; --ink-2: #B7C1B9; --muted: #8B968E;
+    --line: #2B352E; --line-strong: #3B473F; --primary: #8BCDA5; --on-primary: #0E1912; --primary-soft: #1F3328;
+    --fire: #F08A62; --straw: #C99430; --legume: #6FB56A; --water: #73B6D6; --tree: #4F9A5C; --sky: #1B2A2E;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -12px rgba(0,0,0,.5);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #151A15; --surface: #1E241E; --ink: #ECE7DA; --ink-2: #B9C0B2; --line: #364036;
-  --primary: #7FC79A; --on-primary: #10180F; --fire: #F0825C; --straw: #C08F2E; --legume: #6FB56A;
-  --water: #6FB3D3; --bare: #5A4E3E; --tree: #4F9A5C; --mulch: #8A7048; --crop2: #8C9FC8;
-  --better: #7FC79A; --worse: #F0825C;
+  --bg: #111612; --surface: #1A211C; --surface-2: #1F2721; --ink: #EDF0EA; --ink-2: #B7C1B9; --muted: #8B968E;
+  --line: #2B352E; --line-strong: #3B473F; --primary: #8BCDA5; --on-primary: #0E1912; --primary-soft: #1F3328;
+  --fire: #F08A62; --straw: #C99430; --legume: #6FB56A; --water: #73B6D6; --tree: #4F9A5C; --sky: #1B2A2E;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -12px rgba(0,0,0,.5);
 }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/var(--lh) var(--font); }
-h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.3; margin: 0; }
-.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-header.top { border-bottom: 1.5px solid var(--ink); background: var(--surface); }
-header.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-.brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 600; font-size: 19px; flex: 1; }
-.brand svg { width: 28px; height: 28px; color: var(--primary); }
-.lang { font: inherit; font-size: 16px; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 40px; }
-.draft { background: var(--straw); color: #1E2A1F; font-size: 14px; padding: 6px 16px; text-align: center; }
-.progress { height: 4px; background: var(--line); }
-.progress i { display: block; height: 100%; background: var(--primary); transition: width .2s; }
-main { padding-bottom: 120px; }
-.screen { display: none; padding-top: 22px; }
-.screen.on { display: block; }
-.screen > h1 { font-size: 26px; }
-.hint { color: var(--ink-2); margin: 6px 0 16px; font-size: 16px; }
-.stepno { color: var(--ink-2); font-size: 15px; margin-bottom: 4px; }
-label.field { display: block; font-weight: 600; margin: 18px 0 6px; }
-select.big { width: 100%; font: inherit; padding: 12px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 52px; }
-.opts { display: grid; gap: 8px; }
-.opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink);
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; min-height: 56px; cursor: pointer; }
-.opt svg { width: 28px; height: 28px; flex: none; color: var(--ink-2); }
-.opt[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); }
-.opt[aria-pressed="true"] svg { color: var(--primary); }
-.opt .tick { margin-left: auto; width: 22px; height: 22px; border: 1.5px solid var(--line); border-radius: 50%; flex: none; display: grid; place-items: center; }
-.opt[aria-pressed="true"] .tick { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.q { margin-top: 22px; }
-.q h2 { font-size: 19px; margin-bottom: 10px; }
-.btn { font: inherit; font-size: 17px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 10px 16px; min-height: 48px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-.btn svg { width: 22px; height: 22px; }
-.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.btn.link { border: none; background: none; padding: 10px 0; text-decoration: underline; }
-.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1.5px solid var(--ink); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
-.bar .wrap { display: flex; gap: 10px; justify-content: space-between; }
-.bar .btn.primary { flex: 1; justify-content: center; }
-.note { color: var(--ink-2); font-size: 15px; }
-.msg { margin-top: 10px; font-size: 16px; color: var(--ink-2); }
-section.card { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 6px; padding: 18px 16px; margin-top: 18px; }
-section.card h2 { font-size: 21px; margin-bottom: 4px; }
-.sub { color: var(--ink-2); font-size: 16px; margin: 0 0 12px; }
-/* year chart */
-.yr { display: grid; grid-template-columns: 74px repeat(12, 1fr); gap: 3px 2px; align-items: center; margin: 14px 0 6px; }
-.yr .lab { font-size: 13px; color: var(--ink-2); line-height: 1.2; padding-right: 4px; }
-.yr .m { font-size: 12px; color: var(--ink-2); text-align: center; overflow: hidden; white-space: nowrap; }
-.yr .cell { height: 34px; display: grid; place-items: center; }
-.drop { background: var(--water); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
-.dot { background: var(--fire); border-radius: 50%; }
-.dot.faint { background: none; border: 1.5px solid var(--fire); }
-.fld { height: 34px; border-radius: 3px; position: relative; overflow: hidden; }
-.fld svg { width: 18px; height: 18px; color: rgba(0,0,0,.55); position: absolute; inset: 0; margin: auto; }
-.fld.burn { background: var(--fire) !important; background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(0,0,0,.28) 5px 8px) !important; }
-.fld.mulch { background-image: radial-gradient(rgba(0,0,0,.25) 1.2px, transparent 1.4px); background-size: 7px 7px; }
-.f-main { background: var(--straw); } .f-relay { background: linear-gradient(90deg, var(--straw) 50%, var(--legume) 50%); }
-.f-legume { background: var(--legume); } .f-crop { background: var(--crop2); } .f-perennial { background: var(--tree); }
-.f-mulch { background-color: var(--mulch); } .f-bare { background: var(--bare); } .f-fish { background: var(--water); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--ink-2); margin: 8px 0 4px; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .sw { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
-.facts { margin: 12px 0 0; padding: 0; list-style: none; }
-.facts li { display: flex; gap: 10px; margin: 8px 0; }
-.facts svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
-.small { font-size: 14px; color: var(--ink-2); }
-/* change card */
-.intro { font-size: 16px; color: var(--ink-2); margin: 0 0 8px; }
-.change h3 { font-size: 20px; margin: 2px 0 8px; }
-.caveat { border-left: 4px solid var(--fire); padding: 8px 12px; margin: 12px 0; background: var(--bg); font-size: 16px; }
-.cmp { list-style: none; padding: 0; margin: 8px 0 0; }
-.cmp li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.cmp b.verdict { font-size: 14px; text-transform: none; }
-.v-better { color: var(--better); } .v-worse { color: var(--worse); } .v-same { color: var(--ink-2); }
-.cmp .goal { font-weight: 600; display: block; }
-dl.do { margin: 14px 0 0; }
-dl.do dt { font-weight: 600; margin-top: 12px; display: flex; gap: 8px; align-items: center; }
-dl.do dt svg { width: 20px; height: 20px; color: var(--primary); }
-dl.do dd { margin: 2px 0 0 28px; }
-dl.do ul { margin: 0; padding-left: 18px; }
-.disclaimer { margin-top: 16px; padding: 12px; border: 1.5px dashed var(--ink-2); border-radius: 6px; font-size: 15px; }
-details.more { border-top: 1.5px solid var(--line); padding: 12px 0; }
-details.more summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
-details.more summary::after { content: "+"; font-weight: 400; }
-details.more[open] summary::after { content: "−"; }
-.tag { display: inline-block; font-size: 13px; border: 1px solid var(--ink-2); border-radius: 4px; padding: 1px 6px; color: var(--ink-2); margin: 6px 0; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-footer { color: var(--ink-2); font-size: 14px; padding: 24px 0; }
-footer a { color: var(--ink-2); }
-.print-only { display: none; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media print {
-  .bar, header.top select, .actions, .no-print, .draft, .progress { display: none !important; }
-  .screen { display: none !important; } #s-results { display: block !important; }
-  body { background: #fff; color: #000; font-size: 13pt; }
-  section.card { border: 1px solid #000; break-inside: avoid; }
-  .print-only { display: block; }
-  details.more { display: none; }
-  .notes { height: 120px; border: 1px solid #000; margin-top: 8px; }
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+a { color: var(--primary); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header.top { position: sticky; top: 0; z-index: 1000; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+.brand { display: flex; align-items: center; gap: 9px; font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; font-size: 19px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.mark { width: 32px; height: 32px; border-radius: 10px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; }
+.mark svg { width: 22px; height: 22px; }
+nav.links a { color: var(--ink-2); text-decoration: none; font-size: 15px; margin-left: 18px; }
+nav.links a:hover { color: var(--ink); }
+@media (max-width: 760px) { nav.links { display: none; } }
+.btn { font: inherit; font-size: 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 11px 20px; min-height: 46px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.btn.sm { padding: 7px 14px; min-height: 38px; font-size: 15px; }
+section { padding: 64px 0; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--primary); margin: 0 0 10px; }
+.lede { font-size: 19px; color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; }
+h2 { font-size: clamp(28px, 4vw, 38px); }
+
+/* hero */
+.hero { padding: 56px 0 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(36px, 5.4vw, 58px); }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.stats { display: grid; gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
+.stat .v { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.1; }
+.stat .v.fire { color: var(--fire); }
+.stat .l { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+
+/* map */
+.mapcard { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; margin-top: 26px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 16px 0; }
+.chip { font: inherit; font-size: 14px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+#map { height: 520px; margin: 14px 16px 0; border-radius: 14px; border: 1px solid var(--line); background: #0b1520; }
+.mapfoot { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 18px 18px; align-items: start; }
+.mapfoot .cap { color: var(--ink-2); font-size: 15px; }
+.mapfoot .cap b { color: var(--ink); }
+.toggles { display: flex; gap: 14px; font-size: 14px; color: var(--ink-2); flex-wrap: wrap; }
+.legend-fire { display: inline-flex; align-items: center; gap: 6px; }
+.legend-fire i { width: 54px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(240,100,50,.15), rgba(240,100,50,.95)); display: inline-block; }
+@media (max-width: 700px) { #map { height: 400px; } .mapfoot { grid-template-columns: 1fr; } }
+
+/* grids */
+.grid { display: grid; gap: 16px; margin-top: 28px; }
+.g4 { grid-template-columns: repeat(4, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 960px) { .g4 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .g4, .g3, .g2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+.card h3 { font-size: 21px; margin: 10px 0 6px; }
+.card p { color: var(--ink-2); margin: 0; font-size: 16px; }
+.card .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; }
+.card .ico svg { width: 24px; height: 24px; }
+.step-n { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; color: var(--muted); }
+.ds .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; background: var(--primary-soft); color: var(--primary); }
+.ds .badge.esa { background: color-mix(in srgb, var(--water) 15%, transparent); color: var(--water); }
+.ds ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
+.ds .big { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 28px; font-weight: 600; margin-top: 10px; }
+
+/* pipeline */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px; }
+.flow > div { position: relative; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); }
+.flow > div:first-child { border-radius: 18px 0 0 18px; } .flow > div:last-child { border-radius: 0 18px 18px 0; }
+.flow > div + div { border-left: 0; }
+.flow b { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; margin-bottom: 4px; }
+.flow span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 820px) { .flow { grid-template-columns: 1fr; } .flow > div, .flow > div:first-child, .flow > div:last-child { border-radius: 0; border-left: 1px solid var(--line); border-top: 0; } .flow > div:first-child { border-radius: 18px 18px 0 0; border-top: 1px solid var(--line); } .flow > div:last-child { border-radius: 0 0 18px 18px; } }
+
+/* table */
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px; }
+.tbl th, .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.tbl tr.pick td { background: var(--primary-soft); }
+.tbl tr.pick td:first-child { font-weight: 600; }
+.bar-inline { display: inline-block; height: 8px; border-radius: 4px; background: var(--fire); vertical-align: middle; margin-left: 8px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.callout { background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: 16px; padding: 18px 20px; color: var(--ink-2); }
+footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+.leaflet-container { font: 13px "IBM Plex Sans", system-ui, sans-serif; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-eye" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c4-6 8.5-9 13-9s9 3 13 9"/><path d="M3 18c4 4 8.5 6 13 6s9-2 13-6"/><circle cx="16" cy="17" r="4"/><path d="M10 5l2 3M16 3v4M22 5l-2 3"/></symbol>
-    <symbol id="i-maize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9c-2.2 0-3-2.5-3-5 1.8 0 3 1.2 3 3 0-1.8 1.2-3 3-3 0 2.5-.8 5-3 5z"/><path d="M12 14c-3 0-6-2-7-5 3 0 5 1.5 7 4M12 17c3 0 6-2 7-5-3 0-5 1.5-7 4"/></symbol>
-    <symbol id="i-rice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 1-11 5-16"/><path d="M14.5 9.5l-2-1M15.6 7l-2-.8M13.6 12l-2-1M16 7.5l1.8-.9M15 10l1.9-.8M14 12.6l1.9-.7"/><path d="M8 21c0-4-1-7-3-9M10 21c0-3 .5-5 1.5-6.5"/></symbol>
-    <symbol id="i-bean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17c0-6 5-12 13-12 0 7-5 13-11 13-1 0-2-.4-2-1z"/><circle cx="9.5" cy="13.5" r="1.3"/><circle cx="12.5" cy="10.5" r="1.3"/><circle cx="15.3" cy="7.8" r="1.1"/></symbol>
-    <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M7 14a5 5 0 0 1-1-9.5A4.5 4.5 0 0 1 12 3a4.5 4.5 0 0 1 6 1.5A5 5 0 0 1 17 14z"/><path d="M12 17l-3-2M12 15l3-2"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-7-2.7-7-6.5 0-3.6 3-5.5 3.5-9.5 2 1 3.5 3 3.8 5.2C13.3 9 14 7.6 14 6c2.5 1.8 5 5 5 8.5 0 3.8-3.1 6.5-7 6.5z"/><path d="M12 21c-1.7 0-3-1.2-3-2.9 0-1.7 1.5-2.6 2-4.1 1.5 1 3 2.4 3 4.1 0 1.7-.3 2.9-2 2.9z"/></symbol>
-    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
-    <symbol id="i-cow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8c-2 0-3.5-1-4-3 1.5 0 3 .5 4 1.5M18 8c2 0 3.5-1 4-3-1.5 0-3 .5-4 1.5"/><path d="M6 7.5h12v6c0 3.5-2.7 6.5-6 6.5s-6-3-6-6.5z"/><ellipse cx="12" cy="16.5" rx="3.2" ry="2.2"/><circle cx="9" cy="11" r=".8" fill="currentColor"/><circle cx="15" cy="11" r=".8" fill="currentColor"/></symbol>
-    <symbol id="i-soil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-1 6-1 9 0s6 1 9 0"/><path d="M3 19c3-1 6-1 9 0s6 1 9 0"/><path d="M12 13V6M12 9c-2 0-3.5-1.5-3.5-3.5C10.5 5.5 12 7 12 9zM12 8c2 0 3.5-1.5 3.5-3.5-2 0-3.5 1.5-3.5 3.5z"/></symbol>
-    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
-    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.5-1.5L7 12"/></symbol>
-    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></symbol>
-    <symbol id="i-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 1.9c-.5.2-.5.6-.5 1.1M12 14v.3"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
-    <symbol id="i-sat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M8 8L4 4M16 16l4 4M5.5 2.5l-3 3M21.5 18.5l-3 3"/><path d="M15 3a6 6 0 0 1 6 6"/></symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-eye" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c4-6 8.5-9 13-9s9 3 13 9"/><path d="M3 18c4 4 8.5 6 13 6s9-2 13-6"/><circle cx="16" cy="17" r="4"/><path d="M10 5l2 3M16 3v4M22 5l-2 3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 1.9c-.5.2-.5.6-.5 1.1M12 14v.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-7-2.7-7-6.5 0-3.6 3-5.5 3.5-9.5 2 1 3.5 3 3.8 5.2C13.3 9 14 7.6 14 6c2.5 1.8 5 5 5 8.5 0 3.8-3.1 6.5-7 6.5z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11z"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M8 8L4 4M16 16l4 4M5.5 2.5l-3 3M21.5 18.5l-3 3"/><path d="M15 3a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+</defs></svg>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><svg aria-hidden="true"><use href="#i-eye"/></svg><span>Field of View</span></div>
-    <label class="sr" for="lang" data-t="language"></label>
-    <select id="lang" class="lang"></select>
+    <a class="brand" href="#"><span class="mark"><svg><use href="#i-eye"/></svg></span>Field of View</a>
+    <nav class="links"><a href="#map-section">Map</a><a href="#how">How it works</a><a href="#data">Space data</a><a href="#regions">Regions</a></nav>
+    <a class="btn primary sm" href="plan.html">Open the tool</a>
   </div>
 </header>
-<div class="draft" id="draft" hidden></div>
-<div class="progress no-print" id="progress"><i></i></div>
 
-<main class="wrap">
-  <!-- 1. place -->
-  <div class="screen" id="s-place">
-    <div class="stepno" id="stepno-1"></div>
-    <h1 data-t="place_title"></h1>
-    <p class="hint" data-t="place_hint"></p>
-    <label class="field" for="area" data-t="area"></label>
-    <select class="big" id="area"></select>
-    <label class="field" for="place" data-t="nearest_place"></label>
-    <select class="big" id="place"></select>
-    <p><button class="btn" id="locate"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-t="use_location"></span></button></p>
-    <p class="msg" id="locmsg" role="status"></p>
-    <p class="note" data-t="privacy"></p>
-  </div>
-
-  <!-- 2. farm -->
-  <div class="screen" id="s-farm">
-    <div class="stepno" id="stepno-2"></div>
-    <h1 data-t="farm_title"></h1>
-    <p class="hint" data-t="farm_hint"></p>
-    <div id="questions"></div>
-  </div>
-
-  <!-- 3. goals -->
-  <div class="screen" id="s-goals">
-    <div class="stepno" id="stepno-3"></div>
-    <h1 data-t="goals_title"></h1>
-    <p class="hint" data-t="goals_hint"></p>
-    <div class="opts" id="goals"></div>
-  </div>
-
-  <!-- 4. results -->
-  <div class="screen" id="s-results">
-    <p class="sub" id="where" style="margin-top:4px"></p>
-
-    <section class="card" id="year"></section>
-    <section class="card change" id="change"></section>
-    <section class="card" id="others"></section>
-
-    <div class="print-only"><p><b data-t="officer_notes"></b></p><div class="notes"></div></div>
-
-    <div class="actions">
-      <button class="btn" id="share" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span data-t="share"></span></button>
-      <button class="btn" onclick="print()"><svg aria-hidden="true"><use href="#i-print"/></svg><span data-t="print"></span></button>
-      <button class="btn link" id="restart" data-t="change_answers"></button>
-      <button class="btn link" id="startover" data-t="start_over"></button>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">NASA Space Apps 2026 · Field Shift: Adapting Farms with NASA Data</p>
+        <h1>See your farm's year from space, and one change to try instead of burning.</h1>
+        <p class="lede">Every dry season, farmers across Southeast Asia clear fields with fire. Field of View turns NASA satellite fire and climate records into a plain-language crop plan that a farmer and an agriculture officer can go through together on one phone. It works in English, Thai, Bahasa Indonesia and Bahasa Melayu.</p>
+        <div class="ctas">
+          <a class="btn primary" href="plan.html">Open the farmer tool</a>
+          <a class="btn" href="#map-section">See the satellite map</a>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
-    <p class="msg" id="sharemsg" role="status"></p>
-
-    <footer>
-      <p data-t="footer_data"></p>
-      <p data-t="footer_ai"></p>
-      <p id="assume"></p>
-      <p><a id="explore" href="explore.html" data-t="data_page"></a></p>
-    </footer>
   </div>
+
+  <section id="map-section" style="padding-top:24px">
+    <div class="wrap">
+      <p class="eyebrow">Seen from space</p>
+      <h2>Six farming areas where fire is part of the farming calendar</h2>
+      <p class="lede">The background is NASA satellite imagery (MODIS Terra true colour, via NASA GIBS) from each area's worst burning day. Orange squares are every fire NASA FIRMS (VIIRS, 375 m) detected there from 2015 to 2025. Choose an area to fly there.</p>
+      <div class="mapcard">
+        <div class="chips" id="chips"></div>
+        <div id="map" role="img" aria-label="Map of fire detections over NASA satellite imagery"></div>
+        <div class="mapfoot">
+          <div class="cap" id="mapcap"></div>
+          <div class="toggles">
+            <span class="legend-fire">Fewer <i></i> more fire</span>
+            <label><input type="checkbox" id="tg-fire" checked> Fire detections</label>
+            <label><input type="checkbox" id="tg-img" checked> Satellite image</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">For farmers</p>
+      <h2>Three minutes, one phone, one practical change</h2>
+      <p class="lede">The most likely user is an agriculture officer or village head sitting with a farmer. The tool never asks "do you burn?", because burning is illegal or restricted in all three countries. It asks what happens to crop waste.</p>
+      <div class="grid g4">
+        <div class="card"><div class="ico"><svg><use href="#i-pin"/></svg></div><p class="step-n">Step 1</p><h3>Where is your farm?</h3><p>Choose a district. A small map shows where satellites saw fire nearby.</p></div>
+        <div class="card"><div class="ico"><svg><use href="#i-ask"/></svg></div><p class="step-n">Step 2</p><h3>About your farm</h3><p>Three or four plain questions: crop waste, slope, standing water, cattle.</p></div>
+        <div class="card"><div class="ico"><svg><use href="#i-check"/></svg></div><p class="step-n">Step 3</p><h3>What matters most</h3><p>Up to three goals: no smoke, less fertiliser, protect the soil, money soon…</p></div>
+        <div class="card"><div class="ico"><svg><use href="#i-cal"/></svg></div><p class="step-n">Step 4</p><h3>Your plan</h3><p>Your year as seen from space, one change to try, compared with what you do now, and what to ask the officer.</p></div>
+      </div>
+      <div class="grid g2">
+        <div class="callout"><b>Built for low-end phones and weak signal.</b> The farmer page has no map service and loads about 150 KB of pre-computed data. It can be shared to LINE or WhatsApp as a link that reopens the same plan, or printed as one page with a box for the officer's notes.</div>
+        <div class="callout"><b>Honest about risk.</b> Each option is checked against an average year <i>and</i> a dry El Niño year. Options that don't fit the farmer's answers are marked "probably not for your field", with the reason, e.g. drainage on deep peat or groundnut on wet paddy.</div>
+      </div>
+      <p style="margin-top:22px"><a class="btn primary" href="plan.html">Try the farmer tool</a></p>
+    </div>
+  </section>
+
+  <section id="data" style="background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow">Space data</p>
+      <h2>Every fact in a farmer's plan comes from a satellite record</h2>
+      <div class="grid g2" id="datasets"></div>
+      <h3 style="margin-top:40px;font-size:24px">From satellite to advice</h3>
+      <div class="flow">
+        <div><b>1 · Observe</b><span>FIRMS fire detections (2015–2025) and POWER daily climate (2001–2025) for each area.</span></div>
+        <div><b>2 · Measure</b><span>Burning months, fire seen near each district (years out of 11), dry months, dry El Niño years, heavy-rain days.</span></div>
+        <div><b>3 · Match</b><span>Transparent rules compare each crop option's needs with the wet window after harvest. The farmer's answers and goals change the result.</span></div>
+        <div><b>4 · Explain</b><span>Every score comes with a reason, shown as a plain sentence in the farmer's language. No black box.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regions">
+    <div class="wrap">
+      <p class="eyebrow">Where, and why</p>
+      <h2>We used satellite data to choose the places, too</h2>
+      <p class="lede">To find where farm-linked burning is highest in Indonesia, we screened all 519 districts:</p>
+      <ol class="lede">
+        <li>We took NASA FIRMS VIIRS detections for 2019 (El Niño), 2022 (a normal year) and 2023 (El Niño).</li>
+        <li>We labelled each detection with its ESA WorldCover land-cover class.</li>
+        <li>We counted fires on cropland and on shrub or grassland as farm-linked. Forest and plantation fires were left out on purpose, because those are company decisions, not a farmer's crop choice.</li>
+      </ol>
+      <div class="grid g2" style="align-items:start">
+        <div class="card"><h3 style="margin-top:0">Indonesia: top districts for farm-linked fire</h3><table class="tbl" id="screen"></table>
+          <p class="note">Highlighted rows are in the tool. Sumbawa, Dompu and Bima (maize) were added because they have the most <i>every-year</i> burning on cropland, even in normal years. Land cover is from 2021, after the 2019 fires.</p></div>
+        <div class="card"><h3 style="margin-top:0">The six areas</h3><table class="tbl" id="regtable"></table>
+          <p class="note">Thailand (Nan) and Malaysia (MADA, Kedah) were chosen as typical examples of upland maize and rice-straw burning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card"><h3 style="margin-top:0">Limitations</h3><p>This is a hackathon prototype. Crop facts are placeholders, district centres were entered by hand (±5 km), and each area's climate comes from one NASA POWER point. Satellites miss small fires and can't tell whose fire it is. Option text and calendars need review by local agriculture offices before real use.</p></div>
+        <div class="card"><h3 style="margin-top:0">AI use</h3><p>Code, crop options, crop-trait placeholders and the Thai, Indonesian and Malay translations were drafted with AI assistance (Claude), and the tool shows a "draft translation" label. A separate AI model reviewed the design. All data comes directly from NASA, ESA and geoBoundaries. We use no NASA logos or insignia.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="bar no-print" id="bar">
+<footer>
   <div class="wrap">
-    <button class="btn" id="back" data-t="back"></button>
-    <button class="btn primary" id="next" data-t="next"></button>
+    <p><b>Team Field of View</b> · NASA Space Apps Challenge 2026 · <a href="https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/">Field Shift: Adapting Farms with NASA Data</a></p>
+    <p><a href="plan.html">Farmer tool</a> · <a href="explore.html">Data explorer (charts per area)</a></p>
+    <p>Data: NASA FIRMS (VIIRS S-NPP, MODIS), NASA POWER, NASA GIBS / Worldview imagery, ESA WorldCover 2021 (CC BY 4.0), geoBoundaries (CC BY 4.0). Coastlines and place labels: NASA GIBS reference layers.</p>
   </div>
-</nav>
+</footer>
 
-<script src="data.js"></script>
-<script src="i18n.js"></script>
+<script src="data_explore.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 "use strict";
-const D = window.FOV_DATA, T = window.I18N, TR = window.I18N_REGION;
-const $ = id => document.getElementById(id);
+const D = window.FOV_DATA, $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const icon = (id, cls = "") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const SCREENS = ["place", "farm", "goals", "results"];
-const GOAL_ICON = { no_burn: "flame", soil_n: "soil", cover: "soil", low_risk: "check", quick_income: "coin", forage: "cow" };
-const CAT_ICON = { main: null, relay: "bean", legume: "bean", crop: null, perennial: "tree", mulch: null, bare: null, fish: "drop" };
+const fmt = n => Number(n).toLocaleString("en-US");
+const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const FLAG = { Thailand: "🇹🇭", Malaysia: "🇲🇾", Indonesia: "🇮🇩" };
+const ORDER = ["nan", "kedah", "pulang_pisau", "oki", "kubu_raya", "sumbawa"].filter(k => D.regions[k]);
+const SHORT = { nan: "Nan, Thailand", kedah: "Kedah, Malaysia", pulang_pisau: "Pulang Pisau", oki: "OKI, S. Sumatra", kubu_raya: "Kubu Raya", sumbawa: "Sumbawa–Bima" };
+const src = r => r.fire.VIIRS_SNPP_SP || r.fire.MODIS_SP;
+const dateStr = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-// ---------- state ----------
-const state = { lang: null, langExplicit: false, region: D.default_region, place: null, answers: {}, goals: [], screen: 0 };
-function load() {
-  try { Object.assign(state, JSON.parse(localStorage.getItem("fov2") || "{}")); } catch (e) {}
-  const h = new URLSearchParams(location.hash.slice(1));            // shared link overrides
-  if (h.get("r") && D.regions[h.get("r")]) {
-    state.region = h.get("r"); state.place = h.get("p");
-    state.answers = Object.fromEntries((h.get("a") || "").split(",").filter(Boolean).map(x => x.split(":")));
-    state.goals = (h.get("g") || "").split(",").filter(Boolean); state.screen = 3;
-  }
-  if (h.get("l") && T[h.get("l")]) { state.lang = h.get("l"); state.langExplicit = true; }
-  if (!D.regions[state.region]) state.region = D.default_region;
-  if (!state.lang) {
-    const nav = (navigator.languages || []).map(l => l.slice(0, 2)).find(l => T[l] && l !== "en");
-    state.lang = nav || R().region.language || "en";
-  }
-}
-function save() { try { localStorage.setItem("fov2", JSON.stringify(state)); } catch (e) {} }
-const R = () => D.regions[state.region];
-const QR = () => TR[state.region];
+// ---- headline numbers
+(function stats() {
+  const tot = ORDER.reduce((a, k) => a + (src(D.regions[k])?.total || 0), 0);
+  const pp = (D.idn_screen || []).find(r => r.district === "Pulang Pisau");
+  const peakShare = Math.round(100 * ORDER.reduce((a, k) => { const s = src(D.regions[k]); if (!s) return a;
+      return a + D.regions[k].context.burn_months.reduce((b, m) => b + s.monthly_avg[m], 0) / s.monthly_avg.reduce((b, v) => b + v, 0); }, 0) / ORDER.length);
+  const cards = [
+    [fmt(tot), "fire detections by NASA's VIIRS satellite sensor in our six areas, 2015–2025", true],
+    [peakShare + "%", "of each area's fires, on average, fall in just two or three burning months, the gap a crop plan can fill", false],
+    pp ? [fmt(pp.y2019) + " vs " + fmt(pp.y2022), "detections in Pulang Pisau in El Niño 2019 vs normal 2022, which is why the tool checks dry years", false] : null,
+  ].filter(Boolean);
+  $("stats").innerHTML = cards.map(([v, l, f]) => `<div class="stat"><div class="v ${f ? "fire" : ""}">${v}</div><div class="l">${l}</div></div>`).join("");
+})();
 
-// ---------- text ----------
-const L = () => T[state.lang] || T.en;
-function t(key, vars) {
-  let s = key.split(".").reduce((o, k) => o?.[k], L()) ?? key.split(".").reduce((o, k) => o?.[k], T.en) ?? key;
-  if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
-  return s;
-}
-const pick = o => o == null ? "" : (typeof o === "string" || Array.isArray(o)) ? o : (o[state.lang] ?? o.en);
-const crop = id => t("crops." + id);
-const locale = () => ({ th: "th-TH-u-ca-buddhist", id: "id-ID", ms: "ms-MY", en: "en-GB" }[state.lang]);
-const months = (style = "short") => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(locale(), { month: style }).format(new Date(2021, m, 15)));
-const fmtDate = s => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(s + "T12:00:00"));
-const fmtYear = y => state.lang === "th" ? String(+y + 543) : y;
-const list = arr => new Intl.ListFormat ? new Intl.ListFormat(locale().slice(0, 5), { type: "conjunction" }).format(arr) : arr.join(", ");
-function reasonText(r) {
-  const vars = { ...r };
-  if (r.crop) vars.crop = cap(crop(r.crop));
-  if (r.crops) vars.crops = cap(list(r.crops.map(crop)));
-  return t("r." + r.code, vars);
-}
-const cap = s => s ? s[0].toLocaleUpperCase() + s.slice(1) : s;
+// ---- datasets
+(function datasets() {
+  const tot = ORDER.reduce((a, k) => a + (src(D.regions[k])?.total || 0), 0);
+  const ds = [
+    ["NASA", "NASA FIRMS: active fires", fmt(tot) + " detections",
+      ["VIIRS S-NPP (375 m) and MODIS (1 km), standard processing, 2015–2025", "The farm's burning months, and fire seen within 10 km of each district (in how many of 11 years, and when last seen)", "Screening of all 519 Indonesian districts"]],
+    ["NASA", "NASA POWER: daily agro-climate", "25 years × 6 areas",
+      ["Daily rainfall, temperature and root-zone soil wetness, 2001–2025", "Dry months, the driest-20% years (El Niño), heavy-rain days", "Checks whether a new crop fits the wet window after harvest"]],
+    ["NASA", "NASA GIBS / Worldview imagery", "Map on this page",
+      ["MODIS Terra corrected-reflectance true colour", "Shows each area on its worst burning day, where smoke and burn scars are visible"]],
+    ["ESA · partner agency", "ESA WorldCover 2021", "10 m land cover",
+      ["The land-cover class at each fire detection in Indonesia", "Separates farm-linked fire (cropland, shrub, grassland) from forest and plantation fire"]],
+  ];
+  $("datasets").innerHTML = ds.map(([b, h, big, items]) => `<div class="card ds"><span class="badge ${b.startsWith("ESA") ? "esa" : ""}">${b}</span>
+    <h3>${h}</h3><div class="big">${big}</div><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+})();
 
-// ---------- scoring with the farmer's answers ----------
-function effects() {
-  const out = [];
-  R().region.questions.forEach(q => {
-    const v = state.answers[q.id] ?? q.default;
-    const o = q.options.find(o => o.v === v) || q.options[0];
-    out.push(...o.effects);
+// ---- tables
+(function tables() {
+  const scr = D.idn_screen || [], max = Math.max(...scr.map(r => r.farm_linked), 1);
+  const picked = ["Pulang Pisau", "Ogan Komering Ilir", "Kubu Raya"];
+  $("screen").innerHTML = `<tr><th>District</th><th>Farm-linked fire*</th><th>2019</th><th>2022</th><th>2023</th></tr>` +
+    scr.slice(0, 10).map(r => `<tr class="${picked.includes(r.district) ? "pick" : ""}"><td>${esc(r.district)}</td><td>${fmt(r.farm_linked)}<span class="bar-inline" style="width:${Math.round(60 * r.farm_linked / max)}px"></span></td><td>${fmt(r.y2019)}</td><td>${fmt(r.y2022)}</td><td>${fmt(r.y2023)}</td></tr>`).join("") +
+    `<tr><td colspan="5" style="text-align:left;color:var(--muted);font-size:13px">* cropland + shrub/grassland detections, all three years. Year columns are all fire detections.</td></tr>`;
+  $("regtable").innerHTML = `<tr><th>Area</th><th>Detections 2015–25</th><th>Burning months</th></tr>` +
+    ORDER.map(k => { const r = D.regions[k], s = src(r);
+      return `<tr><td>${FLAG[r.region.country] || ""} ${esc(SHORT[k])}</td><td>${s ? fmt(s.total) : "–"}</td><td>${r.context.burn_months.map(m => M[m]).join(", ") || "–"}</td></tr>`; }).join("");
+})();
+
+// ---- map
+let map, fireLayer, imgLayer;
+const boxes = {};
+function gibs(date) {
+  return L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+    { maxZoom: 12, maxNativeZoom: 9, attribution: 'Imagery: NASA GIBS / Worldview (MODIS Terra)' });
+}
+function initMap() {
+  if (!window.L) { $("map").innerHTML = '<p style="color:#fff;padding:20px">Map library failed to load.</p>'; return; }
+  map = L.map("map", { preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.25 });
+  const all = ORDER.flatMap(k => { const b = D.regions[k].region.bbox; return [[b.south, b.west], [b.north, b.east]]; });
+  map.fitBounds(all, { padding: [20, 20] });                       // set a view before adding vector layers
+  map.createPane("ref"); map.getPane("ref").style.zIndex = 450; map.getPane("ref").style.pointerEvents = "none";
+  ["Coastlines_15m", "Reference_Labels_15m"].forEach(layer =>
+    L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/default/GoogleMapsCompatible_Level13/{z}/{y}/{x}.png`,
+      { maxZoom: 12, maxNativeZoom: 13, pane: "ref", opacity: .8 }).addTo(map));
+  fireLayer = L.layerGroup().addTo(map);
+  ORDER.forEach(k => {
+    const r = D.regions[k], b = r.region.bbox, s = src(r);
+    boxes[k] = L.rectangle([[b.south, b.west], [b.north, b.east]], { color: "#ffd27a", weight: 1.5, fill: false, dashArray: "6 5" })
+      .bindTooltip(SHORT[k], { permanent: false }).on("click", () => select(k)).addTo(map);
+    if (!s) return;
+    const max = Math.max(...s.grid.map(g => g[2])), h = s.grid_deg / 2;
+    s.grid.forEach(([la, lo, n]) => {
+      const t = Math.sqrt(n / max);
+      L.rectangle([[la - h, lo - h], [la + h, lo + h]], { stroke: false, fillColor: "#ff6a2b", fillOpacity: 0.18 + 0.75 * t, interactive: false }).addTo(fireLayer);
+    });
   });
-  return out;
+  setImage("2019-09-15");
+  $("mapcap").innerHTML = `<b>All six areas.</b> Background: NASA satellite image from 15 September 2019, at the height of the El Niño fire season. Choose an area above to fly to it and see its worst burning day.`;
+  $("tg-fire").onchange = e => e.target.checked ? fireLayer.addTo(map) : map.removeLayer(fireLayer);
+  $("tg-img").onchange = e => e.target.checked ? imgLayer.addTo(map) : map.removeLayer(imgLayer);
 }
-function weights(fx) {
-  const goals = R().region.goals, w = {};
-  D.criteria.forEach(c => w[c.id] = goals.includes(c.id) ? (state.goals.includes(c.id) ? 3 : 1) : 0);
-  fx.forEach(e => {
-    if (e.type === "weight_min" && goals.includes(e.criterion)) w[e.criterion] = Math.max(w[e.criterion], e.value);
-    if (e.type === "weight_max" && !state.goals.includes(e.criterion)) w[e.criterion] = Math.min(w[e.criterion], e.value);
-  });
-  return w;
+function setImage(date) {
+  if (imgLayer) map.removeLayer(imgLayer);
+  imgLayer = gibs(date);
+  if ($("tg-img").checked) imgLayer.addTo(map);
+  imgLayer.bringToBack();
 }
-function evaluate() {
-  const fx = effects(), w = weights(fx), wsum = Object.values(w).reduce((a, b) => a + b, 0) || 1;
-  const noBurnNow = fx.some(e => e.type === "no_burn_now"), irrigated = fx.some(e => e.type === "window_bonus");
-  return { w, fx, noBurnNow, rots: R().rotations.map(rot => {
-    const s = { ...rot.scores }, reasons = JSON.parse(JSON.stringify(rot.reasons));
-    if (irrigated) { s.low_risk = s.low_risk_irrigated; reasons.low_risk = reasons.low_risk_irrigated; }
-    if (rot.baseline && noBurnNow) { s.no_burn = 5; reasons.no_burn = [{ code: "no_fire" }]; }
-    const blocked = fx.filter(e => e.type === "block" && e.rotation === rot.id).map(e => e.reason);
-    const warns = fx.filter(e => e.type === "warn" && e.rotation === rot.id).map(e => e.reason);
-    if (blocked.length) s.low_risk = 0;
-    const total = D.criteria.reduce((a, c) => a + w[c.id] * s[c.id], 0) / wsum;
-    return { rot, s, reasons, blocked, warns, total };
-  }) };
+function select(k) {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === k));
+  const r = D.regions[k], s = src(r), b = r.region.bbox;
+  map.flyToBounds([[b.south, b.west], [b.north, b.east]], { padding: [16, 16], duration: 1.2 });
+  if (s) setImage(s.peak_day);
+  const months = r.context.burn_months.map(m => M[m]).join("–");
+  $("mapcap").innerHTML = s
+    ? `<b>${esc(r.region.name)}.</b> ${esc(r.region.system)}. ${fmt(s.total)} fire detections in 2015–2025, mostly in ${months}. The image shows the worst day, <b>${dateStr(s.peak_day)}</b>, when VIIRS saw ${fmt(s.peak_day_count)} fires in this box.`
+    : `<b>${esc(r.region.name)}.</b> Fire data not loaded.`;
 }
-
-// ---------- rendering: setup screens ----------
-function renderStatic() {
-  document.documentElement.lang = state.lang;
-  document.querySelectorAll("[data-t]").forEach(n => n.textContent = t(n.dataset.t));
-  $("lang").innerHTML = Object.entries(T).map(([k, v]) => `<option value="${k}" ${k === state.lang ? "selected" : ""}>${v._name}</option>`).join("");
-  $("draft").hidden = !L()._draft; $("draft").textContent = L().draft_note;
-  [1, 2, 3].forEach(n => $("stepno-" + n).textContent = t("step", { n, total: 3 }));
+$("chips").innerHTML = `<button class="chip" data-k="all" aria-pressed="true">All six</button>` +
+  ORDER.map(k => `<button class="chip" data-k="${k}" aria-pressed="false">${FLAG[D.regions[k].region.country] || ""} ${esc(SHORT[k])}</button>`).join("");
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  if (c.dataset.k === "all") { document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c)); initView(); }
+  else select(c.dataset.k);
+});
+function initView() {
+  const all = ORDER.flatMap(k => { const b = D.regions[k].region.bbox; return [[b.south, b.west], [b.north, b.east]]; });
+  map.flyToBounds(all, { padding: [20, 20], duration: 1.2 }); setImage("2019-09-15");
+  $("mapcap").innerHTML = `<b>All six areas.</b> Background: NASA satellite image from 15 September 2019, at the height of the El Niño fire season.`;
 }
-function renderPlace() {
-  $("area").innerHTML = Object.keys(D.regions).map(id => `<option value="${id}" ${id === state.region ? "selected" : ""}>${esc(pick(TR[id].area))}</option>`).join("");
-  const places = R().places;
-  if (!places.find(p => p.id === state.place)) state.place = places[0]?.id;
-  $("place").innerHTML = places.map(p => `<option value="${p.id}" ${p.id === state.place ? "selected" : ""}>${esc(pick(p.name))}</option>`).join("");
-}
-function renderQuestions() {
-  $("questions").innerHTML = R().region.questions.map(q => {
-    const qt = QR().q[q.id], cur = state.answers[q.id] ?? q.default;
-    return `<div class="q"><h2>${esc(pick(qt))}</h2><div class="opts" role="radiogroup">${q.options.map(o =>
-      `<button class="opt" role="radio" aria-checked="${o.v === cur}" aria-pressed="${o.v === cur}" data-q="${q.id}" data-v="${o.v}">${esc(pick(qt.o[o.v]))}<span class="tick">${o.v === cur ? "✓" : ""}</span></button>`).join("")}</div></div>`;
-  }).join("");
-  $("questions").querySelectorAll(".opt").forEach(b => b.onclick = () => { state.answers[b.dataset.q] = b.dataset.v; save(); renderQuestions(); });
-}
-function goalLabel(id) {
-  const o = QR().goals?.[id];
-  return o ? pick(o) : t("goals." + id);
-}
-function renderGoals() {
-  $("goals").innerHTML = R().region.goals.map(g => {
-    const on = state.goals.includes(g);
-    return `<button class="opt" aria-pressed="${on}" data-g="${g}">${icon(GOAL_ICON[g])}${esc(goalLabel(g))}<span class="tick">${on ? "✓" : ""}</span></button>`;
-  }).join("");
-  $("goals").querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    const g = b.dataset.g, i = state.goals.indexOf(g);
-    if (i >= 0) state.goals.splice(i, 1); else if (state.goals.length < 3) state.goals.push(g);
-    save(); renderGoals();
-  });
-}
-
-// ---------- rendering: results ----------
-function fieldStrip(rot, burnMonths, label) {
-  const cells = rot.calendar.map((c, m) => {
-    const burn = burnMonths.includes(m) && (c === "bare" || c === "mulch");
-    const name = burn ? t("cat.burn") : t("cat." + c, { crop: crop(R().context.main_crop) });
-    const mc = R().context.main_crop;
-    const ic = burn ? "flame" : c === "main" ? (mc === "rice" ? "rice" : mc === "maize" ? "maize" : "soil") : CAT_ICON[c];
-    return `<div class="fld f-${c} ${burn ? "burn" : ""} ${c === "mulch" ? "mulch" : ""}" title="${esc(months("long")[m] + ": " + name)}">${ic ? icon(ic) : ""}<span class="sr">${esc(months("long")[m] + ": " + name)}</span></div>`;
-  }).join("");
-  return `<div class="lab">${esc(label)}</div>${cells}`;
-}
-function monthHeader() { return `<div></div>${months().map(m => `<div class="m">${esc(m)}</div>`).join("")}`; }
-function legend(rots, withBurn) {
-  const used = [...new Set(rots.flatMap(r => r.calendar))];
-  return `<div class="legend">${used.map(c => `<span><i class="sw fld f-${c} ${c === "mulch" ? "mulch" : ""}"></i>${esc(t("cat." + c, { crop: crop(R().context.main_crop) }))}</span>`).join("")}${
-    withBurn ? `<span><i class="sw fld burn"></i>${esc(t("cat.burn"))}</span>` : ""}</div>`;
-}
-function renderYear(ev) {
-  const r = R(), c = r.climate, place = r.places.find(p => p.id === state.place) || r.places[0];
-  const base = ev.rots.find(x => x.rot.baseline).rot;
-  const burnMonths = ev.noBurnNow ? [] : r.context.burn_months;
-  const maxRain = Math.max(...c.rain_mm);
-  const rainRow = c.rain_mm.map((mm, m) => {
-    const sz = Math.round(6 + 22 * Math.sqrt(mm / maxRain));
-    const dryYear = c.dry_months_dry_year.includes(m) && !c.dry_months.includes(m);
-    return `<div class="cell" title="${esc(months("long")[m])}: ${Math.round(mm)} mm"><i class="drop" style="width:${sz * .8}px;height:${sz}px;${dryYear ? "opacity:.45" : ""}"></i></div>`;
-  }).join("");
-  const pf = place?.fire;
-  const fireRow = Array.from({ length: 12 }, (_, m) => {
-    if (!pf) return `<div class="cell"></div>`;
-    const f = pf.month_years[m] / pf.n_years;
-    return `<div class="cell" title="${esc(months("long")[m])}: ${pf.month_years[m]}/${pf.n_years}">${f > 0 ? `<i class="dot ${f < .5 ? "faint" : ""}" style="width:${Math.round(8 + 16 * f)}px;height:${Math.round(8 + 16 * f)}px"></i>` : ""}</div>`;
-  }).join("");
-  const facts = [];
-  const pname = pick(place?.name);
-  if (pf) {
-    const peak = pf.month_years.indexOf(Math.max(...pf.month_years));
-    if (pf.month_years[peak] > 0) {
-      facts.push([ "flame", t("fire_sentence", { km: pf.km, place: pname, month: months("long")[peak], n: pf.month_years[peak], total: pf.n_years }) +
-        (pf.last_seen ? " " + t("fire_last", { date: fmtDate(pf.last_seen) }) : "") ]);
-    } else facts.push(["flame", t("fire_none", { km: pf.km, place: pname, years: `${fmtYear(pf.years[0])}–${fmtYear(pf.years[1])}` })]);
-  } else facts.push(["flame", t("fire_missing")]);
-  facts.push(["sun", c.dry_months.length ? t("dry_usual", { mm: D.thresholds.dry_mm, months: list(c.dry_months.map(m => months("long")[m])) }) : t("dry_none")]);
-  const extraDry = c.dry_months_dry_year.filter(m => !c.dry_months.includes(m));
-  if (extraDry.length) facts.push(["drop", t("dry_year", { years: list(c.bad_years.map(fmtYear)), months: list(extraDry.map(m => months("long")[m])) })]);
-  if (ev.fx.some(e => e.type === "show" && e.what === "heavy_rain")) {
-    const n = c.extreme_rain_days.reduce((a, b) => a + b, 0);
-    facts.push(["drop", t("heavy_rain", { n: n.toFixed(1) })]);
-  }
-  $("year").innerHTML = `<h2>${esc(t("year_title"))}</h2>
-    <div class="yr" role="img" aria-label="${esc(t("year_title"))}">
-      ${monthHeader()}
-      <div class="lab">${icon("drop", "sr")}${esc(t("row_rain"))}</div>${rainRow}
-      <div class="lab">${esc(t("row_fire"))}</div>${fireRow}
-      ${fieldStrip(base, burnMonths, t("row_field"))}
-    </div>
-    ${legend([base], burnMonths.length > 0)}
-    <ul class="facts">${facts.map(([i, s]) => `<li>${icon(i)}<span>${esc(s)}</span></li>`).join("")}</ul>
-    <p class="small">${icon("sat", "sr")}${esc(t("sat_limits"))}</p>`;
-}
-function compareList(x, base, ev) {
-  const shown = R().region.goals.filter(g => state.goals.length ? state.goals.includes(g) : ev.w[g] > 0);
-  return `<ul class="cmp">${shown.map(g => {
-    const d = x.s[g] - base.s[g], v = d > 0 ? "better" : d < 0 ? "worse" : "same";
-    const why = x.reasons[g].map(reasonText).join(". ");
-    return `<li><b class="verdict v-${v}">${esc(t(v))}</b><span><span class="goal">${esc(goalLabel(g))}</span>${esc(why)}</span></li>`;
-  }).join("")}</ul>`;
-}
-function doList(x) {
-  const tx = x.rot.text, out = [];
-  if (tx.start) out.push(["cal", t("when_start"), esc(pick(tx.start))]);
-  if (tx.need) out.push(["bag", t("you_need"), `<ul>${pick(tx.need).map(s => `<li>${esc(s)}</li>`).join("")}</ul>`]);
-  if (tx.labour) out.push(["hand", t("work"), esc(pick(tx.labour))]);
-  const risks = [...x.warns.map(w => t("r." + w)), ...(pick(tx.risks) || [])];
-  if (risks.length) out.push(["warn", t("could_go_wrong"), `<ul>${risks.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`]);
-  if (tx.ask) out.push(["ask", t("ask_officer"), `<ul>${[...pick(tx.ask), t("try_small")].map(s => `<li>${esc(s)}</li>`).join("")}</ul>`]);
-  return `<dl class="do">${out.map(([i, h, b]) => `<dt>${icon(i)}${esc(h)}</dt><dd>${b}</dd>`).join("")}</dl>`;
-}
-function optionBody(x, base, ev, burnMonths) {
-  const tx = x.rot.text;
-  return `<p>${esc(pick(tx.idea))}</p>
-    ${x.rot.long_term ? `<span class="tag">${esc(t("long_term"))}</span>` : ""}
-    ${tx.caveat ? `<div class="caveat">${esc(pick(tx.caveat))}</div>` : ""}
-    <div class="yr">${monthHeader()}${fieldStrip(base.rot, burnMonths, t("now"))}${fieldStrip(x.rot, [], t("with_change"))}</div>
-    ${legend([base.rot, x.rot], burnMonths.length > 0)}
-    <h3 style="font-size:17px;margin-top:14px">${esc(t("compare_title"))}</h3>
-    ${compareList(x, base, ev)}
-    ${doList(x)}`;
-}
-function renderResults() {
-  const ev = evaluate(), r = R();
-  const base = ev.rots.find(x => x.rot.baseline);
-  const burnMonths = ev.noBurnNow ? [] : r.context.burn_months;
-  const alts = ev.rots.filter(x => !x.rot.baseline && !x.blocked.length).sort((a, b) => b.total - a.total);
-  const blocked = ev.rots.filter(x => x.blocked.length);
-  let pickAlt = alts[0], intro = t("change_intro_best");
-  if (pickAlt && base.total >= pickAlt.total) {
-    pickAlt = [...alts].sort((a, b) => a.rot.effort - b.rot.effort || b.total - a.total)[0];
-    intro = t("change_intro_baseline");
-  }
-  const place = r.places.find(p => p.id === state.place);
-  $("where").textContent = `${pick(place?.name)} · ${pick(QR().system)}`;
-  renderYear(ev);
-  $("change").innerHTML = pickAlt ? `<h2>${esc(t("change_title"))}</h2>
-    <p class="intro">${esc(intro)}</p>
-    <h3>${esc(pick(pickAlt.rot.text.title))}</h3>
-    ${optionBody(pickAlt, base, ev, burnMonths)}
-    <div class="disclaimer">${esc(t("disclaimer"))}</div>` : "";
-  const rest = alts.filter(x => x !== pickAlt);
-  const bt = base.rot.text;
-  $("others").innerHTML = `<h2>${esc(t("other_title"))}</h2>
-    ${rest.map(x => `<details class="more"><summary>${esc(pick(x.rot.text.title))}</summary>${optionBody(x, base, ev, burnMonths)}</details>`).join("")}
-    ${blocked.map(x => `<details class="more"><summary>${esc(pick(x.rot.text.title))}</summary>
-      <div class="caveat"><b>${esc(t("not_for_you"))}:</b> ${esc(x.blocked.map(b => t("r." + b)).join(". "))}</div>${optionBody(x, base, ev, burnMonths)}</details>`).join("")}
-    <details class="more"><summary>${esc(t("what_now"))}: ${esc(pick(bt.title))}</summary>
-      <p>${esc(pick(bt.idea))}</p>
-      ${bt.why_people ? `<h3 style="font-size:16px">${esc(t("why_people"))}</h3><ul>${pick(bt.why_people).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-      <h3 style="font-size:16px">${esc(t("could_go_wrong"))}</h3><ul>${(pick(bt.risks) || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-    </details>`;
-  $("assume").textContent = `${r.region.crop_calendar.note} ${r.region.places_note}`;
-  $("explore").href = "explore.html?region=" + state.region;
-  shareUrl.title = pickAlt ? pick(pickAlt.rot.text.title) : "";
-}
-
-// ---------- navigation ----------
-const shareUrl = { title: "" };
-function show(i) {
-  state.screen = Math.max(0, Math.min(3, i)); save();
-  SCREENS.forEach((s, k) => $("s-" + s).classList.toggle("on", k === state.screen));
-  $("progress").querySelector("i").style.width = `${(state.screen + 1) / 4 * 100}%`;
-  $("back").style.visibility = state.screen === 0 ? "hidden" : "visible";
-  $("next").textContent = state.screen === 2 ? t("see_results") : state.screen === 3 ? t("share") : t("next");
-  if (state.screen === 1) renderQuestions();
-  if (state.screen === 2) renderGoals();
-  if (state.screen === 3) renderResults();
-  window.scrollTo(0, 0);
-}
-function renderAll() { renderStatic(); renderPlace(); show(state.screen); }
-
-$("lang").onchange = e => { state.lang = e.target.value; state.langExplicit = true; save(); renderAll(); };
-$("area").onchange = e => {
-  state.region = e.target.value; state.place = null; state.answers = {}; state.goals = [];
-  if (!state.langExplicit) state.lang = R().region.language;
-  save(); renderAll();
-};
-$("place").onchange = e => { state.place = e.target.value; save(); };
-$("next").onclick = () => state.screen === 3 ? $("share").click() : show(state.screen + 1);
-$("back").onclick = () => show(state.screen - 1);
-$("restart").onclick = () => show(1);
-$("startover").onclick = () => { state.answers = {}; state.goals = []; history.replaceState(null, "", location.pathname); show(0); };
-$("locate").onclick = () => {
-  if (!navigator.geolocation) return ($("locmsg").textContent = t("location_failed"));
-  navigator.geolocation.getCurrentPosition(pos => {
-    const { latitude: la, longitude: lo } = pos.coords;
-    let best = null;
-    for (const [rid, r] of Object.entries(D.regions)) for (const p of r.places) {
-      const d = Math.hypot((p.lat - la) * 111, (p.lon - lo) * 111 * Math.cos(la * Math.PI / 180));
-      if (!best || d < best.d) best = { rid, p, d };
-    }
-    if (!best || best.d > 40) return ($("locmsg").textContent = t("location_outside"));
-    const changed = best.rid !== state.region;
-    state.region = best.rid; state.place = best.p.id;
-    if (changed && !state.langExplicit) state.lang = R().region.language;
-    save(); renderAll();
-    $("locmsg").textContent = t("location_found", { place: pick(best.p.name) });
-  }, () => $("locmsg").textContent = t("location_failed"), { timeout: 10000 });
-};
-$("share").onclick = async () => {
-  const h = new URLSearchParams({ r: state.region, p: state.place || "", l: state.lang,
-    a: Object.entries(state.answers).map(([k, v]) => `${k}:${v}`).join(","), g: state.goals.join(",") });
-  const url = location.href.split("#")[0] + "#" + h.toString();
-  const text = t("share_text", { title: shareUrl.title });
-  try {
-    if (navigator.share) await navigator.share({ title: "Field of View", text, url });
-    else { await navigator.clipboard.writeText(text + "\n" + url); $("sharemsg").textContent = t("copied"); }
-  } catch (e) {}
-};
-
-load(); renderAll();
-addEventListener("hashchange", () => { load(); renderAll(); });
+initMap();
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@ Team **Field of View** is building a crop-rotation decision-support tool for the
 challenge "Field Shift: Adapting Farms with NASA Data". The challenge ask and its dataset list are in `BRIEF.md`.
 
 ## Focus
-- **Users: farmers.** The main product (`app/index.html`) is a mobile-first tool a smallholder farmer can use:
+- **Users: farmers.** The main product (`app/plan.html`; `app/index.html` is the judges' landing page) is a mobile-first tool a smallholder farmer can use:
   pick field → answer 4 plain questions → pick up to 3 goals → compare options, each with a 12-month field plan,
   why it could work, what to watch out for, and what to check. Analyst charts live in `app/explore.html` (for judges and extension officers).
   Write farmer-facing text in plain words, with no dataset jargon.
@@ -20,7 +20,7 @@ challenge "Field Shift: Adapting Farms with NASA Data". The challenge ask and it
   evidence, benefits, information gaps, and risks needing local review. Farmer priorities are inputs.
   Supports, never replaces, farmer judgment.
 
-## Farmer page (app/index.html) — design rules (from the Fable design review)
+## Farmer page (app/plan.html) — design rules (from the Fable design review)
 - Likely user: an extension officer / village head sitting with a farmer on one low-end phone. Plain words, 18px text, no charts beyond the year strip.
 - Flow: place (district list, optional GPS) → 3–4 neutral questions (never "do you burn?") → up to 3 goals →
   "Your year now" → "One change to try" (compared Better/Same/Worse with current practice) → other ideas.
