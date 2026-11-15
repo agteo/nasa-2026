@@ -368,8 +368,9 @@ const fmtYear = y => state.lang === "th" ? String(+y + 543) : y;
 const list = arr => new Intl.ListFormat ? new Intl.ListFormat(locale().slice(0, 5), { type: "conjunction" }).format(arr) : arr.join(", ");
 function reasonText(r) {
   const vars = { ...r };
-  if (r.crop) vars.crop = cap(crop(r.crop));
-  if (r.crops) vars.crops = cap(list(r.crops.map(crop)));
+  const first = /^\{crops?\}/.test(t("r." + r.code));          // capitalise a crop name only at the start of the sentence
+  if (r.crop) vars.crop = first ? cap(crop(r.crop)) : crop(r.crop);
+  if (r.crops) vars.crops = first ? cap(list(r.crops.map(crop))) : list(r.crops.map(crop));
   return t("r." + r.code, vars);
 }
 const cap = s => s ? s[0].toLocaleUpperCase() + s.slice(1) : s;

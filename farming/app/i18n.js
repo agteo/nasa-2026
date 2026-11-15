@@ -67,7 +67,7 @@ window.I18N = {
              mucuna: "velvet bean", coffee: "coffee", peanut: "groundnut", pineapple: "pineapple", jelutung: "jelutung", sweet_corn: "sweet corn", vegetables: "vegetables", liberica: "Liberica coffee", purun: "purun", gliricidia: "gliricidia", cashew: "cashew" },
     r: {
       burns: "Uses fire", no_fire: "No fire needed",
-      legume: "{crops} feed the soil", straw_returned: "Straw goes back into the soil", no_legume: "Nothing extra feeds the soil",
+      legume: "Nitrogen from {crops} feeds the soil", straw_returned: "Straw goes back into the soil", no_legume: "Nothing extra feeds the soil",
       crop_cover: "{crop} covers the ground", mulch_cover: "Stalks or straw cover the ground", bare: "Ground is bare in the dry months",
       nothing_new: "Nothing new that can fail",
       fits: "{crop} has enough rain even in a dry year",
