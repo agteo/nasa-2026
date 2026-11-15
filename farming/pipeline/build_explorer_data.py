@@ -12,6 +12,7 @@ turns into sentences in the viewer's language, plus an English sentence (`why`) 
 """
 import argparse
 import csv
+import sys
 import json
 import math
 from collections import defaultdict
@@ -19,6 +20,9 @@ from datetime import date
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).parent))
+from screen_indonesia import GROUP, landcover  # noqa: E402  ESA WorldCover class at a point (cached tiles)
 
 ROOT = Path(__file__).resolve().parents[1]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -103,13 +107,19 @@ def coarse_grid(cells: dict) -> list:
     return [[la, lo, c] for (la, lo), c in out.items()]
 
 
+FARM_DEFAULT = ["cropland", "shrub_grass"]   # land-cover groups counted as farm-linked fire (region can override)
+
+
 def fires(region: dict) -> tuple[dict, list]:
     out, points = {}, {}
+    farm_groups = set(region.get("farm_landcover", FARM_DEFAULT))
+    wc_cache: dict = {}
     for source in ("VIIRS_SNPP_SP", "MODIS_SP"):
         f = ROOT / "data/raw/firms" / f"{region['id']}_{source}.csv"
         if not f.exists():
             continue
         by_ym, cells, pts, by_day = defaultdict(int), defaultdict(int), [], defaultdict(int)
+        farm_ym, farm_cells = defaultdict(int), defaultdict(int)
         for r in csv.DictReader(open(f)):
             if r.get("type") not in (None, "", "0"):            # presumed vegetation fires only
                 continue
@@ -120,8 +130,14 @@ def fires(region: dict) -> tuple[dict, list]:
             by_ym[(y, m)] += 1
             by_day[d] += 1
             lat, lon = float(r["latitude"]), float(r["longitude"])
-            cells[(round(lat // GRID * GRID + GRID / 2, 3), round(lon // GRID * GRID + GRID / 2, 3))] += 1
-            pts.append((lat, lon, d))
+            cell = (round(lat // GRID * GRID + GRID / 2, 3), round(lon // GRID * GRID + GRID / 2, 3))
+            cells[cell] += 1
+            if source.startswith("VIIRS"):                     # land cover only for the sensor the farmer page uses
+                farm = GROUP.get(landcover(lat, lon, wc_cache), "other") in farm_groups
+                if farm:
+                    farm_ym[(y, m)] += 1
+                    farm_cells[cell] += 1
+                    pts.append((lat, lon, d))
         years = sorted({y for y, _ in by_ym})
         if not years:
             continue
@@ -137,6 +153,11 @@ def fires(region: dict) -> tuple[dict, list]:
             "peak_day": max(by_day, key=by_day.get),
             "peak_day_count": max(by_day.values()),
             "total": sum(by_ym.values()),
+            # farm-linked fire only (land cover in farm_groups) — used for the farmer page's facts and small map
+            "farm_groups": sorted(farm_groups),
+            "farm_total": sum(farm_ym.values()),
+            "farm_monthly_avg": [round(sum(farm_ym[(y, m)] for y in years) / n, 1) for m in range(12)],
+            "farm_coarse": coarse_grid(farm_cells),
         }
         points[source] = (pts, years)
     # Per-place "fire seen near here": in how many years was fire seen in each month, and when last.
@@ -208,8 +229,9 @@ def score_rotations(region: dict, clim: dict, fire: dict, crops: dict, rotations
     window = window_after_harvest(cal, clim["dry_months"])
     window_dry = window_after_harvest(cal, clim["dry_months_dry_year"])
     src = fire.get("VIIRS_SNPP_SP") or fire.get("MODIS_SP")
-    peak_m = max(range(12), key=lambda m: src["monthly_avg"][m]) if src else None
-    burn_months = [m for m in range(12) if src["monthly_avg"][m] >= 0.3 * src["monthly_avg"][peak_m]] if src else []
+    mavg = (src.get("farm_monthly_avg") if src and src.get("farm_total") else src["monthly_avg"]) if src else None
+    peak_m = max(range(12), key=lambda m: mavg[m]) if src else None
+    burn_months = [m for m in range(12) if mavg[m] >= 0.3 * mavg[peak_m]] if src else []
     context = {
         "rainfed_window_days": window, "rainfed_window_days_dry_year": window_dry,
         "fire_peak_month": peak_m, "burn_months": burn_months, "main_crop": cal["main_crop"],
@@ -247,7 +269,8 @@ def score_rotations(region: dict, clim: dict, fire: dict, crops: dict, rotations
         why["cover"] = reasons["cover"][0]["code"].replace("_", " ")
 
         s["low_risk"], reasons["low_risk"], why["low_risk"] = fit(added, window, window_dry, relay)
-        s["low_risk_irrigated"], reasons["low_risk_irrigated"], _ = fit(added, window + 60, window_dry + 60, relay)
+        irr = next((e["days"] for q in region["questions"] for o in q["options"] for e in o["effects"] if e["type"] == "window_bonus"), 60)
+        s["low_risk_irrigated"], reasons["low_risk_irrigated"], _ = fit(added, window + irr, window_dry + irr, relay)
 
         if rot.get("extra_income"):
             s["quick_income"], reasons["quick_income"] = 5, [{"code": "extra_income"}]
@@ -329,7 +352,8 @@ def main() -> None:
     slim.pop("idn_screen", None)
     for r in slim["regions"].values():
         keep = "VIIRS_SNPP_SP" if "VIIRS_SNPP_SP" in r["fire"] else next(iter(r["fire"]), None)
-        r["fire"] = {k: {kk: v[kk] for kk in ("years", "coarse", "coarse_deg", "total")} for k, v in r["fire"].items() if k == keep}
+        r["fire"] = {k: {"years": v["years"], "coarse": v.get("farm_coarse", v["coarse"]), "coarse_deg": v["coarse_deg"],
+                         "total": v.get("farm_total", v["total"]), "farm_groups": v.get("farm_groups")} for k, v in r["fire"].items() if k == keep}
         for k in ("root_wetness", "heat_days"):
             r["climate"].pop(k, None)
         for rot in r["rotations"]:

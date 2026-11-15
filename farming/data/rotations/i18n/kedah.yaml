@@ -10,8 +10,8 @@ rice_rice_burn:
     th: ["เตรียมแปลงได้เร็วที่สุดก่อนฤดูถัดไป", "ไม่มีค่าใช้จ่ายเพิ่ม"]
     id: ["Cara tercepat bersiap untuk musim berikutnya", "Tanpa biaya tambahan"]
   risks:
-    th: ["ควันใกล้บ้าน โรงเรียน และถนน", "การเผาทำให้โพแทสเซียมและธาตุอาหารในฟางสูญเปล่า", "การเผาในที่โล่งอาจถูกปรับ"]
-    id: ["Asap dekat rumah, sekolah, dan jalan", "Membakar membuang kalium dan unsur hara dalam jerami", "Pembakaran terbuka bisa didenda"]
+    th: ["ควันใกล้บ้าน โรงเรียน และถนน", "การเผาทำให้โพแทสเซียมและธาตุอาหารในฟางสูญเปล่า", "การเผาทำได้เฉพาะภายใต้เงื่อนไขเข้มงวด (ในเกดะห์ 13.00–17.00 น.) หากฝ่าฝืนอาจถูกปรับ"]
+    id: ["Asap dekat rumah, sekolah, dan jalan", "Membakar membuang kalium dan unsur hara dalam jerami", "Pembakaran hanya diizinkan dengan syarat ketat (di Kedah, pukul 13.00–17.00); di luar itu bisa didenda"]
 
 rice_rice_straw_bale:
   title:

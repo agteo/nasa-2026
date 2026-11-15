@@ -1,0 +1,170 @@
+# SI-GENERATED draft (Claude). Thai text is a DRAFT TRANSLATION. Needs review by the Nakhon Sawan provincial
+# agriculture office (เกษตรจังหวัด), the Land Development Department (กรมพัฒนาที่ดิน) and the Rice Department.
+# calendar Jan..Dec (main = rice: main season Jun–Nov, off-season Jan–Mar where irrigation allows).
+# Fields: see nan.yaml. Extra languages (id, ms) in data/rotations/i18n/nakhon_sawan.yaml.
+
+- id: rice_rice_burn_th
+  baseline: true
+  calendar: [main, main, main, bare, bare, main, main, main, main, main, main, bare]
+  added: []
+  residue: burn
+  effort: 1
+  title:
+    en: "Two rice crops a year, straw and stubble burned after harvest"
+    th: "ทำนาปีละ 2 ครั้ง เผาฟางและตอซังหลังเก็บเกี่ยว"
+  idea:
+    en: "The usual way on irrigated land. Straw and stubble are burned after each harvest to clear the field quickly for the next crop."
+    th: "วิธีที่ทำกันอยู่ในเขตชลประทาน เผาฟางและตอซังหลังเก็บเกี่ยวแต่ละรอบ เพื่อเตรียมแปลงให้ทันรอบถัดไป"
+  why_people:
+    en:
+      - "Fastest way to get the field ready"
+      - "No extra cost"
+    th:
+      - "เตรียมแปลงได้เร็วที่สุด"
+      - "ไม่มีค่าใช้จ่ายเพิ่ม"
+  risks:
+    en:
+      - "Smoke and PM2.5 reach towns and Bangkok"
+      - "Burning wastes the nitrogen, potash and organic matter in the straw"
+      - "Burning may be banned in the dry season, and some support payments may require no burning — ask the office"
+      - "Rice all year lets pests and diseases build up"
+    th:
+      - "ควันและฝุ่น PM2.5 ลอยไปถึงตัวเมืองและกรุงเทพฯ"
+      - "การเผาทำให้ไนโตรเจน โพแทสเซียม และอินทรียวัตถุในฟางสูญเปล่า"
+      - "ช่วงหน้าแล้งอาจมีประกาศห้ามเผา และความช่วยเหลือบางอย่างอาจกำหนดให้ไม่เผา — สอบถามเกษตรอำเภอ"
+      - "ปลูกข้าวตลอดปีทำให้ศัตรูพืชและโรคสะสม"
+  hypothesis: Central-plains rice-straw burning is the largest cropland fire source in Thailand (province screen 2023–24); fast turnaround drives it.
+  benefits: [Fast turnaround, No extra cost]
+  gaps: [Share of burning from rice vs sugarcane per district, Actual off-season water allocation]
+
+- id: rice_mungbean_after_rice
+  calendar: [legume, legume, mulch, mulch, mulch, main, main, main, main, main, main, legume]
+  added: [mung_bean]
+  residue: mulch
+  effort: 1
+  title:
+    en: "Mung bean after the main rice crop, stubble left as mulch"
+    th: "ปลูกถั่วเขียวหลังนา และเก็บตอซังไว้คลุมดิน"
+  idea:
+    en: "After the main-season rice harvest, sow mung bean into the stubble instead of a second rice crop. It needs about 2 months and far less water than rice, feeds the soil, and sells well."
+    th: "หลังเก็บเกี่ยวข้าวนาปี หว่านถั่วเขียวในตอซังแทนการทำนาปรัง ใช้เวลาประมาณ 2 เดือน ใช้น้ำน้อยกว่าข้าวมาก ช่วยบำรุงดิน และขายได้ราคาดี"
+  start:
+    en: "Right after the main-season harvest (late November to December)"
+    th: "ทันทีหลังเก็บเกี่ยวข้าวนาปี (ปลายพฤศจิกายน–ธันวาคม)"
+  need:
+    en:
+      - "Mung bean seed (ask about Department of Agriculture varieties)"
+      - "A little irrigation water if the soil dries out"
+    th:
+      - "เมล็ดพันธุ์ถั่วเขียว (สอบถามพันธุ์ของกรมวิชาการเกษตร)"
+      - "น้ำชลประทานเล็กน้อยหากดินแห้ง"
+  labour:
+    en: "Sowing and a second harvest"
+    th: "หว่านเมล็ดและเก็บเกี่ยวรอบสอง"
+  risks:
+    en:
+      - "Waterlogged fields can rot the beans — only on fields that drain"
+      - "Mung bean prices go up and down"
+      - "Dry stubble can catch fire from a neighbour's burn — make a firebreak"
+    th:
+      - "แปลงที่น้ำขังอาจทำให้ถั่วเน่า — ปลูกเฉพาะแปลงที่ระบายน้ำได้"
+      - "ราคาถั่วเขียวขึ้นลง"
+      - "ตอซังแห้งอาจติดไฟจากการเผาของแปลงข้างเคียง — ทำแนวกันไฟ"
+  ask:
+    en:
+      - "Is there a mung-bean-after-rice programme with seed support?"
+      - "Who buys mung bean in my district?"
+    th:
+      - "มีโครงการปลูกถั่วเขียวหลังนาที่สนับสนุนเมล็ดพันธุ์ไหม"
+      - "ใครรับซื้อถั่วเขียวในอำเภอของฉัน"
+  hypothesis: Legume after rice replaces off-season rice, uses far less water, adds N and removes the reason to burn; already promoted in Thailand.
+  benefits: [Less water, Nitrogen, Second income]
+  gaps: [Drainage per field, Local mung bean prices]
+
+- id: rice_maize_after_rice
+  calendar: [crop, crop, crop, mulch, mulch, main, main, main, main, main, main, crop]
+  added: [maize]
+  residue: mulch
+  effort: 2
+  title:
+    en: "Maize after the main rice crop, sold to feed mills"
+    th: "ปลูกข้าวโพดหลังนา ขายให้โรงงานอาหารสัตว์"
+  idea:
+    en: "Grow feed maize after the main-season rice instead of off-season rice. It uses about a third of the water of rice and has a ready buyer. Stalks can feed cattle instead of being burned."
+    th: "ปลูกข้าวโพดเลี้ยงสัตว์หลังนาปีแทนการทำนาปรัง ใช้น้ำประมาณหนึ่งในสามของข้าว และมีผู้รับซื้อแน่นอน ต้นข้าวโพดใช้เลี้ยงวัวได้แทนการเผา"
+  start:
+    en: "After the main-season harvest (December)"
+    th: "หลังเก็บเกี่ยวข้าวนาปี (ธันวาคม)"
+  need:
+    en:
+      - "Maize seed and fertiliser"
+      - "Irrigation for about 3 to 4 months"
+      - "A buyer contract (feed mill or cooperative)"
+    th:
+      - "เมล็ดพันธุ์ข้าวโพดและปุ๋ย"
+      - "น้ำชลประทานประมาณ 3–4 เดือน"
+      - "สัญญารับซื้อ (โรงงานอาหารสัตว์หรือสหกรณ์)"
+  labour:
+    en: "Making beds or furrows, and harvesting"
+    th: "ยกร่องหรือทำร่องน้ำ และเก็บเกี่ยว"
+  risks:
+    en:
+      - "Heavy paddy soil can stay too wet for maize"
+      - "Needs more money up front than mung bean"
+      - "Do not burn the maize stalks either — use them for feed or mulch"
+    th:
+      - "ดินนาที่เป็นดินเหนียวอาจแฉะเกินไปสำหรับข้าวโพด"
+      - "ต้องลงทุนมากกว่าถั่วเขียว"
+      - "อย่าเผาต้นข้าวโพดเช่นกัน — ใช้เลี้ยงสัตว์หรือคลุมดิน"
+  ask:
+    en:
+      - "Is there a maize-after-rice programme or buyer contract here?"
+      - "Will my field get enough water in the dry season?"
+    th:
+      - "ในพื้นที่มีโครงการข้าวโพดหลังนาหรือสัญญารับซื้อไหม"
+      - "แปลงของฉันจะได้น้ำพอในหน้าแล้งไหม"
+  hypothesis: Maize after rice cuts dry-season water use and has an established market; residue must also be kept unburned.
+  benefits: [Less water, Contract market]
+  gaps: [Field drainage, Contract availability]
+
+- id: rice_rice_ldd_decompose
+  calendar: [main, main, main, mulch, mulch, main, main, main, main, main, main, mulch]
+  added: []
+  residue: mulch
+  effort: 1
+  title:
+    en: "Keep two rice crops, but plough the straw in with the free LDD decomposer, or bale it"
+    th: "ทำนา 2 ครั้งเหมือนเดิม แต่ไถกลบฟางด้วยสารเร่ง พด.2 หรืออัดฟางขาย"
+  idea:
+    en: "The Land Development Department gives out a microbe starter (Super LDD 2) that rots straw in the field in a couple of weeks. Ploughing it in returns goodness to the soil, so you may need less fertiliser. Or bale the straw and sell it to cattle farms."
+    th: "กรมพัฒนาที่ดินแจกสารเร่งซุปเปอร์ พด.2 ที่ช่วยให้ฟางย่อยสลายในแปลงภายในไม่กี่สัปดาห์ การไถกลบช่วยคืนธาตุอาหารให้ดิน อาจใช้ปุ๋ยน้อยลง หรืออัดฟางเป็นก้อนขายให้ฟาร์มวัว"
+  start:
+    en: "Right after the next harvest"
+    th: "ทันทีหลังเก็บเกี่ยวรอบถัดไป"
+  need:
+    en:
+      - "Super LDD 2 starter (free from the Land Development station or the volunteer soil doctor)"
+      - "Water to keep the straw wet for about 2 weeks, and ploughing"
+    th:
+      - "สารเร่งซุปเปอร์ พด.2 (ขอรับฟรีที่สถานีพัฒนาที่ดินหรือหมอดินอาสา)"
+      - "น้ำให้ฟางชื้นประมาณ 2 สัปดาห์ และการไถ"
+  labour:
+    en: "Mixing and spraying once, then ploughing"
+    th: "ผสมและฉีดพ่น 1 ครั้ง แล้วไถ"
+  risks:
+    en:
+      - "Needs about 2 weeks before the next planting"
+      - "Straw that has not rotted can sour the water and hurt young rice"
+    th:
+      - "ต้องรอประมาณ 2 สัปดาห์ก่อนปลูกรอบใหม่"
+      - "ฟางที่ยังไม่ย่อยอาจทำให้น้ำเน่าและทำร้ายต้นข้าวอ่อน"
+  ask:
+    en:
+      - "Where is the nearest Land Development station or volunteer soil doctor?"
+      - "Is there a straw baling service or buyer nearby?"
+    th:
+      - "สถานีพัฒนาที่ดินหรือหมอดินอาสาที่ใกล้ที่สุดอยู่ที่ไหน"
+      - "ใกล้ๆ มีบริการอัดฟางหรือผู้รับซื้อฟางไหม"
+  hypothesis: LDD's free decomposer and straw baling let farmers keep double rice without burning.
+  benefits: [No burning, Keeps rice income, Returns nutrients]
+  gaps: [Turnaround time between crops, Baler availability]

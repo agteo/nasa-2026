@@ -9,7 +9,7 @@ window.I18N = {
   en: {
     _name: "English", _draft: false,
     assume_note: "The crop calendar and district locations are estimates that need local checking. Rain and soil wetness come from one NASA POWER point, averaged {y1}–{y2}.",
-    map_caption: "Fires seen from space, {years} (NASA VIIRS). Darker = more often. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
+    map_caption: "Fires on farmland and scrub seen from space, {years} (NASA VIIRS; forest fires not shown). Darker = more often. Ring = 10 km around your place.", map_hint: "Tap a place to choose it.",
     hero_eyebrow: "NASA satellite data for your farm", hero_title: "Plan next season without burning", hero_body: "See what satellites saw on farms near you, and get one practical change to try.", nav_place: "Place", nav_farm: "Farm", nav_goals: "Goals", nav_plan: "Plan", draft_short: "", plan_for: "Your plan for {place}",
     tagline: "See what your field does through the year, and one change you could try.",
     language: "Language",
@@ -31,14 +31,14 @@ window.I18N = {
     goals: { no_burn: "No smoke", soil_n: "Less fertiliser to buy", cover: "Keep soil from washing away",
              low_risk: "Safe to try", quick_income: "Money soon", forage: "Feed for animals" },
     year_title: "Your year now",
-    row_rain: "Rain", row_fire: "Fire seen from space", row_field: "Your field",
+    row_rain: "Rain", row_fire: "Farm fire seen from space", row_field: "Your field",
     rain_key: "Bigger drop = more rain",
     fire_key: "Dot = fire seen in that month in most years",
-    fire_sentence: "Fire was seen within {km} km of {place} in {month} in {n} of the last {total} years.",
+    fire_sentence: "Fire on farmland or scrub was seen within {km} km of {place} in {month} in {n} of the last {total} years.",
     fire_last: "Last seen: {date}.",
-    fire_none: "No fire was seen within {km} km of {place} in {years}.",
+    fire_none: "No fire on farmland or scrub was seen within {km} km of {place} in {years}.",
     fire_missing: "Satellite fire data for this area is not loaded yet.",
-    sat_limits: "The satellite passes about twice a day. It misses small fires and cannot tell whose fire it is.",
+    sat_limits: "Only fires on farmland, scrub or swamp land are counted; forest fires are left out. The satellite passes about twice a day, misses small fires and cannot tell whose fire it is.",
     dry_usual: "Usually dry (under {mm} mm of rain): {months}.",
     dry_none: "In a normal year it rains every month.",
     dry_year: "In dry years ({years}) it is also dry in: {months}.",
@@ -85,7 +85,7 @@ window.I18N = {
   th: {
     _name: "ไทย", _draft: true,
     assume_note: "ปฏิทินการปลูกและตำแหน่งอำเภอเป็นค่าประมาณที่ต้องตรวจสอบในพื้นที่ ข้อมูลฝนและความชื้นดินมาจากจุด NASA POWER จุดเดียว เฉลี่ยปี {y1}–{y2}",
-    map_caption: "จุดความร้อนจากดาวเทียม {years} (NASA VIIRS) สีเข้ม = พบบ่อย วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
+    map_caption: "ไฟบนพื้นที่เกษตรและป่าละเมาะที่ดาวเทียมเห็น {years} (NASA VIIRS ไม่แสดงไฟป่า) สีเข้ม = พบบ่อย วงกลม = รัศมี 10 กม. รอบพื้นที่ของคุณ", map_hint: "แตะชื่อพื้นที่เพื่อเลือก",
     hero_eyebrow: "ข้อมูลดาวเทียม NASA สำหรับแปลงของคุณ", hero_title: "วางแผนฤดูหน้าโดยไม่ต้องเผา", hero_body: "ดูว่าดาวเทียมเห็นอะไรในแปลงใกล้บ้านคุณ และรับข้อเสนอหนึ่งข้อที่ลองทำได้จริง", nav_place: "พื้นที่", nav_farm: "แปลง", nav_goals: "เป้าหมาย", nav_plan: "แผน", draft_short: "คำแปลฉบับร่าง", plan_for: "แผนสำหรับ{place}",
     tagline: "ดูว่าแปลงของคุณเป็นอย่างไรตลอดปี และสิ่งหนึ่งที่ลองเปลี่ยนได้",
     language: "ภาษา",
@@ -107,14 +107,14 @@ window.I18N = {
     goals: { no_burn: "ไม่มีควัน", soil_n: "ซื้อปุ๋ยน้อยลง", cover: "กันดินถูกชะล้าง",
              low_risk: "ลองได้โดยเสี่ยงน้อย", quick_income: "มีรายได้เร็ว", forage: "มีอาหารสัตว์" },
     year_title: "หนึ่งปีของแปลงคุณตอนนี้",
-    row_rain: "ฝน", row_fire: "จุดความร้อนจากดาวเทียม", row_field: "แปลงของคุณ",
+    row_rain: "ฝน", row_fire: "ไฟในพื้นที่เกษตรจากดาวเทียม", row_field: "แปลงของคุณ",
     rain_key: "หยดใหญ่ = ฝนมาก",
     fire_key: "จุด = พบไฟในเดือนนั้นเกือบทุกปี",
-    fire_sentence: "พบจุดความร้อนในรัศมี {km} กม. จาก{place} ในเดือน{month} {n} ปี จาก {total} ปีที่ผ่านมา",
+    fire_sentence: "พบไฟบนพื้นที่เกษตรหรือป่าละเมาะในรัศมี {km} กม. จาก{place} ในเดือน{month} {n} ปี จาก {total} ปีที่ผ่านมา",
     fire_last: "พบล่าสุด: {date}",
-    fire_none: "ไม่พบจุดความร้อนในรัศมี {km} กม. จาก{place} ในช่วง {years}",
+    fire_none: "ไม่พบไฟบนพื้นที่เกษตรหรือป่าละเมาะในรัศมี {km} กม. จาก{place} ในช่วง {years}",
     fire_missing: "ยังไม่ได้โหลดข้อมูลไฟจากดาวเทียมของพื้นที่นี้",
-    sat_limits: "ดาวเทียมผ่านประมาณวันละ 2 ครั้ง อาจไม่เห็นไฟขนาดเล็ก และบอกไม่ได้ว่าเป็นไฟของใคร",
+    sat_limits: "นับเฉพาะไฟบนพื้นที่เกษตร ป่าละเมาะ หรือพื้นที่ชุ่มน้ำ ไม่นับไฟป่า ดาวเทียมผ่านประมาณวันละ 2 ครั้ง อาจไม่เห็นไฟขนาดเล็ก และบอกไม่ได้ว่าเป็นไฟของใคร",
     dry_usual: "ปกติแล้ง (ฝนน้อยกว่า {mm} มม.): {months}",
     dry_none: "ปีปกติมีฝนทุกเดือน",
     dry_year: "ในปีแล้ง ({years}) จะแล้งเพิ่มในเดือน: {months}",
@@ -161,7 +161,7 @@ window.I18N = {
   id: {
     _name: "Bahasa Indonesia", _draft: true,
     assume_note: "Kalender tanam dan lokasi kecamatan adalah perkiraan yang perlu dicek di lapangan. Data hujan dan kelembapan tanah dari satu titik NASA POWER, rata-rata {y1}–{y2}.",
-    map_caption: "Titik api dari satelit, {years} (NASA VIIRS). Makin gelap = makin sering. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
+    map_caption: "Api di lahan pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditampilkan). Makin gelap = makin sering. Lingkaran = 10 km di sekitar lokasi Anda.", map_hint: "Ketuk nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk lahan Anda", hero_title: "Rencanakan musim depan tanpa membakar", hero_body: "Lihat apa yang terlihat satelit di lahan dekat Anda, dan dapatkan satu perubahan yang bisa dicoba.", nav_place: "Lokasi", nav_farm: "Lahan", nav_goals: "Tujuan", nav_plan: "Rencana", draft_short: "Terjemahan draf", plan_for: "Rencana untuk {place}",
     tagline: "Lihat keadaan lahan Anda sepanjang tahun, dan satu perubahan yang bisa dicoba.",
     language: "Bahasa",
@@ -183,14 +183,14 @@ window.I18N = {
     goals: { no_burn: "Tanpa asap", soil_n: "Lebih hemat pupuk", cover: "Menjaga gambut dan tanah",
              low_risk: "Aman untuk dicoba", quick_income: "Cepat menghasilkan", forage: "Pakan ternak" },
     year_title: "Setahun lahan Anda sekarang",
-    row_rain: "Hujan", row_fire: "Api terlihat dari satelit", row_field: "Lahan Anda",
+    row_rain: "Hujan", row_fire: "Api di lahan pertanian dari satelit", row_field: "Lahan Anda",
     rain_key: "Tetes besar = hujan banyak",
     fire_key: "Titik = api terlihat di bulan itu hampir setiap tahun",
-    fire_sentence: "Titik api terlihat dalam {km} km dari {place} pada bulan {month} di {n} dari {total} tahun terakhir.",
+    fire_sentence: "Api di lahan pertanian atau semak terlihat dalam {km} km dari {place} pada bulan {month} di {n} dari {total} tahun terakhir.",
     fire_last: "Terakhir terlihat: {date}.",
-    fire_none: "Tidak ada titik api dalam {km} km dari {place} pada {years}.",
+    fire_none: "Tidak ada api di lahan pertanian atau semak dalam {km} km dari {place} pada {years}.",
     fire_missing: "Data titik api satelit untuk wilayah ini belum dimuat.",
-    sat_limits: "Satelit lewat sekitar dua kali sehari. Api kecil bisa tidak terlihat, dan satelit tidak tahu api itu milik siapa.",
+    sat_limits: "Hanya api di lahan pertanian, semak, atau rawa yang dihitung; kebakaran hutan tidak dihitung. Satelit lewat sekitar dua kali sehari, bisa melewatkan api kecil, dan tidak tahu api itu milik siapa.",
     dry_usual: "Biasanya kering (hujan kurang dari {mm} mm): {months}.",
     dry_none: "Pada tahun biasa, hujan turun setiap bulan.",
     dry_year: "Pada tahun kering ({years}) bulan ini juga kering: {months}.",
@@ -237,7 +237,7 @@ window.I18N = {
   ms: {
     _name: "Bahasa Melayu", _draft: true,
     assume_note: "Kalendar tanaman dan lokasi daerah adalah anggaran yang perlu disemak di lapangan. Data hujan dan kelembapan tanah daripada satu titik NASA POWER, purata {y1}–{y2}.",
-    map_caption: "Titik panas dari satelit, {years} (NASA VIIRS). Lebih gelap = lebih kerap. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
+    map_caption: "Api di tanah pertanian dan semak dari satelit, {years} (NASA VIIRS; kebakaran hutan tidak ditunjukkan). Lebih gelap = lebih kerap. Bulatan = 10 km di sekitar lokasi anda.", map_hint: "Ketik nama tempat untuk memilih.",
     hero_eyebrow: "Data satelit NASA untuk ladang anda", hero_title: "Rancang musim depan tanpa membakar", hero_body: "Lihat apa yang dikesan satelit di ladang berhampiran anda, dan dapatkan satu perubahan yang boleh dicuba.", nav_place: "Lokasi", nav_farm: "Ladang", nav_goals: "Matlamat", nav_plan: "Pelan", draft_short: "Terjemahan draf", plan_for: "Pelan untuk {place}",
     tagline: "Lihat keadaan bendang anda sepanjang tahun, dan satu perubahan yang boleh dicuba.",
     language: "Bahasa",
@@ -259,14 +259,14 @@ window.I18N = {
     goals: { no_burn: "Tiada asap", soil_n: "Kurang beli baja", cover: "Jaga tanah",
              low_risk: "Selamat untuk dicuba", quick_income: "Cepat dapat duit", forage: "Makanan ternakan" },
     year_title: "Setahun bendang anda sekarang",
-    row_rain: "Hujan", row_fire: "Api dilihat dari satelit", row_field: "Bendang anda",
+    row_rain: "Hujan", row_fire: "Api ladang dari satelit", row_field: "Bendang anda",
     rain_key: "Titisan besar = banyak hujan",
     fire_key: "Titik = api dilihat pada bulan itu hampir setiap tahun",
-    fire_sentence: "Titik panas dilihat dalam {km} km dari {place} pada bulan {month} dalam {n} daripada {total} tahun lepas.",
+    fire_sentence: "Api di tanah pertanian atau semak dikesan dalam {km} km dari {place} pada bulan {month} dalam {n} daripada {total} tahun lepas.",
     fire_last: "Kali terakhir dilihat: {date}.",
-    fire_none: "Tiada titik panas dalam {km} km dari {place} pada {years}.",
+    fire_none: "Tiada api di tanah pertanian atau semak dalam {km} km dari {place} pada {years}.",
     fire_missing: "Data titik panas satelit untuk kawasan ini belum dimuatkan.",
-    sat_limits: "Satelit lalu kira-kira dua kali sehari. Api kecil mungkin tidak dikesan, dan satelit tidak tahu api itu milik siapa.",
+    sat_limits: "Hanya api di tanah pertanian, semak atau paya yang dikira; kebakaran hutan tidak dikira. Satelit lalu kira-kira dua kali sehari, mungkin terlepas api kecil, dan tidak tahu api itu milik siapa.",
     dry_usual: "Biasanya kering (hujan kurang {mm} mm): {months}.",
     dry_none: "Pada tahun biasa, hujan turun setiap bulan.",
     dry_year: "Pada tahun kering ({years}) bulan ini juga kering: {months}.",
@@ -927,6 +927,114 @@ window.I18N_REGION = {
     "th": "ท่านเลี้ยงวัวหรือแพะไหม",
     "id": "Apakah Anda memelihara sapi atau kambing?",
     "ms": "Adakah anda membela lembu atau kambing?",
+    "o": {
+     "yes": {
+      "en": "Yes",
+      "th": "ใช่",
+      "id": "Ya",
+      "ms": "Ya"
+     },
+     "no": {
+      "en": "No",
+      "th": "ไม่ใช่",
+      "id": "Tidak",
+      "ms": "Tidak"
+     }
+    }
+   }
+  }
+ },
+ "nakhon_sawan": {
+  "area": {
+   "en": "Nakhon Sawan, central Thailand",
+   "th": "จังหวัดนครสวรรค์",
+   "id": "Nakhon Sawan, Thailand tengah",
+   "ms": "Nakhon Sawan, Thailand tengah"
+  },
+  "system": {
+   "en": "Irrigated rice on the central plains",
+   "th": "นาข้าวเขตชลประทานในที่ราบภาคกลาง",
+   "id": "Padi beririgasi di dataran tengah",
+   "ms": "Padi berpengairan di dataran tengah"
+  },
+  "q": {
+   "residue": {
+    "en": "After harvest, what do you usually do with the straw and stubble?",
+    "th": "หลังเก็บเกี่ยว ท่านจัดการฟางและตอซังอย่างไร",
+    "id": "Setelah panen, jerami dan tunggulnya biasanya diapakan?",
+    "ms": "Selepas menuai, jerami dan tunggul biasanya dibuat apa?",
+    "o": {
+     "burn": {
+      "en": "Burn it",
+      "th": "เผา",
+      "id": "Dibakar",
+      "ms": "Dibakar"
+     },
+     "plough": {
+      "en": "Plough it in",
+      "th": "ไถกลบ",
+      "id": "Dibenamkan ke tanah",
+      "ms": "Dibajak masuk"
+     },
+     "bale": {
+      "en": "Bale it or someone collects it",
+      "th": "อัดเป็นก้อน หรือมีคนมาเก็บ",
+      "id": "Dibal atau diambil orang",
+      "ms": "Dibal atau dikutip orang"
+     },
+     "leave": {
+      "en": "Leave it",
+      "th": "ทิ้งไว้",
+      "id": "Dibiarkan",
+      "ms": "Dibiarkan"
+     }
+    }
+   },
+   "drains": {
+    "en": "After harvest, does your field dry out?",
+    "th": "หลังเก็บเกี่ยว แปลงนาของท่านแห้งไหม",
+    "id": "Setelah panen, apakah sawah Anda kering?",
+    "ms": "Selepas menuai, adakah bendang anda kering?",
+    "o": {
+     "yes": {
+      "en": "Yes, it dries",
+      "th": "แห้ง",
+      "id": "Ya, kering",
+      "ms": "Ya, kering"
+     },
+     "no": {
+      "en": "No, it stays wet",
+      "th": "ไม่แห้ง ยังเปียกอยู่",
+      "id": "Tidak, tetap basah",
+      "ms": "Tidak, kekal basah"
+     }
+    }
+   },
+   "water": {
+    "en": "Do you get irrigation water in the dry season?",
+    "th": "หน้าแล้ง ท่านได้น้ำชลประทานไหม",
+    "id": "Apakah Anda mendapat air irigasi di musim kemarau?",
+    "ms": "Adakah anda mendapat air pengairan pada musim kemarau?",
+    "o": {
+     "rain": {
+      "en": "No, rain only",
+      "th": "ไม่ได้ ใช้น้ำฝนอย่างเดียว",
+      "id": "Tidak, hanya air hujan",
+      "ms": "Tidak, air hujan sahaja"
+     },
+     "some": {
+      "en": "Yes, some water",
+      "th": "ได้บ้าง",
+      "id": "Ya, ada sedikit air",
+      "ms": "Ya, ada sedikit air"
+     }
+    }
+   },
+   "animals": {
+    "en": "Do you keep cattle or buffalo?",
+    "th": "ท่านเลี้ยงวัวหรือควายไหม",
+    "id": "Apakah Anda memelihara sapi atau kerbau?",
+    "ms": "Adakah anda membela lembu atau kerbau?",
     "o": {
      "yes": {
       "en": "Yes",

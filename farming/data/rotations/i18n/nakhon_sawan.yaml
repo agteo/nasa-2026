@@ -1,0 +1,83 @@
+# Extra languages for data/rotations/nakhon_sawan.yaml (Indonesian, Malay). DRAFT AI translations — need native review.
+rice_rice_burn_th:
+  title:
+    id: "Padi dua kali setahun, jerami dan tunggul dibakar setelah panen"
+    ms: "Padi dua kali setahun, jerami dan tunggul dibakar selepas menuai"
+  idea:
+    id: "Cara yang biasa di lahan beririgasi. Jerami dan tunggul dibakar setelah setiap panen agar sawah cepat siap untuk tanam berikutnya."
+    ms: "Cara biasa di tanah berpengairan. Jerami dan tunggul dibakar selepas setiap tuaian supaya bendang cepat sedia untuk tanaman seterusnya."
+  why_people:
+    id: ["Cara tercepat menyiapkan sawah", "Tanpa biaya tambahan"]
+    ms: ["Cara paling cepat menyediakan bendang", "Tiada kos tambahan"]
+  risks:
+    id: ["Asap dan PM2.5 sampai ke kota dan Bangkok", "Membakar membuang nitrogen, kalium, dan bahan organik dalam jerami", "Pembakaran bisa dilarang di musim kemarau, dan beberapa bantuan mungkin mensyaratkan tidak membakar — tanyakan ke kantor pertanian", "Padi sepanjang tahun membuat hama dan penyakit menumpuk"]
+    ms: ["Asap dan PM2.5 sampai ke bandar dan Bangkok", "Pembakaran membazirkan nitrogen, kalium dan bahan organik dalam jerami", "Pembakaran mungkin dilarang pada musim kemarau, dan sesetengah bantuan mungkin mensyaratkan tiada pembakaran — tanya pejabat pertanian", "Padi sepanjang tahun menyebabkan perosak dan penyakit berkumpul"]
+
+rice_mungbean_after_rice:
+  title:
+    id: "Kacang hijau setelah padi musim utama, tunggul dibiarkan sebagai mulsa"
+    ms: "Kacang hijau selepas padi musim utama, tunggul ditinggalkan sebagai sungkupan"
+  idea:
+    id: "Setelah panen padi musim utama, tanam kacang hijau di antara tunggul sebagai pengganti padi kedua. Butuh sekitar 2 bulan dan jauh lebih sedikit air daripada padi, menyuburkan tanah, dan laku dijual."
+    ms: "Selepas menuai padi musim utama, tanam kacang hijau di celah tunggul sebagai ganti padi kedua. Ia mengambil masa kira-kira 2 bulan dan jauh kurang air daripada padi, menyuburkan tanah, dan mudah dijual."
+  start:
+    id: "Segera setelah panen musim utama (akhir November sampai Desember)"
+    ms: "Sejurus selepas tuaian musim utama (akhir November hingga Disember)"
+  need:
+    id: ["Benih kacang hijau (tanyakan varietas dari Departemen Pertanian)", "Sedikit air irigasi jika tanah mengering"]
+    ms: ["Benih kacang hijau (tanya varieti Jabatan Pertanian)", "Sedikit air pengairan jika tanah kering"]
+  labour:
+    id: "Menanam dan panen kedua"
+    ms: "Menanam dan tuaian kedua"
+  risks:
+    id: ["Sawah yang tergenang bisa membuat kacang busuk — hanya untuk lahan yang cepat kering", "Harga kacang hijau naik turun", "Tunggul kering bisa terbakar dari api tetangga — buat sekat bakar"]
+    ms: ["Bendang yang bertakung boleh mereputkan kacang — hanya untuk tanah yang cepat kering", "Harga kacang hijau naik turun", "Tunggul kering boleh terbakar daripada api jiran — buat penghadang api"]
+  ask:
+    id: ["Apakah ada program kacang hijau setelah padi dengan bantuan benih?", "Siapa yang membeli kacang hijau di kecamatan saya?"]
+    ms: ["Adakah program kacang hijau selepas padi dengan bantuan benih?", "Siapa yang membeli kacang hijau di daerah saya?"]
+
+rice_maize_after_rice:
+  title:
+    id: "Jagung setelah padi musim utama, dijual ke pabrik pakan"
+    ms: "Jagung selepas padi musim utama, dijual kepada kilang makanan ternakan"
+  idea:
+    id: "Tanam jagung pakan setelah padi musim utama sebagai pengganti padi luar musim. Airnya sekitar sepertiga dari padi dan pembelinya sudah ada. Batangnya bisa jadi pakan sapi, tidak dibakar."
+    ms: "Tanam jagung makanan ternakan selepas padi musim utama sebagai ganti padi luar musim. Ia menggunakan kira-kira satu pertiga air padi dan pembelinya sudah ada. Batangnya boleh jadi makanan lembu, bukan dibakar."
+  start:
+    id: "Setelah panen musim utama (Desember)"
+    ms: "Selepas tuaian musim utama (Disember)"
+  need:
+    id: ["Benih jagung dan pupuk", "Air irigasi sekitar 3 sampai 4 bulan", "Kontrak pembeli (pabrik pakan atau koperasi)"]
+    ms: ["Benih jagung dan baja", "Air pengairan kira-kira 3 hingga 4 bulan", "Kontrak pembeli (kilang makanan ternakan atau koperasi)"]
+  labour:
+    id: "Membuat bedengan atau alur, dan panen"
+    ms: "Membuat batas atau alur, dan menuai"
+  risks:
+    id: ["Tanah sawah yang berat bisa terlalu basah untuk jagung", "Butuh modal awal lebih besar daripada kacang hijau", "Batang jagung juga jangan dibakar — jadikan pakan atau mulsa"]
+    ms: ["Tanah bendang yang berat mungkin terlalu basah untuk jagung", "Memerlukan modal awal lebih besar daripada kacang hijau", "Jangan bakar batang jagung juga — jadikan makanan ternakan atau sungkupan"]
+  ask:
+    id: ["Apakah ada program jagung setelah padi atau kontrak pembeli di sini?", "Apakah sawah saya cukup air di musim kemarau?"]
+    ms: ["Adakah program jagung selepas padi atau kontrak pembeli di sini?", "Adakah bendang saya cukup air pada musim kemarau?"]
+
+rice_rice_ldd_decompose:
+  title:
+    id: "Tetap padi dua kali, tetapi benamkan jerami dengan dekomposer gratis dari LDD, atau dibal"
+    ms: "Kekal padi dua kali, tetapi bajak masuk jerami dengan bahan pereput percuma LDD, atau dibal"
+  idea:
+    id: "Departemen Pengembangan Lahan Thailand (LDD) membagikan starter mikroba (Super LDD 2) yang membuat jerami lapuk di sawah dalam beberapa minggu. Membenamkannya mengembalikan unsur hara ke tanah, jadi pupuk mungkin bisa dikurangi. Atau jerami dibal dan dijual ke peternakan sapi."
+    ms: "Jabatan Pembangunan Tanah Thailand (LDD) memberi pemula mikrob (Super LDD 2) yang mereputkan jerami di bendang dalam beberapa minggu. Membajaknya masuk memulangkan zat ke tanah, jadi mungkin kurang baja diperlukan. Atau jerami dibal dan dijual kepada ladang lembu."
+  start:
+    id: "Segera setelah panen berikutnya"
+    ms: "Sejurus selepas tuaian seterusnya"
+  need:
+    id: ["Starter Super LDD 2 (gratis dari stasiun LDD atau relawan 'dokter tanah')", "Air agar jerami tetap basah sekitar 2 minggu, dan pembajakan"]
+    ms: ["Pemula Super LDD 2 (percuma dari stesen LDD atau sukarelawan 'doktor tanah')", "Air supaya jerami kekal basah kira-kira 2 minggu, dan membajak"]
+  labour:
+    id: "Mencampur dan menyemprot sekali, lalu membajak"
+    ms: "Mencampur dan menyembur sekali, kemudian membajak"
+  risks:
+    id: ["Butuh sekitar 2 minggu sebelum tanam berikutnya", "Jerami yang belum lapuk bisa membuat air busuk dan merusak padi muda"]
+    ms: ["Perlu kira-kira 2 minggu sebelum menanam semula", "Jerami yang belum reput boleh merosakkan air dan anak padi"]
+  ask:
+    id: ["Di mana stasiun LDD atau relawan dokter tanah terdekat?", "Apakah ada jasa pengebal jerami atau pembeli di dekat sini?"]
+    ms: ["Di mana stesen LDD atau sukarelawan doktor tanah terdekat?", "Adakah perkhidmatan pembal jerami atau pembeli berhampiran?"]

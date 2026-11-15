@@ -1,4 +1,6 @@
-"""Screen Indonesia for the districts (kabupaten) where farm-linked burning is highest.
+"""Screen a country (default Indonesia) for the districts/provinces where farm-linked burning is highest.
+
+    python pipeline/screen_indonesia.py --iso THA --adm ADM1 --years 2023 2024
 
 Usage:
     set -a; source .env; set +a
@@ -39,19 +41,24 @@ from fetch_firms import fetch  # noqa: E402  (5-day chunks, retries, waits out t
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/screen"
-IDN_BBOX = {"west": 95.0, "south": -11.0, "east": 141.0, "north": 6.0}
+COUNTRIES = {  # bounding boxes for the FIRMS area query
+    "IDN": {"west": 95.0, "south": -11.0, "east": 141.0, "north": 6.0},
+    "THA": {"west": 97.3, "south": 5.6, "east": 105.7, "north": 20.5},
+    "MYS": {"west": 99.6, "south": 0.8, "east": 119.3, "north": 7.4},
+}
+IDN_BBOX = COUNTRIES["IDN"]
 CELL = 0.1
 WC_URL = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif"
 WC_PX = 1125   # pixels per 3° tile side when reading (~267 m)
 GROUP = {10: "tree", 20: "shrub_grass", 30: "shrub_grass", 40: "cropland", 90: "wetland", 95: "wetland"}
-GB_API = "https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/"
+GB_API = "https://www.geoboundaries.org/api/current/gbOpen/{iso}/{adm}/"
 
 
-def firms_year(key: str, year: int) -> list[dict]:
-    f = RAW / f"firms_idn_{year}.csv"
+def firms_year(key: str, year: int, iso: str = "IDN") -> list[dict]:
+    f = RAW / f"firms_{iso.lower()}_{year}.csv"
     if f.exists():
         return list(csv.DictReader(f.open()))
-    rows = fetch(key, "VIIRS_SNPP_SP", IDN_BBOX, date(year, 1, 1), date(year, 12, 31))
+    rows = fetch(key, "VIIRS_SNPP_SP", COUNTRIES[iso], date(year, 1, 1), date(year, 12, 31))
     f.parent.mkdir(parents=True, exist_ok=True)
     with f.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
@@ -95,11 +102,11 @@ def landcover(lat: float, lon: float, cache: dict) -> int:
     return int(a[row, col])
 
 
-def districts() -> list[dict]:
-    f = RAW / "idn_adm2.geojson"
+def districts(iso: str = "IDN", adm: str = "ADM2") -> list[dict]:
+    f = RAW / ("idn_adm2.geojson" if (iso, adm) == ("IDN", "ADM2") else f"{iso.lower()}_{adm.lower()}.geojson")
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
-        meta = requests.get(GB_API, timeout=60).json()
+        meta = requests.get(GB_API.format(iso=iso, adm=adm), timeout=60).json()
         url = meta["simplifiedGeometryGeoJSON"]
         f.write_bytes(requests.get(url, timeout=300).content)
     gj = json.loads(f.read_text())
@@ -140,18 +147,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", type=int, nargs="+", default=[2019, 2022, 2023])
     ap.add_argument("--top", type=int, default=20)
+    ap.add_argument("--iso", default="IDN", choices=sorted(COUNTRIES))
+    ap.add_argument("--adm", default="ADM2", help="geoBoundaries level: ADM1 = provinces, ADM2 = districts")
     args = ap.parse_args()
     key = os.environ.get("FIRMS_MAP_KEY")
     if not key:
         raise SystemExit("Set FIRMS_MAP_KEY.")
 
-    ds = districts()
+    ds = districts(args.iso, args.adm)
     print(f"{len(ds)} districts loaded", flush=True)
     wc_cache: dict = {}
     # cell -> year -> group -> count
     cells = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
     for y in args.years:
-        rows = firms_year(key, y)
+        rows = firms_year(key, y, args.iso)
         kept = 0
         for r in rows:
             if r.get("type") not in (None, "", "0") or r.get("confidence") == "l":
@@ -172,7 +181,7 @@ def main() -> None:
             for g, n in gs.items():
                 dist[name][y][g] += n
 
-    out = ROOT / "data/processed/screen_idn_districts.csv"
+    out = ROOT / "data/processed" / ("screen_idn_districts.csv" if (args.iso, args.adm) == ("IDN", "ADM2") else f"screen_{args.iso.lower()}_{args.adm.lower()}.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for name, by_year in dist.items():

@@ -1,0 +1,271 @@
+{
+  "id": "nakhon_sawan",
+  "name": "Nakhon Sawan, central Thailand",
+  "country": "Thailand",
+  "language": "th",
+  "system": "Irrigated lowland rice on the central plains",
+  "burn_practice": "Burning rice straw and stubble after harvest",
+  "note": "Approximate bounding box of Nakhon Sawan province. Chosen by the Thailand province screen (most cropland fire in 2023–24).",
+  "places_note": "Approximate district (amphoe) centre coordinates (hand-entered, ±5 km). Verify before real use.",
+  "bbox": {
+    "west": 99.3,
+    "south": 15.0,
+    "east": 100.9,
+    "north": 16.2
+  },
+  "timezone": "Asia/Bangkok",
+  "baseline_rotation": "rice_rice_burn_th",
+  "rotations_file": "data/rotations/nakhon_sawan.yaml",
+  "points": [
+    {
+      "id": "ns_center",
+      "label": "Nakhon Sawan rice plain (approx., placeholder)",
+      "lat": 15.85,
+      "lon": 100.15
+    }
+  ],
+  "crop_calendar": {
+    "main_crop": "rice",
+    "note": "ASSUMPTION — main-season rice Jun–Nov, off-season rice Dec–Mar where water allows; straw burned after each harvest. Verify with the provincial agriculture office.",
+    "plant_month": 6,
+    "harvest_month": 11,
+    "harvest_day": 15
+  },
+  "map_center": {
+    "lat": 15.7,
+    "lon": 100.1,
+    "zoom": 9
+  },
+  "places": [
+    {
+      "id": "mueang",
+      "name": {
+        "en": "Mueang Nakhon Sawan",
+        "th": "เมืองนครสวรรค์"
+      },
+      "lat": 15.7,
+      "lon": 100.12
+    },
+    {
+      "id": "chum_saeng",
+      "name": {
+        "en": "Chum Saeng",
+        "th": "ชุมแสง"
+      },
+      "lat": 15.9,
+      "lon": 100.31
+    },
+    {
+      "id": "kao_liao",
+      "name": {
+        "en": "Kao Liao",
+        "th": "เก้าเลี้ยว"
+      },
+      "lat": 15.85,
+      "lon": 100.07
+    },
+    {
+      "id": "banphot_phisai",
+      "name": {
+        "en": "Banphot Phisai",
+        "th": "บรรพตพิสัย"
+      },
+      "lat": 15.98,
+      "lon": 99.98
+    },
+    {
+      "id": "nong_bua",
+      "name": {
+        "en": "Nong Bua",
+        "th": "หนองบัว"
+      },
+      "lat": 15.86,
+      "lon": 100.59
+    },
+    {
+      "id": "tha_tako",
+      "name": {
+        "en": "Tha Tako",
+        "th": "ท่าตะโก"
+      },
+      "lat": 15.64,
+      "lon": 100.49
+    },
+    {
+      "id": "phayuha_khiri",
+      "name": {
+        "en": "Phayuha Khiri",
+        "th": "พยุหะคีรี"
+      },
+      "lat": 15.45,
+      "lon": 100.14
+    },
+    {
+      "id": "takhli",
+      "name": {
+        "en": "Takhli",
+        "th": "ตาคลี"
+      },
+      "lat": 15.26,
+      "lon": 100.34
+    },
+    {
+      "id": "tak_fa",
+      "name": {
+        "en": "Tak Fa",
+        "th": "ตากฟ้า"
+      },
+      "lat": 15.35,
+      "lon": 100.48
+    },
+    {
+      "id": "phai_sali",
+      "name": {
+        "en": "Phai Sali",
+        "th": "ไพศาลี"
+      },
+      "lat": 15.6,
+      "lon": 100.65
+    },
+    {
+      "id": "krok_phra",
+      "name": {
+        "en": "Krok Phra",
+        "th": "โกรกพระ"
+      },
+      "lat": 15.57,
+      "lon": 100.07
+    },
+    {
+      "id": "lat_yao",
+      "name": {
+        "en": "Lat Yao",
+        "th": "ลาดยาว"
+      },
+      "lat": 15.75,
+      "lon": 99.79
+    },
+    {
+      "id": "mae_wong",
+      "name": {
+        "en": "Mae Wong",
+        "th": "แม่วงก์"
+      },
+      "lat": 15.75,
+      "lon": 99.53
+    }
+  ],
+  "goals": [
+    "no_burn",
+    "soil_n",
+    "low_risk",
+    "quick_income",
+    "forage"
+  ],
+  "questions": [
+    {
+      "id": "residue",
+      "default": "burn",
+      "options": [
+        {
+          "v": "burn",
+          "effects": []
+        },
+        {
+          "v": "plough",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "bale",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        },
+        {
+          "v": "leave",
+          "effects": [
+            {
+              "type": "no_burn_now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drains",
+      "default": "yes",
+      "options": [
+        {
+          "v": "yes",
+          "effects": []
+        },
+        {
+          "v": "no",
+          "effects": [
+            {
+              "type": "block",
+              "rotation": "rice_maize_after_rice",
+              "reason": "no_drainage"
+            },
+            {
+              "type": "block",
+              "rotation": "rice_mungbean_after_rice",
+              "reason": "no_drainage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "default": "some",
+      "options": [
+        {
+          "v": "rain",
+          "effects": []
+        },
+        {
+          "v": "some",
+          "effects": [
+            {
+              "type": "window_bonus",
+              "days": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "default": "no",
+      "options": [
+        {
+          "v": "yes",
+          "effects": [
+            {
+              "type": "weight_min",
+              "criterion": "forage",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "v": "no",
+          "effects": [
+            {
+              "type": "weight_max",
+              "criterion": "forage",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

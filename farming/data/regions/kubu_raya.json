@@ -197,5 +197,10 @@
         }
       ]
     }
+  ],
+  "farm_landcover": [
+    "cropland",
+    "shrub_grass",
+    "wetland"
   ]
 }

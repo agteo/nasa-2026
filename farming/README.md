@@ -36,7 +36,7 @@ The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa 
 
 | Region | Farming system | How it burns | Why it's included |
 |---|---|---|---|
-| 🇹🇭 **Nan**, northern Thailand | Feed maize on steep hillsides | Stalks burned Feb–Apr before planting | Typical upland-maize burning and a cause of northern Thai haze |
+| 🇹🇭 **Nakhon Sawan**, central Thailand | Irrigated lowland rice (two crops a year) | Straw and stubble burned after each harvest | **#1** of 77 Thai provinces for fire on cropland in 2023–24 (our screen) |
 | 🇲🇾 **MADA rice area**, Kedah & Perlis | Two irrigated rice crops a year | Straw burned between seasons (fire peaks Feb–Mar) | Malaysia's main rice area; straw burning near towns |
 | 🇮🇩 **Pulang Pisau**, Central Kalimantan | Rice and food crops on peat | Land cleared with fire; huge peat fires in El Niño years | **#1** in Indonesia for farm-linked fire (our screen) |
 | 🇮🇩 **Ogan Komering Ilir (OKI)**, South Sumatra | Swamp rice (*sonor* / *padi lebak*) | Dry swamp burned to plant rice in drought years | **#2**, and the most fire on cropland of any district |
@@ -44,7 +44,7 @@ The interface is available in **English, ไทย, Bahasa Indonesia and Bahasa 
 | 🇮🇩 **Sumbawa, Dompu & Bima**, West Nusa Tenggara | Rain-fed maize on dry hillsides, with cattle | Stalks and slopes burned Aug–Oct | The most every-year burning on cropland in Indonesia |
 
 Each region offers its current practice plus three alternatives. Examples:
-- relay-sown beans or pigeon pea with maize
+- mung bean or maize after rice
 - straw baling or decomposer instead of burning
 - no-burn land preparation with lime or compost
 - rice with fish or ducks
@@ -52,7 +52,10 @@ Each region offers its current practice plus three alternatives. Examples:
 - hedgerows and tree crops on steep slopes
 - peat-restoration programmes
 
-### How the Indonesian regions were chosen
+### How the regions were chosen
+**Thailand:** the same screen was run on all 77 provinces for 2023–24 (`--iso THA --adm ADM1`, results in `data/processed/screen_tha_adm1.csv`). Nakhon Sawan had the most fire on cropland (4,102 detections, 70% of its fire). It replaced our first pick, Nan, where 70–90% of burning-season fire falls on tree cover and cropland fire has fallen from 482 detections in 2015 to 76 in 2025 (`pipeline/check_burning.py`).
+
+**Indonesia:**
 `pipeline/screen_indonesia.py` ranks all 519 Indonesian districts by farm-linked fire:
 1. It takes NASA FIRMS VIIRS fire detections for 2019 (El Niño), 2022 (a normal year) and 2023 (El Niño).
 2. It labels each detection with its ESA WorldCover 2021 land-cover class.
@@ -68,8 +71,8 @@ The results are in `data/processed/screen_idn_districts.csv`. The screen found t
 |---|---|---|
 | **NASA FIRMS**: VIIRS S-NPP 375 m and MODIS 1 km active fire, standard processing, 2015–2025 | Burning calendar, burning months, "fire seen near here" by district, Indonesia screen | Free MAP_KEY |
 | **NASA POWER**: daily agro-climate, 2001–2025 | Rainfall, dry months, dry-year (El Niño) months, heavy-rain days, heat days, root-zone soil wetness | Open |
-| **ESA WorldCover 2021** (10 m, read at ~270 m) | Land cover for each fire in the Indonesia screen | Open (CC BY 4.0) |
-| **geoBoundaries** ADM2 (Indonesia) | District boundaries for the screen | Open (CC BY 4.0) |
+| **ESA WorldCover 2021** (10 m, read at ~270 m) | Land cover for each fire: separates farm fire from forest and plantation fire in the screens and in the farmer page's facts | Open (CC BY 4.0) |
+| **geoBoundaries** ADM2 (Indonesia), ADM1 (Thailand) | Boundaries for the screens | Open (CC BY 4.0) |
 | OpenStreetMap tiles, NASA GIBS imagery | Base maps on the data page only | Open |
 
 ## How it works
@@ -128,17 +131,19 @@ cp .env.example .env          # add FIRMS_MAP_KEY (free: https://firms.modaps.eo
 set -a; source .env; set +a
 
 # Climate (no key needed)
-python pipeline/fetch_power.py data/regions/nan.json --start 2001-01-01 --end 2025-12-31
+python pipeline/fetch_power.py data/regions/nakhon_sawan.json --start 2001-01-01 --end 2025-12-31
 
 # Fires: 5 days per request, cached one file per year, resumes if interrupted.
 # The key allows 5,000 requests per 10 minutes; the script waits when the limit is reached.
-python pipeline/fetch_firms.py data/regions/nan.json --start 2015-01-01 --end 2025-12-31 --sources VIIRS_SNPP_SP
+python pipeline/fetch_firms.py data/regions/nakhon_sawan.json --start 2015-01-01 --end 2025-12-31 --sources VIIRS_SNPP_SP
 
 # Build the app data for all regions
-python pipeline/build_explorer_data.py data/regions/{nan,kedah,pulang_pisau,kubu_raya,oki,sumbawa}.json
+python pipeline/build_explorer_data.py data/regions/{nakhon_sawan,kedah,pulang_pisau,kubu_raya,oki,sumbawa}.json
 
-# Optional: re-run the Indonesia district screen
+# Optional: re-run the screens (Indonesia districts; Thailand provinces), or check one region year by year
 python pipeline/screen_indonesia.py --years 2019 2022 2023
+python pipeline/screen_indonesia.py --iso THA --adm ADM1 --years 2023 2024
+python pipeline/check_burning.py data/regions/kedah.json
 ```
 
 ### Translations
@@ -168,7 +173,7 @@ The site in `app/` is static: no build step, no server, no API key.
 
 ## Limitations and what needs review
 This is a hackathon prototype. Before real use:
-- **Agronomy:** values in `data/crops.csv` are placeholders. The rotation options, calendars and "what you need" lists are AI-drafted and need checking by local extension services, e.g. Thai Department of Agriculture and Highland Research and Development Institute, Dinas Pertanian and penyuluh in each Indonesian regency, and MADA.
+- **Agronomy:** values in `data/crops.csv` are placeholders. The rotation options, calendars and "what you need" lists are AI-drafted and need checking by local extension services, e.g. Thai Department of Agriculture and Land Development Department, Dinas Pertanian and penyuluh in each Indonesian regency, and MADA.
 - **Translations:** all Thai, Indonesian and Malay text is a draft, and the app shows a "draft translation" banner. The most important strings to review are the questions, the risk lines and the disclaimer.
 - **Coordinates:** district centres were entered by hand and are accurate to about ±5 km.
 - **Calendar vs data:**

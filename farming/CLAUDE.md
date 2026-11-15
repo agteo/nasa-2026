@@ -10,8 +10,8 @@ challenge "Field Shift: Adapting Farms with NASA Data". The challenge ask and it
   Write farmer-facing text in plain words, with no dataset jargon.
 - **Regions** (`data/regions/*.json` + `data/rotations/<id>.yaml`). Indonesian picks are backed by a district-level
   fire check (`pipeline/screen_indonesia.py` → `data/processed/screen_idn_districts.csv`: VIIRS 2019/2022/2023 × ESA WorldCover):
-  - 🇹🇭 Nan: upland maize, residues burned Feb–Apr
-  - 🇲🇾 MADA, Kedah: double-crop rice, straw burned (fire peaks Feb–Mar)
+  - 🇹🇭 Nakhon Sawan: irrigated rice on the central plains, straw burned after harvest. #1 of 77 Thai provinces for cropland fire in 2023–24 (`screen_indonesia.py --iso THA --adm ADM1`). It replaced Nan, where 70–90% of fire is on tree cover; Nan's files are kept but not built.
+  - 🇲🇾 MADA, Kedah: double-crop rice, straw burned (fire peaks Feb–Mar); burning legal only under the Open Burning Order conditions (1–5pm)
   - 🇮🇩 Pulang Pisau, C. Kalimantan: #1 farm-linked fire in Indonesia; rice/food crops on peat; El Niño years
   - 🇮🇩 OKI, S. Sumatra: #2; most cropland fire; sonor swamp-rice burning in drought years
   - 🇮🇩 Kubu Raya, W. Kalimantan: burns every year; peat horticulture next to Pontianak
@@ -47,3 +47,6 @@ OpenET → ECOSTRESS / MODIS ET. NASS → FAOSTAT / Thai OAE stats.
 - Crop trait values in `data/crops.csv` are first-pass placeholders until a source is filled in.
   Never present them as authoritative.
 - Cite every dataset used, by name, in the app and on the project page.
+
+## Farm-fire filter
+The farmer page's facts and small map count only FIRMS VIIRS fires on farm-type ESA WorldCover land: cropland and shrub/grass, plus herbaceous wetland in the peat regions (set by `farm_landcover` in the region JSON). Forest and plantation fire is left out. The landing page map shows all fires.

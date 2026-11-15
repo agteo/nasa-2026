@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2E6A4E">
 <title>Field of View</title>
 <meta name="description" content="Crop plans for burning-prone farms in Thailand, Indonesia and Malaysia, built on NASA FIRMS, POWER and GIBS satellite data. NASA Space Apps 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,7 +259,7 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
 const D = window.FOV_DATA, LT = window.LANDING, TR = window.I18N_REGION || {}, $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FLAG = { Thailand: "🇹🇭", Malaysia: "🇲🇾", Indonesia: "🇮🇩" };
-const ORDER = ["nan", "kedah", "pulang_pisau", "oki", "kubu_raya", "sumbawa"].filter(k => D.regions[k]);
+const ORDER = ["nakhon_sawan", "kedah", "pulang_pisau", "oki", "kubu_raya", "sumbawa"].filter(k => D.regions[k]);
 const src = r => r.fire.VIIRS_SNPP_SP || r.fire.MODIS_SP;
 
 // ---- language: shared with the farmer tool (same storage key), English by default
