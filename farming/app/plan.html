@@ -80,9 +80,25 @@ main.wrap { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }   /* ro
 .screen > h1 { font-size: 30px; }
 .hint { color: var(--ink-2); margin: 8px 0 18px; font-size: 16px; }
 
+/* picture steps for the recommended change */
+.steps-pic { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(148px, 1fr); gap: 10px; overflow-x: auto; margin: 14px 0 6px; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.steps-pic li { list-style: none; scroll-snap-align: start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.steps-pic svg { display: block; width: 100%; height: auto; }
+.steps-pic .when { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; font-size: 12px; font-weight: 600; color: var(--primary); letter-spacing: .02em; }
+.steps-pic .n { width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-size: 12px; flex: none; }
+.steps-pic p { margin: 4px 10px 10px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+ol.steps-pic { padding: 0; }
+@media print { .steps-pic { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
 /* hero (step 1) */
 .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
-.hero .art { display: block; width: 100%; height: auto; background: var(--sky); }
+.hero .art { position: relative; margin: 0; aspect-ratio: 1200 / 440; background: #33412f; overflow: hidden; }
+.hero .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero .art figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 12px;
+  color: #fff; font-size: 13px; line-height: 1.35; background: linear-gradient(to bottom, rgba(14,20,15,0), rgba(14,20,15,.7)); text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.hero .art figcaption b { font-weight: 600; }
+.hero .art .fk { display: inline-flex; align-items: center; gap: 6px; }
+.hero .art figcaption small { flex-basis: 100%; font-size: 10px; opacity: .7; }
+.hero .art .firekey { width: 8px; height: 8px; border-radius: 50%; background: #F06028; box-shadow: 0 0 0 1.5px rgba(255,255,255,.65); }
 .hero .txt { padding: 20px 20px 4px; }
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); margin: 0 0 6px; }
 :root:lang(th) .eyebrow { letter-spacing: 0; text-transform: none; }
@@ -153,6 +169,9 @@ section.card.change { border-color: color-mix(in srgb, var(--primary) 45%, var(-
 .drop { background: var(--water); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
 .dot { background: var(--fire); border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--fire) 18%, transparent); }
 .dot.faint { background: none; border: 1.5px solid var(--fire); box-shadow: none; }
+.yr .cell.g { place-items: end center; }
+.leafbar { width: 62%; background: var(--legume); border-radius: 4px 4px 1px 1px; }
+.soilw { background: color-mix(in srgb, var(--water) 55%, var(--bare)); border-radius: 50%; }
 .fld { height: 34px; border-radius: 7px; position: relative; overflow: hidden; }
 .fld svg { width: 18px; height: 18px; color: rgba(0,0,0,.5); position: absolute; inset: 0; margin: auto; }
 .fld.burn { background: var(--fire) !important; background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(0,0,0,.22) 5px 8px) !important; }
@@ -249,18 +268,11 @@ footer a { color: var(--ink-2); }
   <!-- 1. place -->
   <div class="screen" id="s-place">
     <div class="hero">
-      <svg class="art" viewBox="0 0 680 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="560" cy="58" r="26" fill="var(--straw)" opacity=".85"/>
-        <g transform="translate(118 40) rotate(-18)" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round">
-          <rect x="-7" y="-7" width="14" height="14" rx="2" fill="var(--surface)"/><path d="M-9 0h-18M9 0h18"/><rect x="-44" y="-6" width="16" height="12" rx="1.5" fill="var(--primary-soft)"/><rect x="28" y="-6" width="16" height="12" rx="1.5" fill="var(--primary-soft)"/>
-        </g>
-        <path d="M128 58 L250 150" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 6" opacity=".6"/>
-        <path d="M0 132 C 90 96, 170 104, 260 124 S 420 92, 520 112 S 640 120, 680 104 V190 H0Z" fill="var(--tree)" opacity=".35"/>
-        <path d="M0 150 C 120 128, 230 138, 340 150 S 560 132, 680 142 V190 H0Z" fill="var(--legume)" opacity=".55"/>
-        <path d="M0 166 C 150 156, 300 160, 450 168 S 620 160, 680 164 V190 H0Z" fill="var(--straw)" opacity=".75"/>
-        <g stroke="var(--mulch)" stroke-width="2" opacity=".5"><path d="M40 182 L120 172M140 184 L230 173M250 185 L340 175M360 186 L450 176M470 186 L560 176M580 186 L660 177"/></g>
-        <circle cx="250" cy="150" r="5" fill="var(--fire)"/><circle cx="250" cy="150" r="11" fill="var(--fire)" opacity=".2"/>
-      </svg>
+      <figure class="art">
+        <img src="hero-640.jpg" srcset="hero-640.jpg 640w, hero-1200.jpg 1200w" sizes="(min-width: 720px) 680px, 100vw"
+             width="1200" height="440" alt="" fetchpriority="high">
+        <figcaption><b data-t="hero_cap"></b><span class="fk"><i class="firekey" aria-hidden="true"></i><span data-t="hero_fires"></span></span><small data-t="map_credit"></small></figcaption>
+      </figure>
       <div class="txt">
         <p class="eyebrow" data-t="hero_eyebrow"></p>
         <h1 data-t="hero_title"></h1>
@@ -386,9 +398,13 @@ function reasonText(r) {
   const first = /^\{crops?\}/.test(t("r." + r.code));          // capitalise a crop name only at the start of the sentence
   if (r.crop) vars.crop = first ? cap(crop(r.crop)) : crop(r.crop);
   if (r.crops) vars.crops = first ? cap(list(r.crops.map(crop))) : list(r.crops.map(crop));
+  if (Array.isArray(r.months)) vars.months = list(r.months.map(m => months("long")[m]));
+  if (typeof r.month === "number") vars.month = months("long")[r.month];
+  if (typeof r.sm === "number") vars.sm = Math.round(r.sm * 100);
   return t("r." + r.code, vars);
 }
 const cap = s => s ? s[0].toLocaleUpperCase() + s.slice(1) : s;
+const curPlace = () => R().places.find(p => p.id === state.place) || null;
 
 // ---------- scoring with the farmer's answers ----------
 function effects() {
@@ -413,12 +429,17 @@ function evaluate() {
   const fx = effects(), w = weights(fx), wsum = Object.values(w).reduce((a, b) => a + b, 0) || 1;
   const noBurnNow = fx.some(e => e.type === "no_burn_now"), irrigated = fx.some(e => e.type === "window_bonus");
   const answered = !!state.answers.residue;
+  const pl = curPlace();
   return { w, fx, noBurnNow, answered, rots: R().rotations.map(rot => {
     const s = { ...rot.scores }, reasons = JSON.parse(JSON.stringify(rot.reasons));
+    // this district's own satellite rain and soil moisture (see pipeline/build_features.py), when available
+    const pf = pl && pl.fit && pl.fit[rot.id];
+    if (pf) { s.low_risk = pf.low_risk; reasons.low_risk = pf.reasons; s.low_risk_irrigated = pf.low_risk_irrigated; reasons.low_risk_irrigated = pf.reasons_irrigated; }
     if (irrigated) { s.low_risk = s.low_risk_irrigated; reasons.low_risk = reasons.low_risk_irrigated; }
     if (rot.baseline && noBurnNow) { s.no_burn = 5; reasons.no_burn = [{ code: "no_fire" }]; }
     const blocked = fx.filter(e => e.type === "block" && e.rotation === rot.id).map(e => e.reason);
-    const warns = fx.filter(e => e.type === "warn" && e.rotation === rot.id).map(e => e.reason);
+    const warns = [...fx.filter(e => e.type === "warn" && e.rotation === rot.id).map(e => e.reason),
+                   ...((pl && pl.warns && pl.warns[rot.id]) || []).filter(w => !(irrigated && w.code === "soil_dry_sat"))];
     if (blocked.length) s.low_risk = 0;
     const total = D.criteria.reduce((a, c) => a + w[c.id] * s[c.id], 0) / wsum;
     const already = fx.some(e => e.type === "already_doing" && e.rotation === rot.id);
@@ -524,10 +545,21 @@ function legend(rots, withBurn) {
     withBurn ? `<span><i class="sw fld burn"></i>${esc(t("cat.burn"))}</span>` : ""}</div>`;
 }
 function renderYear(ev) {
-  const r = R(), c = r.climate, place = r.places.find(p => p.id === state.place) || r.places[0];
+  const r = R(), place = r.places.find(p => p.id === state.place) || r.places[0], sat = place.sat || {};
+  // rain for this district from NASA GPM IMERG when available, else the region's NASA POWER point
+  const c = sat.rain ? { rain_mm: sat.rain.mm, dry_months: place.clim.dry_months, dry_months_dry_year: place.clim.dry_months_dry_year,
+                         bad_years: place.clim.bad_years, extreme_rain_days: r.climate.extreme_rain_days } : r.climate;
   const base = ev.rots.find(x => x.rot.baseline).rot;
   const burnMonths = ev.noBurnNow ? [] : r.context.burn_months;
   const maxRain = Math.max(...c.rain_mm);
+  const L = months("long");
+  const greenRow = sat.ndvi ? sat.ndvi.mean.map((v, m) => v == null ? `<div class="cell"></div>` :
+    `<div class="cell g" title="${esc(L[m])}: NDVI ${v.toFixed(2)}"><i class="leafbar" style="height:${Math.round(4 + 30 * Math.max(0, Math.min(1, (v - .1) / .7)))}px"></i></div>`).join("") : "";
+  const smV = sat.sm ? sat.sm.mean.filter(v => v != null) : [], smMax = Math.max(...smV, .05), smMin = Math.min(...smV, smMax);
+  // scaled across this place's own range so the driest months stand out (moisture rarely drops below ~15%)
+  const soilRow = sat.sm ? sat.sm.mean.map((v, m) => { if (v == null) return `<div class="cell"></div>`;
+    const sz = Math.round(6 + 20 * ((v - smMin) / Math.max(smMax - smMin, .01)));
+    return `<div class="cell" title="${esc(L[m])}: ${Math.round(v * 100)}%"><i class="soilw" style="width:${sz}px;height:${sz}px"></i></div>`; }).join("") : "";
   const rainRow = c.rain_mm.map((mm, m) => {
     const sz = Math.round(6 + 22 * Math.sqrt(mm / maxRain));
     const dryYear = c.dry_months_dry_year.includes(m) && !c.dry_months.includes(m);
@@ -561,6 +593,29 @@ function renderYear(ev) {
     const n = c.extreme_rain_days.reduce((a, b) => a + b, 0);
     facts.push(["drop", t("heavy_rain", { n: n.toFixed(1) })]);
   }
+  if (sat.ndvi) {
+    const v = sat.ndvi.mean, lo = Math.min(...v.filter(x => x != null)), hi = Math.max(...v.filter(x => x != null));
+    const low = [...Array(12).keys()].filter(m => v[m] != null && v[m] <= lo + .2 * (hi - lo));
+    facts.push(["sat", t("green_low", { months: list(low.map(m => L[m])) })]);
+  }
+  if (sat.sm) {
+    const v = sat.sm.mean, lo = Math.min(...v.filter(x => x != null));
+    const low = [...Array(12).keys()].filter(m => v[m] != null && v[m] <= lo * 1.15);
+    facts.push(["drop", t("soil_dry", { months: list(low.map(m => L[m])), pct: Math.round(lo * 100) })]);
+  }
+  if (sat.lst) {
+    const v = sat.lst.mean, hm = v.reduce((b, x, m) => x != null && x > (v[b] ?? -99) ? m : b, 0);
+    facts.push(["sun", t("hot_fact", { month: L[hm], c: Math.round(v[hm]) })]);
+  }
+  if (sat.et && sat.rain) {
+    const gap = [...Array(12).keys()].filter(m => sat.et[m] != null && sat.et[m] > sat.rain.mm[m] + 10);
+    if (gap.length) facts.push(["drop", t("water_gap", { months: list(gap.map(m => L[m])) })]);
+  }
+  if (sat.soil) {
+    const so = sat.soil, peat = so.soc_g_kg >= D.thresholds.soc_peat;
+    facts.push(["soil", t("soil_here", { texture: t("texture." + (peat ? "peat" : so.texture)), ph: so.ph.toLocaleString(locale()),
+      ph_word: t(so.ph < 5.5 ? "ph_acid" : so.ph > 7.3 ? "ph_alk" : "ph_neutral"), soc: Math.round(so.soc_g_kg) })]);
+  }
   const fn = QR().fire_note; if (fn) facts.push(["sat", pick(fn)]);
   ev.fx.filter(e => e.type === "note").forEach(e => facts.push(["warn", t("note_" + e.key)]));
   const fm = fireMap(false);
@@ -570,10 +625,12 @@ function renderYear(ev) {
       ${monthHeader()}
       <div class="lab">${icon("drop", "sr")}${esc(t("row_rain"))}</div>${rainRow}
       <div class="lab">${esc(t("row_fire"))}</div>${fireRow}
+      ${greenRow ? `<div class="lab">${esc(t("row_green"))}</div>${greenRow}` : ""}
+      ${soilRow ? `<div class="lab">${esc(t("row_soil"))}</div>${soilRow}` : ""}
       ${fieldStrip(base, burnMonths, t("row_field"))}
     </div>
     ${legend([base], burnMonths.length > 0)}
-    <p class="small" style="margin-top:4px">${esc(t("rain_key"))} · ${esc(t("fire_key"))}</p>
+    <p class="small" style="margin-top:4px">${esc(t("rain_key"))} · ${esc(t("fire_key"))}${greenRow ? " · " + esc(t("green_key")) : ""}${soilRow ? " · " + esc(t("soil_key")) : ""}</p>
     <ul class="facts">${facts.map(([i, s]) => `<li>${icon(i)}<span>${esc(s)}</span></li>`).join("")}</ul>
     <p class="small">${icon("sat", "sr")}${esc(t("sat_limits"))}</p>`;
 }
@@ -590,10 +647,94 @@ function doList(x) {
   if (tx.start) out.push(["cal", t("when_start"), esc(pick(tx.start))]);
   if (tx.need) out.push(["bag", t("you_need"), `<ul>${pick(tx.need).map(s => `<li>${esc(s)}</li>`).join("")}</ul>`]);
   if (tx.labour) out.push(["hand", t("work"), esc(pick(tx.labour))]);
-  const risks = [...x.warns.map(w => t("r." + w)), ...(pick(tx.risks) || [])];
+  const risks = [...x.warns.map(w => typeof w === "string" ? t("r." + w) : reasonText(w)), ...(pick(tx.risks) || [])];
   if (risks.length) out.push(["warn", t("could_go_wrong"), `<ul>${risks.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`]);
   if (tx.ask) out.push(["ask", t("ask_officer"), `<ul>${[...pick(tx.ask), t("try_small")].map(s => `<li>${esc(s)}</li>`).join("")}</ul>`]);
   return `<dl class="do">${out.map(([i, h, b]) => `<dt>${icon(i)}${esc(h)}</dt><dd>${b}</dd>`).join("")}</dl>`;
+}
+// ---------- picture steps: the option's field calendar as 2-5 drawn steps ----------
+function picSteps(rot) {
+  const cal = rot.calendar, mc = R().context.main_crop, cc = R().region.crop_calendar;
+  const legume = rot.added.find(id => ["mung_bean", "soybean", "peanut", "rice_bean", "pigeon_pea", "mucuna"].includes(id)) || rot.added[0];
+  const other = rot.added.find(id => id !== legume) || rot.added[0];
+  const out = [];
+  const harvestKind = rot.residue === "removed" ? "harvest_removed" : "harvest_keep";
+  if (cal.every(c => c === "perennial")) {
+    out.push({ k: "prep_noburn", m: null }, { k: "perennial", m: "all", crops: rot.added });
+    return out;
+  }
+  let s = cal.findIndex((c, m) => c === "main" && cal[(m + 1) % 12] !== "main");
+  if (s < 0) { out.push({ k: harvestKind, m: [cc.harvest_month - 1] }, { k: "main", m: "all" }); return out; }
+  const runs = [];
+  for (let i = 1; i <= 12; i++) {
+    const m = (s + i) % 12, c = cal[m] === "burn" ? "bare" : cal[m];
+    if (runs.length && runs[runs.length - 1].k === c) runs[runs.length - 1].m.push(m); else runs.push({ k: c, m: [m] });
+  }
+  const steps = [];
+  for (const r of runs) { steps.push(r); if (r.k === "main") break; }
+  const harvest = { k: harvestKind, m: [s] };
+  const relayFirst = steps[0] && steps[0].k === "relay";
+  if (relayFirst) out.push({ ...steps.shift(), crop: legume }, { ...harvest, m: [steps[0] ? steps[0].m[0] : s] });
+  else out.push(harvest);
+  // after a relay sowing the beans are already in the field: "let them grow" rather than "sow"
+  steps.forEach(r => out.push({ ...r, k: relayFirst && r.k === "legume" ? "legume_grow" : r.k,
+                                crop: r.k === "legume" || r.k === "relay" ? legume : r.k === "crop" ? other : null }));
+  return out.slice(0, 5);
+}
+function monthSpan(m) {
+  if (m === "all") return t("all_year");
+  if (!m) return "";
+  const S = months();
+  return m.length === 1 ? S[m[0]] : `${S[m[0]]}–${S[m[m.length - 1]]}`;
+}
+function scene(st) {
+  // 120 x 64 field scene: sky, a far field band and two rows of plants (back row smaller) for depth
+  const mc = R().context.main_crop, k = st.k;
+  const at = (x, y, sc, body) => `<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+  const rows = (fn, back = [10, 30, 50, 70, 90, 110], front = [4, 28, 52, 76, 100, 122]) =>
+    back.map(x => at(x, 40, .7, fn())).join("") + front.map(x => at(x, 60, 1.15, fn())).join("");
+  // plants drawn at the origin, standing on y = 0
+  const rice = (col = "var(--legume)") => `<path d="M0 0l-6 -13M0 0l-2.5 -16M0 0l1 -17M0 0l4.5 -15M0 0l7 -11" stroke="${col}" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+  const maize = () => `<g stroke="var(--legume)" stroke-width="2" stroke-linecap="round" fill="none"><path d="M0 0V-28M0 -9q-8 -2 -11 -9M0 -15q8 -2 11 -9M0 -21q-6 -1 -9 -7"/></g><ellipse cx="3" cy="-14" rx="2.4" ry="5" fill="var(--straw)"/>`;
+  const veg = () => `<ellipse cx="0" cy="-5" rx="7" ry="5.5" fill="var(--legume)"/><path d="M-4 -6q4 -5 8 0" stroke="var(--primary-soft)" stroke-width="1.4" fill="none" opacity=".8"/>`;
+  const bean = () => `<circle cx="-4" cy="-5" r="5" fill="var(--legume)"/><circle cx="4" cy="-7" r="5.5" fill="var(--legume)"/><circle cx="0" cy="-11" r="4.5" fill="var(--legume)"/><path d="M2 -3q4 4 8 2" stroke="var(--straw)" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  const stub = () => `<path d="M-3 0v-6M0 0v-7M3 0v-5" stroke="var(--straw)" stroke-width="1.6" stroke-linecap="round"/><path d="M-9 1l9 -2M2 1l9 -1" stroke="var(--straw)" stroke-width="1.6" stroke-linecap="round"/>`;
+  const straw = () => `<path d="M-10 -1l18 -3M-8 2l17 -2M-11 4l16 1" stroke="var(--straw)" stroke-width="1.8" stroke-linecap="round"/>`;
+  const tree = () => `<path d="M0 0V-14" stroke="var(--mulch)" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="-21" r="10" fill="var(--tree)"/><circle cx="-4" cy="-24" r="4" fill="var(--legume)" opacity=".5"/>`;
+  const bale = () => `<circle cx="0" cy="-8" r="8.5" fill="var(--straw)"/><path d="M0 -8m-4.5 0a4.5 4.5 0 1 1 4.5 4.5" stroke="var(--mulch)" stroke-width="1.3" fill="none"/>`;
+  const crack = () => `<path d="M-8 -1l5 2l4 -2l5 2" stroke="var(--mulch)" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  const noFire = `<g transform="translate(94 4)"><circle cx="11" cy="11" r="11" fill="var(--surface)" stroke="var(--fire)" stroke-width="1.8"/><use href="#i-flame" x="4" y="4" width="14" height="14" style="color:var(--fire)"/><path d="M4.5 17.5L17.5 4.5" stroke="var(--fire)" stroke-width="2.2" stroke-linecap="round"/></g>`;
+  const sun = `<circle cx="102" cy="13" r="8" fill="var(--straw)"/>`;
+  const field = f => `<path d="M0 26 Q60 20 120 26 V64 H0Z" fill="${f}"/><path d="M0 26 Q60 20 120 26 V30 Q60 25 0 30Z" fill="var(--legume)" opacity=".35"/>`;
+  const mainP = () => mc === "maize" ? maize() : mc === "vegetables" ? veg() : rice();
+  let body = "";
+  switch (k) {
+    case "harvest_keep": body = field("var(--bare)") + rows(stub) + noFire; break;
+    case "harvest_removed": body = field("var(--bare)") + rows(stub, [10, 50, 90], []) + [20, 58, 98].map(x => at(x, 60, 1, bale())).join("") + noFire; break;
+    case "legume": case "legume_grow": body = field("var(--mulch)") + rows(stub, [20, 60, 100], []) + rows(bean, [10, 40, 70, 100], [12, 44, 76, 108]); break;
+    case "relay": body = field("var(--mulch)") + rows(mainP, [10, 50, 90], [20, 60, 100]) + [40, 80, 118].map(x => at(x, 60, 1, bean())).join(""); break;
+    case "crop": body = field("var(--mulch)") + rows(st.crop === "maize" || st.crop === "sweet_corn" ? maize : veg); break;
+    case "mulch": body = field("var(--mulch)") + rows(straw); break;
+    case "bare": body = sun + field("var(--bare)") + rows(crack, [20, 60, 100], [14, 56, 98]); break;
+    case "fish": body = field("var(--bare)") + `<path d="M0 34 Q60 30 120 34 V64 H0Z" fill="var(--water)" opacity=".8"/>` +
+      at(36, 52, 1.2, `<path d="M-8 0q8 -6 16 0q-8 6 -16 0zM8 0l5 -4v8z" fill="var(--surface)"/>`) +
+      at(86, 46, 1.2, `<path d="M-6 0q0 -7 7 -7q6 0 6 6l5 1l-5 2q-3 4 -10 3q-3 0 -3 -5z" fill="var(--surface)"/>`) +
+      rows(() => rice(), [], [6, 116]); break;
+    case "perennial": body = field("var(--legume)") + rows(tree, [16, 56, 96], [34, 76, 116]); break;
+    case "prep_noburn": body = field("var(--bare)") + at(40, 58, 1.3, `<path d="M-14 0q14 -20 28 0z" fill="var(--mulch)"/><path d="M-6 -4l5 -8M2 -6l2 -9M8 -3l-3 -7" stroke="var(--legume)" stroke-width="1.6" stroke-linecap="round"/>`) + rows(crack, [], [86, 112]) + noFire; break;
+    default: body = field("var(--mulch)") + rows(mainP);
+  }
+  return `<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--sky)"/>${body}</svg>`;
+}
+function picStepsHtml(rot) {
+  const mc = R().context.main_crop, steps = picSteps(rot);
+  if (steps.length < 2) return "";
+  return `<h3 style="font-size:17px;margin-top:14px">${esc(t("steps_title"))}</h3>
+    <ol class="steps-pic">${steps.map((st, i) => {
+      const txt = cap(t("st." + st.k, { main: crop(mc), crop: st.crop ? crop(st.crop) : "", crops: st.crops ? list(st.crops.map(crop)) : "" }));
+      const when = monthSpan(st.m);
+      return `<li>${scene(st)}<div class="when"><span class="n">${i + 1}</span>${esc(when)}</div><p>${esc(txt)}</p></li>`;
+    }).join("")}</ol>`;
 }
 function optionBody(x, base, ev, burnMonths) {
   const tx = x.rot.text;
@@ -601,6 +742,7 @@ function optionBody(x, base, ev, burnMonths) {
     ${x.already ? `<span class="tag">${esc(t("already_doing"))}</span>` : ""}
     ${x.rot.long_term ? `<span class="tag">${esc(t("long_term"))}</span>` : ""}
     ${tx.caveat ? `<div class="caveat">${esc(pick(tx.caveat))}</div>` : ""}
+    ${picStepsHtml(x.rot)}
     <div class="yr">${monthHeader()}${fieldStrip(base.rot, burnMonths, t("now"))}${fieldStrip(x.rot, [], t("with_change"))}</div>
     ${legend([base.rot, x.rot], burnMonths.length > 0)}
     <h3 style="font-size:17px;margin-top:14px">${esc(t(ev.answered ? "compare_title" : "compare_common"))}</h3>
@@ -645,7 +787,9 @@ function renderResults() {
       ${bt.why_people ? `<h3 style="font-size:16px">${esc(t("why_people"))}</h3><ul>${pick(bt.why_people).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
       <h3 style="font-size:16px">${esc(t("could_go_wrong"))}</h3><ul>${(pick(bt.risks) || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     </details>`}`;
-  $("assume").textContent = t("assume_note", { y1: fmtYear(r.climate.years[0]), y2: fmtYear(r.climate.years[1]) });
+  const ps = curPlace() && curPlace().sat;
+  $("assume").textContent = ps && ps.rain ? t("assume_note_sat", { y1: fmtYear(ps.rain.years[0]), y2: fmtYear(ps.rain.years[1]), km: 8 })
+    : t("assume_note", { y1: fmtYear(r.climate.years[0]), y2: fmtYear(r.climate.years[1]) });
   $("explore").href = "explore.html?region=" + state.region;
   shareUrl.title = pickAlt ? pick(pickAlt.rot.text.title) : "";
 }

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2E6A4E">
 <title>Field of View</title>
-<meta name="description" content="Crop plans for burning-prone farms in Thailand, Indonesia and Malaysia, built on NASA FIRMS, POWER and GIBS satellite data. NASA Space Apps 2026.">
+<meta name="description" content="Crop plans for burning-prone farms in Thailand, Indonesia and Malaysia, built on NASA FIRMS, GPM, SMAP, MODIS, POWER and GIBS satellite data. NASA Space Apps 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@600;700&family=Sarabun:wght@400;600&display=swap">
@@ -116,6 +116,13 @@ h2 { font-size: clamp(28px, 4vw, 38px); }
 .flow span { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } .flow > div, .flow > div:first-child, .flow > div:last-child { border-radius: 0; border-left: 1px solid var(--line); border-top: 0; } .flow > div:first-child { border-radius: 18px 18px 0 0; border-top: 1px solid var(--line); } .flow > div:last-child { border-radius: 0 0 18px 18px; } }
 
+/* harmonisation table */
+.tablewrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.gridtbl { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+.gridtbl th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.gridtbl td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+.gridtbl tr:last-child td { border-bottom: 0; }
+.gridtbl td b { color: var(--ink); font-weight: 600; white-space: nowrap; }
 /* table */
 .tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px; }
 .tbl th, .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; }
@@ -209,6 +216,9 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--m
       <p class="eyebrow" data-t="data_eyebrow"></p>
       <h2 data-t="data_title"></h2>
       <div class="grid g2" id="datasets"></div>
+      <h3 style="margin-top:40px;font-size:24px" data-t="grid_title"></h3>
+      <p class="lede" style="max-width:820px" data-t="grid_p"></p>
+      <div class="tablewrap"><table class="gridtbl" id="grid"></table></div>
       <h3 style="margin-top:40px;font-size:24px" data-t="flow_title"></h3>
       <div class="flow">
         <div><b data-t="f1_b"></b><span data-t="f1_s"></span></div>
@@ -294,9 +304,16 @@ function steps() {
 }
 function datasets() {
   const tot = ORDER.reduce((a, k) => a + (src(D.regions[k])?.total || 0), 0);
-  const ds = [["NASA", "ds_fire", T("ds_fire_big", { n: fmt(tot) })], ["NASA", "ds_power", T("ds_power_big")], ["NASA", "ds_gibs", T("ds_gibs_big")], [T("ds_esa_badge"), "ds_esa", T("ds_esa_big")]];
-  $("datasets").innerHTML = ds.map(([b, k, big]) => `<div class="card ds"><span class="badge ${k === "ds_esa" ? "esa" : ""}">${esc(b)}</span>
+  // MODIS NDVI appears only once its data is in the build (AppEEARS request may still be running)
+  const hasNdvi = ORDER.some(k => (D.regions[k]?.places || []).some(p => p.sat && p.sat.ndvi));
+  const ds = [["NASA", "ds_fire", T("ds_fire_big", { n: fmt(tot) })], ["NASA", "ds_power", T("ds_power_big")], ["NASA", "ds_gpm", T("ds_gpm_big")], ["NASA", "ds_smap", T("ds_smap_big")], ["NASA", "ds_modis", T("ds_modis_big")],
+              ["NASA", "ds_gibs", T("ds_gibs_big")], [T("ds_esa_badge"), "ds_esa", T("ds_esa_big")], [T("ds_soil_badge"), "ds_soil", T("ds_soil_big")]].filter(d => hasNdvi || d[1] !== "ds_modis");
+  $("datasets").innerHTML = ds.map(([b, k, big]) => `<div class="card ds"><span class="badge ${k === "ds_esa" || k === "ds_soil" ? "esa" : ""}">${esc(b)}</span>
     <h3>${esc(T(k + "_h"))}</h3><div class="big">${esc(big)}</div><ul>${T(k + "_items").map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+  // harmonisation table: native resolution -> district x month
+
+  $("grid").innerHTML = `<thead><tr>${T("grid_cols").map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+    T("grid_rows").map((r, i) => [r, i]).filter(([, i]) => hasNdvi || window.LANDING_GRID_NAMES[i] !== "MODIS NDVI").map(([r, i]) => `<tr><td><b>${esc(window.LANDING_GRID_NAMES[i])}</b></td><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody>`;
 }
 function tables() {
   $("regsteps").innerHTML = T("reg_steps").map(s => `<li>${esc(s)}</li>`).join("");

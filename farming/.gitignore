@@ -6,3 +6,5 @@ data/processed/*
 !data/processed/screen_idn_districts.csv
 .DS_Store
 !data/processed/screen_tha_adm1.csv
+!data/processed/feature_points.csv
+!data/processed/features/

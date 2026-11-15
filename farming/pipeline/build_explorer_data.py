@@ -33,6 +33,13 @@ GRID = 0.02            # degrees, hotspot density grid for the analyst map (~2 k
 PLACE_KM = 10          # radius around a place for "fire seen near here"
 BAD_YEAR_PCTL = 0.2    # "dry year" = the driest 20% of years for each month
 LEVEL = {"low": 1, "medium": 3, "high": 5}
+# Satellite checks per place (draft rules of thumb, shown to the user with their numbers; see build_features.py)
+SM_DRY = 0.15          # SMAP surface soil moisture (m3/m3) below this in a dry year = topsoil too dry to sow without water
+LST_HOT = 40           # MODIS daytime land surface temperature (deg C) at or above this in a hot year = heat stress risk
+PH_ACID = 5.0          # SoilGrids topsoil pH below this: legumes need lime / inoculant
+CLAY_HEAVY = 45        # SoilGrids topsoil clay % at or above this: upland crops after rice need drainage
+SOC_PEAT = 120         # SoilGrids organic carbon g/kg at or above this: organic (peat) soil, texture rules skipped
+CROP_CODES = ("legume", "crop", "relay")
 
 CRITERIA = ["no_burn", "soil_n", "cover", "low_risk", "quick_income", "forage"]
 CRITERIA_EN = {"no_burn": "Cleaner air (no burning)", "soil_n": "Soil fertility (nitrogen)",
@@ -297,7 +304,7 @@ def score_rotations(region: dict, clim: dict, fire: dict, crops: dict, rotations
         en = lambda k: rot.get(k, {}).get("en") if isinstance(rot.get(k), dict) else rot.get(k)
         out.append({
             "id": rot["id"], "baseline": rot.get("baseline", False), "residue": rot["residue"],
-            "calendar": rot["calendar"], "added": rot["added"], "effort": rot.get("effort", 2),
+            "calendar": rot["calendar"], "added": rot["added"], "effort": rot.get("effort", 2), "relay_days": rot.get("relay_days", 0),
             "long_term": rot.get("long_term", False),
             "text": {k: rot[k] for k in ("title", "idea", "start", "need", "labour", "risks", "ask", "why_people", "caveat") if k in rot},
             "scores": s, "reasons": reasons, "why": why,
@@ -306,6 +313,92 @@ def score_rotations(region: dict, clim: dict, fire: dict, crops: dict, rotations
             "risks": en("risks") or [], "gaps": rot.get("gaps", []),
         })
     return out, context
+
+
+def crop_months(cal: list) -> tuple[list, int | None]:
+    """Months an added annual crop is in the field, and the month it is sown (first crop month after a non-crop month)."""
+    ms = [m for m in range(12) if cal[m] in CROP_CODES]
+    start = next((m for m in ms if cal[(m - 1) % 12] not in CROP_CODES), ms[0] if ms else None)
+    return ms, start
+
+
+def place_checks(region: dict, rots: list, crops: dict, places: list) -> None:
+    """Harmonised satellite features -> per-place rain, risk-of-failure scores and warnings (edits `places` in place).
+
+    Rain: GPM IMERG (0.1°, 8 km around the place) replaces the one NASA POWER point per region for the wet-window
+    check, so each district is scored on its own rain. Soil moisture (SMAP), surface heat (MODIS LST) and soil
+    (SoilGrids) add reasons and warnings. Every rule and number is passed to the page so it can be shown.
+    """
+    f = ROOT / "data/processed/features" / f"{region['id']}.json"
+    if not f.exists():
+        return
+    feats = json.loads(f.read_text())["places"]
+    cal = region["crop_calendar"]
+    irr = next((e["days"] for q in region["questions"] for o in q["options"] for e in o["effects"] if e["type"] == "window_bonus"), 60)
+    for p in places:
+        ft = feats.get(p["id"]) or {}
+        sat = {}
+        rain = ft.get("rain_mm")
+        if rain:
+            sat["rain"] = {"mm": rain["mean"], "dry": rain["pctl"], "years": rain["years"], "dry_years": rain["dry_years"]}
+        if ft.get("ndvi"):
+            sat["ndvi"] = {"mean": ft["ndvi"]["mean"], "years": ft["ndvi"]["years"]}
+        if ft.get("soil_moisture"):
+            sat["sm"] = {"mean": ft["soil_moisture"]["mean"], "dry": ft["soil_moisture"]["pctl"], "years": ft["soil_moisture"]["years"]}
+        if ft.get("lst_day_c"):
+            sat["lst"] = {"mean": ft["lst_day_c"]["mean"], "hot": ft["lst_day_c"]["pctl"]}
+        if ft.get("et_mm"):
+            sat["et"] = ft["et_mm"]["mean"]
+        if ft.get("pet_mm"):
+            sat["pet"] = ft["pet_mm"]["mean"]
+        if ft.get("soil"):
+            sat["soil"] = ft["soil"]
+        if ft.get("ecostress"):
+            sat["ecostress_obs"] = ft["ecostress"]["clear_obs"]
+        if not sat:
+            continue
+        p["sat"] = sat
+        dry = [m for m in range(12) if rain and rain["mean"][m] < DRY_MM] if rain else None
+        dry_y = [m for m in range(12) if rain and rain["pctl"][m] < DRY_MM] if rain else None
+        if rain:
+            p["clim"] = {"dry_months": dry, "dry_months_dry_year": dry_y, "bad_years": [str(y) for y in rain["dry_years"]]}
+            w, wd = window_after_harvest(cal, dry), window_after_harvest(cal, dry_y)
+            p["window"] = [w, wd]
+        soil = sat.get("soil") or {}
+        fit_out, warns = {}, {}
+        for rot in rots:
+            added = [crops[c] for c in rot["added"]]
+            ws = []
+            ms, start = crop_months(rot["calendar"])
+            annual = [c for c in added if season_min_days(c) is not None and season_min_days(c) <= 365]
+            if rain and added:
+                s1, r1, _ = fit(added, w, wd, rot.get("relay_days", 0))
+                s2, r2, _ = fit(added, w + irr, wd + irr, rot.get("relay_days", 0))
+                fit_out[rot["id"]] = {"low_risk": s1, "reasons": r1, "low_risk_irrigated": s2, "reasons_irrigated": r2}
+            # topsoil too dry at sowing in a dry year (rainfed only; irrigation can wet the seedbed)
+            if annual and start is not None and sat.get("sm") and sat["sm"]["dry"][start] is not None \
+                    and sat["sm"]["dry"][start] < SM_DRY:
+                fo = fit_out.setdefault(rot["id"], {"low_risk": rot["scores"]["low_risk"], "reasons": list(rot["reasons"]["low_risk"]),
+                                                    "low_risk_irrigated": rot["scores"]["low_risk_irrigated"],
+                                                    "reasons_irrigated": list(rot["reasons"]["low_risk_irrigated"])})
+                fo["low_risk"] = max(1, fo["low_risk"] - 1)
+                fo["reasons"] = fo["reasons"] + [{"code": "soil_dry_sat", "crop": annual[0]["crop_id"], "month": start,
+                                                  "sm": round(sat["sm"]["dry"][start], 2)}]
+            if annual and ms and sat.get("lst"):
+                hot = [m for m in ms if sat["lst"]["hot"][m] is not None and sat["lst"]["hot"][m] >= LST_HOT]
+                if hot:
+                    ws.append({"code": "hot_ground", "months": hot, "c": round(max(sat["lst"]["hot"][m] for m in hot))})
+            if soil and soil.get("ph") is not None and soil["ph"] < PH_ACID and any(c["n_fixing"] == "yes" for c in added):
+                ws.append({"code": "acid_legume", "ph": soil["ph"]})
+            if soil and (soil.get("soc_g_kg") or 0) < SOC_PEAT and (soil.get("clay_pct") or 0) >= CLAY_HEAVY and \
+                    any(c["crop_id"] not in ("rice", "purun", "sago") and c in annual for c in added) and cal["main_crop"] == "rice":
+                ws.append({"code": "heavy_clay", "clay": soil["clay_pct"]})
+            if ws:
+                warns[rot["id"]] = ws
+        if fit_out:
+            p["fit"] = fit_out
+        if warns:
+            p["warns"] = warns
 
 
 def build_region(path: Path, crops: dict) -> dict | None:
@@ -323,6 +416,7 @@ def build_region(path: Path, crops: dict) -> dict | None:
             for field, langs in (more.get(rot["id"]) or {}).items():
                 rot[field] = {**(rot.get(field) or {}), **langs}
     rots, context = score_rotations(region, clim, fire, crops, rotations)
+    place_checks(region, rots, crops, places)
     print(f"  {region['id']}: fire sources {list(fire)}; context {context}")
     for r in rots:
         print(f"    {r['id']}: {r['scores']}")
@@ -341,7 +435,7 @@ def main() -> None:
             regions[r["region"]["id"]] = r
     data = {"months": MONTHS, "criteria": [{"id": c, "label": CRITERIA_EN[c]} for c in CRITERIA],
             "crops": crops, "regions": regions, "default_region": next(iter(regions)),
-            "thresholds": {"dry_mm": DRY_MM, "heat_c": HEAT_C, "extreme_mm": EXTREME_MM, "place_km": PLACE_KM},
+            "thresholds": {"dry_mm": DRY_MM, "heat_c": HEAT_C, "extreme_mm": EXTREME_MM, "place_km": PLACE_KM, "soc_peat": SOC_PEAT, "sm_dry": SM_DRY, "lst_hot": LST_HOT, "ph_acid": PH_ACID, "clay_heavy": CLAY_HEAVY},
             "built": date.today().isoformat()}
     scr = ROOT / "data/processed/screen_idn_districts.csv"
     if scr.exists():

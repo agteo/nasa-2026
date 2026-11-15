@@ -50,3 +50,11 @@ OpenET → ECOSTRESS / MODIS ET. NASS → FAOSTAT / Thai OAE stats.
 
 ## Farm-fire filter
 The farmer page's facts and small map count only FIRMS VIIRS fires on farm-type ESA WorldCover land: cropland and shrub/grass, plus herbaceous wetland in the peat regions (set by `farm_landcover` in the region JSON). Forest and plantation fire is left out. The landing page map shows all fires.
+
+## Satellite features (one grid)
+`pipeline/build_features.py` harmonises GPM IMERG (0.1°), SMAP L3 (9 km, `fetch_smap.py`), MODIS monthly NDVI (1 km, via AppEEARS
+point samples at farm points from `data/processed/feature_points.csv`; not in the build until that request finishes) and SoilGrids (250 m) to **farm land within 8 km of each
+district × calendar month** (average year + dry-year 20th percentile). `build_explorer_data.py: place_checks` turns them into
+per-district fit scores (GPM rain window, SMAP dry topsoil) and warnings (acid soil, heavy clay), with the
+thresholds at the top of that file. Rebuild everything from cache with `pipeline/build_all.sh`.
+Logins: `EARTHDATA_TOKEN` (GES DISC cloud OPeNDAP) and `EARTHDATA_USERNAME`/`EARTHDATA_PASSWORD` (AppEEARS only) in `.env`; never print them.

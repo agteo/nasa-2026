@@ -42,6 +42,9 @@ h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
 h2 { font-size: 18px; margin: 0 0 4px; }
 .sub { color: var(--text-2); margin: 4px 0 0; max-width: 70ch; }
 .note { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+.fh { font-size: 14px; font-weight: 600; margin: 12px 0 2px; }
+#featTable table { border-collapse: collapse; font-size: 13px; width: 100%; }
+#featTable th, #featTable td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 20px; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
 .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
@@ -116,6 +119,23 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
       <svg id="heatChart" viewBox="0 0 640 110" width="100%" role="img" aria-label="Heat stress days by month"></svg>
     </section>
   </div>
+
+  <section class="card" id="featCard">
+    <h2>Satellite features by district, on one grid</h2>
+    <p class="note">Each dataset arrives at its own resolution (GPM 0.1° monthly, SMAP 9 km daily,
+      SoilGrids 250 m). All are brought to the same unit: farm land within <span id="featKm"></span> km of a district, by calendar month,
+      averaged over the years shown. Light bars are the dry-year value (20th percentile; 80th for temperature).</p>
+    <label for="featPlace" class="note" style="margin-right:6px">District</label><select id="featPlace"></select>
+    <div class="two" style="margin-top:8px">
+      <div><h3 class="fh">Rain, NASA GPM IMERG (mm/month)</h3><svg id="fRain" viewBox="0 0 640 120" width="100%" role="img" aria-label="Monthly rain"></svg></div>
+      <div><h3 class="fh">Greenness, MODIS NDVI (0–1)</h3><svg id="fNdvi" viewBox="0 0 640 120" width="100%" role="img" aria-label="Monthly NDVI"></svg></div>
+      <div><h3 class="fh">Topsoil moisture, NASA SMAP (m³/m³)</h3><svg id="fSm" viewBox="0 0 640 120" width="100%" role="img" aria-label="Monthly soil moisture"></svg></div>
+      <div><h3 class="fh">Daytime land surface temperature, MODIS (°C)</h3><svg id="fLst" viewBox="0 0 640 120" width="100%" role="img" aria-label="Monthly land surface temperature"></svg></div>
+      <div><h3 class="fh">Water used (MODIS ET) minus rain (GPM), mm/month</h3><svg id="fGap" viewBox="0 0 640 120" width="100%" role="img" aria-label="Evapotranspiration minus rain"></svg></div>
+      <div><h3 class="fh">Soil and checks</h3><div id="fSoil" class="note" style="font-size:14px;color:var(--text-2)"></div></div>
+    </div>
+    <details><summary>All districts as a table</summary><div id="featTable" style="overflow-x:auto"></div></details>
+  </section>
 
   <section class="card">
     <h2>Where it burns</h2>
@@ -313,8 +333,43 @@ function render() {
   bars("wetChart", D.climate.root_wetness, M, { color: css("--wet"), unit: "(0–1)", h: 110, decimals: 1, maxV: 1 });
   bars("heatChart", D.climate.heat_days, M, { color: css("--fire"), unit: "days", h: 110, decimals: 0 });
 }
-render(); initMap(); prio(); rots();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+// ---------- harmonised satellite features (pipeline/build_features.py) ----------
+function feats() {
+  const sel = document.getElementById("featPlace"), ps = D.places.filter(p => p.sat);
+  document.getElementById("featKm").textContent = 8;
+  if (!ps.length) { document.getElementById("featCard").hidden = true; return; }
+  if (!sel.options.length) { sel.innerHTML = ps.map(p => `<option value="${p.id}">${p.name.en}</option>`).join(""); sel.onchange = feats; }
+  const p = ps.find(x => x.id === sel.value) || ps[0], s = p.sat, none = Array(12).fill(null);
+  const pair = (id, a, b, color, unit, dec, maxV) => {
+    document.getElementById(id).parentElement.hidden = !a;
+    if (!a) return;
+    bars(id, a, M, { color, unit, h: 120, decimals: dec, maxV });
+    if (b) { const svg = document.getElementById(id), cw = (W - PAD.l - PAD.r) / 12, plotH = 120 - 8 - 18,
+      max = maxV ?? Math.max(...(a || []).filter(v => v != null)) * 1.1;
+      b.forEach((v, i) => { if (v == null) return; const y = 8 + plotH * (1 - v / max);
+        el("line", { x1: PAD.l + i * cw + 3, x2: PAD.l + (i + 1) * cw - 3, y1: y, y2: y, stroke: "var(--text-2)", "stroke-width": 2, "stroke-dasharray": "3 2" }, svg); }); }
+  };
+  pair("fRain", s.rain && s.rain.mm, s.rain && s.rain.dry, css("--rain"), "mm", 0);
+  pair("fNdvi", s.ndvi && s.ndvi.mean, null, css("--wet"), "NDVI", 1, 1);
+  pair("fSm", s.sm && s.sm.mean, s.sm && s.sm.dry, css("--rain"), "m³/m³", 2);
+  pair("fLst", s.lst && s.lst.mean, s.lst && s.lst.hot, css("--fire"), "°C", 0);
+  const gap = s.et && s.rain ? s.et.map((v, m) => v == null ? null : Math.max(0, v - s.rain.mm[m])) : null;
+  pair("fGap", gap, null, css("--fire"), "mm more used than fell", 0);
+  const so = s.soil, w = p.warns || {}, f = p.fit || {};
+  const rotName = id => (D.rotations.find(r => r.id === id) || {}).name || id;
+  const lines = [];
+  if (so) lines.push(`<b>SoilGrids 0–30 cm</b> (median of ${so.pixels} farm pixels): clay ${so.clay_pct}%, sand ${so.sand_pct}%, organic carbon ${so.soc_g_kg} g/kg, pH ${so.ph} → ${so.texture.replace("_", " ")}.`);
+  if (s.rain) lines.push(`<b>Dry years</b> (GPM): ${p.clim.bad_years.join(", ")}; dry months ${p.clim.dry_months.map(m => M[m]).join(", ") || "none"}; wet window after harvest ${p.window[0]} days (dry year ${p.window[1]}).`);
+  if (s.ecostress_obs != null) lines.push(`<b>ECOSTRESS</b>: ${s.ecostress_obs} clear 70 m views 2019–2025 at this district: coverage check only.`);
+  Object.entries(f).forEach(([id, v]) => lines.push(`<b>${rotName(id)}</b>: risk-of-failure score ${v.low_risk}/5 rainfed, ${v.low_risk_irrigated}/5 irrigated (${v.reasons.map(r => r.code).join(", ")}).`));
+  Object.entries(w).forEach(([id, ws]) => lines.push(`<b>${rotName(id)}</b>: warnings ${ws.map(x => x.code + (x.clay ? ` (${x.clay}% clay)` : x.ph ? ` (pH ${x.ph})` : x.c ? ` (${x.c} °C)` : "")).join(", ")}.`));
+  document.getElementById("fSoil").innerHTML = lines.map(l => `<p style="margin:0 0 8px">${l}</p>`).join("") || "No features yet.";
+  const r1 = v => v == null ? "–" : fmt(v), mx = a => a ? Math.max(...a.filter(v => v != null)) : null, mn = a => a ? Math.min(...a.filter(v => v != null)) : null;
+  document.getElementById("featTable").innerHTML = `<table><thead><tr><th>District</th><th>Rain mm/yr (GPM)</th><th>NDVI min / max</th><th>SMAP min</th><th>LST max °C</th><th>Clay %</th><th>pH</th><th>SOC g/kg</th></tr></thead><tbody>${
+    ps.map(x => { const t = x.sat; return `<tr><td>${x.name.en}</td><td>${t.rain ? fmt(Math.round(t.rain.mm.reduce((a, b) => a + b, 0))) : "–"}</td><td>${t.ndvi ? r1(mn(t.ndvi.mean)) + " / " + r1(mx(t.ndvi.mean)) : "–"}</td><td>${t.sm ? mn(t.sm.mean).toFixed(2) : "–"}</td><td>${t.lst ? r1(mx(t.lst.mean)) : "–"}</td><td>${t.soil ? t.soil.clay_pct : "–"}</td><td>${t.soil ? t.soil.ph : "–"}</td><td>${t.soil ? t.soil.soc_g_kg : "–"}</td></tr>`; }).join("")}</tbody></table>`;
+}
+render(); initMap(); prio(); rots(); feats();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { render(); feats(); });
 </script>
 </body>
 </html>
