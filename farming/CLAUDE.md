@@ -53,7 +53,7 @@ The farmer page's facts and small map count only FIRMS VIIRS fires on farm-type 
 
 ## Satellite features (one grid)
 `pipeline/build_features.py` harmonises GPM IMERG (0.1°), SMAP L3 (9 km, `fetch_smap.py`), MODIS monthly NDVI (1 km, via AppEEARS
-point samples at farm points from `data/processed/feature_points.csv`; not in the build until that request finishes) and SoilGrids (250 m) to **farm land within 8 km of each
+point samples at farm points from `data/processed/feature_points.csv`; display only, no score effect) and SoilGrids (250 m) to **farm land within 8 km of each
 district × calendar month** (average year + dry-year 20th percentile). `build_explorer_data.py: place_checks` turns them into
 per-district fit scores (GPM rain window, SMAP dry topsoil) and warnings (acid soil, heavy clay), with the
 thresholds at the top of that file. Rebuild everything from cache with `pipeline/build_all.sh`.

@@ -604,7 +604,8 @@ function renderYear(ev) {
   if (sat.ndvi) {
     const v = sat.ndvi.mean, lo = Math.min(...v.filter(x => x != null)), hi = Math.max(...v.filter(x => x != null));
     const low = [...Array(12).keys()].filter(m => v[m] != null && v[m] <= lo + .2 * (hi - lo));
-    facts.push(["sat", t("green_low", { months: list(low.map(m => L[m])) })]);
+    // only when greenness really swings over the year (peat areas stay green and nearly flat)
+    if (hi - lo >= .1) facts.push(["sat", t("green_low", { months: list(low.map(m => L[m])) })]);
   }
   if (sat.sm) {
     const v = sat.sm.mean, lo = Math.min(...v.filter(x => x != null));

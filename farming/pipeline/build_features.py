@@ -84,7 +84,8 @@ def read_appeears(task: str) -> dict:
     for f in sorted(d.glob("*.csv")) if d.exists() else []:
         rows = list(csv.DictReader(f.open()))
         if rows:
-            prod = next((c.split("_")[0] for c in rows[0] if c.startswith(("MOD", "SPL", "ECO"))), f.stem)
+            prod = next((c.split("_")[0] for c in rows[0]
+                         if c.startswith(("MOD", "SPL", "ECO")) and not c.startswith("MODIS_")), f.stem)
             out[prod] = rows
     return out
 

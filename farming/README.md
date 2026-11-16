@@ -74,6 +74,7 @@ The results are in `data/processed/screen_idn_districts.csv`. The screen found t
 | **NASA POWER**: daily agro-climate, 2001–2025 | Rainfall, dry months, dry-year months (the driest fifth of years), heavy-rain days, heat days, root-zone soil wetness | Open |
 | **NASA GPM IMERG** V07 Final monthly, 0.1°, 2001–2024 | Rain for each district (8 km around it): dry months, dry years, and the "will a new crop get enough water" check | Earthdata token (cloud OPeNDAP) |
 | **NASA SMAP** L3 enhanced surface soil moisture (SPL3SMP_E), 9 km, every third day 2015–2025 | Topsoil wetness by month and in a dry year; lowers the safety score when a new crop is sown into very dry topsoil. Recommended-quality readings exist for only 6 of 42 districts (Nakhon Sawan's rice plain and Pendang in Kedah); over peat, coasts and dense vegetation SMAP flags its retrievals as uncertain and we leave them out | Earthdata token (cloud OPeNDAP) |
+| **NASA MODIS** monthly NDVI (MOD13A3 v061), 1 km, 2015–2024, via NASA AppEEARS | Field greenness by month at 8–16 farm points per district: a "green fields" row in the farmer's year and when fields are least green (shown only where greenness swings by 0.1 or more over the year; peat areas stay green and nearly flat) | Earthdata login (AppEEARS) |
 | **SoilGrids 2.0** (ISRIC), 250 m, 0–30 cm | Clay, sand, organic carbon, pH: acid-soil and heavy-clay warnings | Open (CC BY 4.0) |
 | **ESA WorldCover 2021** (10 m, read at ~270 m) | Land cover for each fire: separates farm fire from forest and plantation fire. Also the farm-land mask for every satellite feature below | Open (CC BY 4.0) |
 | **geoBoundaries** ADM2 (Indonesia), ADM1 (Thailand) | Boundaries for the screens | Open (CC BY 4.0) |
@@ -88,6 +89,7 @@ The datasets come at very different resolutions, so `pipeline/build_features.py`
 | GPM IMERG | 0.1° grid, monthly | Mean of the cells within ~8 km |
 | POWER | one point per area (~0.5°), daily | Daily values counted or summed by month |
 | SMAP L3 | 9 km, daily (every third day used) | The cell at the district centre; recommended-quality days averaged by month |
+| MODIS NDVI (MOD13A3) | 1 km, monthly | 8–16 farm points per district, averaged; good-quality pixels only (reliability 0–1) |
 | SoilGrids | 250 m, static | Median of farm pixels within 8 km, depth-weighted 0–30 cm |
 | ESA WorldCover | 10 m | The farm-land mask: sample points and soil pixels are kept only on cropland, shrub/grass (and herbaceous wetland in peat regions) |
 
@@ -98,7 +100,7 @@ Each month then gets an average-year value and a dry-year value (20th percentile
 - SMAP: if topsoil is below 15% water in a dry year in the month a new annual crop is sown, the rainfed safety score drops by one, with that reason.
 - SoilGrids: a warning for beans on soil below pH 5.0, and for upland crops after rice on soil with 45%+ clay (skipped on organic soils).
 - SMAP adds a topsoil-wetness row to "Your year now" where its data passes quality checks; SMAP and soil add plain facts. The data page shows every feature per district.
-- MODIS monthly NDVI (field greenness, MOD13A3) is wired in (`fetch_appeears.py`, a "green fields" row and a data-page chart) but its AppEEARS request had not finished at submission time, so it is not in the published build.
+- MODIS monthly NDVI adds a "green fields" row to "Your year now" and a fact about the least-green months (where the yearly swing is 0.1 or more). It does not change any score. Its AppEEARS request finished the day after submission, so it was added after judging began.
 - Not used in the end: MODIS 8-day land surface temperature and evapotranspiration, 16-day 250 m NDVI and ECOSTRESS. The AppEEARS requests for them were too slow to finish before the deadline. The code paths remain in `build_features.py`.
 
 ## How it works
