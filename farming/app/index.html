@@ -283,7 +283,7 @@ function setLang(l) {
   render();
 }
 const T = (k, v) => { let s = LT[lang][k] ?? LT.en[k] ?? k; if (v && typeof s === "string") s = s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? ""); return s; };
-const loc = () => ({ th: "th-TH-u-ca-buddhist", id: "id-ID", ms: "ms-MY", en: "en-GB" }[lang]);
+const loc = () => ({ th: "th-TH-u-ca-gregory", id: "id-ID", ms: "ms-MY", en: "en-GB" }[lang]);
 const fmt = n => Number(n).toLocaleString(loc().slice(0, 5));
 const mon = m => new Intl.DateTimeFormat(loc(), { month: "short" }).format(new Date(2021, m, 15));
 const dateStr = d => new Intl.DateTimeFormat(loc(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(d + "T12:00:00"));
@@ -320,7 +320,7 @@ function tables() {
   $("regsteps").innerHTML = T("reg_steps").map(s => `<li>${esc(s)}</li>`).join("");
   const scr = D.idn_screen || [], max = Math.max(...scr.map(r => r.farm_linked), 1);
   const picked = ["Pulang Pisau", "Ogan Komering Ilir", "Kubu Raya"];
-  const y = v => lang === "th" ? v + 543 : v;
+  const y = v => v;
   $("screen").innerHTML = `<tr><th>${esc(T("th_district"))}</th><th>${esc(T("th_farm"))}</th><th>${y(2019)}</th><th>${y(2022)}</th><th>${y(2023)}</th></tr>` +
     scr.slice(0, 10).map(r => `<tr class="${picked.includes(r.district) ? "pick" : ""}"><td>${esc(r.district)}</td><td>${fmt(r.farm_linked)}<span class="bar-inline" style="width:${Math.round(60 * r.farm_linked / max)}px"></span></td><td>${fmt(r.y2019)}</td><td>${fmt(r.y2022)}</td><td>${fmt(r.y2023)}</td></tr>`).join("") +
     `<tr><td colspan="5" style="text-align:left;color:var(--muted);font-size:13px">${esc(T("scr_foot"))}</td></tr>`;

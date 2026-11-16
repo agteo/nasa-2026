@@ -399,10 +399,10 @@ function t(key, vars) {
 }
 const pick = o => o == null ? "" : (typeof o === "string" || Array.isArray(o)) ? o : (o[state.lang] ?? o.en);
 const crop = id => t("crops." + id);
-const locale = () => ({ th: "th-TH-u-ca-buddhist", id: "id-ID", ms: "ms-MY", en: "en-GB" }[state.lang]);
+const locale = () => ({ th: "th-TH-u-ca-gregory", id: "id-ID", ms: "ms-MY", en: "en-GB" }[state.lang]);
 const months = (style = "short") => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(locale(), { month: style }).format(new Date(2021, m, 15)));
 const fmtDate = s => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date(s + "T12:00:00"));
-const fmtYear = y => state.lang === "th" ? String(+y + 543) : y;
+const fmtYear = y => String(y);
 const list = arr => typeof Intl.ListFormat === "function" ? new Intl.ListFormat(locale().slice(0, 5), { type: "conjunction" }).format(arr) : arr.join(", ");
 function reasonText(r) {
   const vars = { ...r };
